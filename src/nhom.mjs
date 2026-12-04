@@ -5,6 +5,8 @@
 // cũ thì kết quả giống hệt (bảng: plans/lam-lai/anh-xa.md; tests/giao-dien.test.mjs so đủ). Với trang mới thì khác hai
 // chỗ: trang dưới piano/lo-trinh/ (các trang chặng của đợt 2) vào Lộ trình, nhom_menu() cho vào Piano; trang ngoài mọi
 // mục đã biết không có nhãn, nhom_menu() cho vào Nhạc cổ điển. Nhóm thứ chín của menu, "Thêm", không có nhãn.
+// Rà soát 12/2026 (U1): Hai tuần đầu tiên và 10 bài đầu tiên (piano/…) chuyển sang nhóm Bắt đầu, ngay sau Bài 0, để nút
+// "Tiếp" của Bài 0 dẫn người mới vào bước 2, 3 của trang chủ thay vì bài kiểm tra đầu vào (BAT_DAU_PIANO).
 // Menu bên (thanh bên của Starlight) dựng ở menu() dưới đây: đủ 9 nhóm, trang trong mỗi nhóm theo thứ tự menu của site cũ
 // (THU_TU), riêng bài học tác phẩm xếp tăng dần theo chặng (giữ thứ tự cũ trong cùng chặng; chủ repo chọn 09/11/2026; bài thêm
 // sau xếp theo chặng trong dữ liệu); nhóm chưa có trang nào trong bản build vẫn hiện, kèm nhãn "sắp có" (src/components/Sidebar.astro).
@@ -37,6 +39,9 @@ export const NHOM = [
 /** Trang của nhóm "Thêm", ngoài mục blog. */
 const THEM = ['cap-nhat', 'ke-hoach', 'tai-nguyen', 'tai-lieu-tham-khao', 'bat-dau/sach-in'];
 
+/** Trang dưới piano/ thuộc nhóm Bắt đầu (bước đầu của người mới; rà soát 12/2026, U1), khác anh-xa.md. */
+export const BAT_DAU_PIANO = ['piano/hai-tuan-dau', 'piano/10-bai-dau-tien'];
+
 /** [đầu đường dẫn, nhóm], thử theo thứ tự như nhom_menu(). */
 const THEO_DUONG_DAN = [
 	['bat-dau', 'bat-dau'],
@@ -59,6 +64,7 @@ const CO_DIEN = ['lich-su', 'hinh-thuc', 'nhan-dien'];
 export function nhomCuaTrang(id, tang) {
 	const thuoc = (dau) => id === dau || id.startsWith(dau + '/');
 	if (THEM.includes(id) || thuoc('blog')) return undefined;
+	if (BAT_DAU_PIANO.includes(id)) return NHOM.find((n) => n.id === 'bat-dau');
 	let ma = THEO_DUONG_DAN.find(([dau]) => thuoc(dau))?.[1];
 	// nhac-cu/: Đọc thêm, trừ trang Lõi (dan-nhac: lộ trình nghe hiểu cần, duyệt bảng tầng 24/10/2026) thuộc Nhạc cổ điển
 	if (!ma && (tang === 'ngoai-vi' || (thuoc('nhac-cu') && tang !== 'loi'))) ma = 'doc-them';
@@ -83,6 +89,8 @@ export const NHOM_THEM = { id: 'them', ten: 'Thêm', mo_ta: 'Cập nhật, blog,
 const THU_TU = [
 	['bat-dau/index'],
 	['bat-dau/bai-0', 'Bài 0: Trước khi bắt đầu'],
+	['piano/hai-tuan-dau', 'Hai tuần đầu tiên'],
+	['piano/10-bai-dau-tien', '10 bài đầu tiên (hai tay)'],
 	['bat-dau/kiem-tra-dau-vao', 'Kiểm tra đầu vào'],
 	['bat-dau/lo-trinh-choi', 'Lộ trình piano năm đầu'],
 	['bat-dau/lo-trinh-nghe', 'Lộ trình nghe hiểu và nhạc lý'],
@@ -96,8 +104,6 @@ const THU_TU = [
 	['piano/chon-dan', 'Chọn đàn và góc tập'],
 	['piano/tu-the', 'Tư thế và thế tay'],
 	['piano/ban-do-ban-phim', 'Bản đồ bàn phím'],
-	['piano/hai-tuan-dau', 'Hai tuần đầu tiên'],
-	['piano/10-bai-dau-tien', '10 bài đầu tiên (hai tay)'],
 	['piano/nam-ngon', 'Vị trí năm ngón'],
 	['piano/gam', 'Gam và ngón bấm'],
 	['piano/hop-am-rai', 'Hợp âm và hình đệm'],

@@ -371,7 +371,7 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			const p = await ctx.newPage();
 			await p.goto((await goc()) + GOI_Y[0], { waitUntil: 'load' });
 			await p.waitForFunction(() => document.querySelector('.oz-goi-y')?.dataset.ready, null, { timeout: 20000 });
-			assert.match(await p.locator('.oz-goi-y').innerText(), /Chưa có chặng của bạn/);
+			assert.match(await p.locator('.oz-goi-y').innerText(), /Mới bắt đầu\? Theo Hai tuần đầu tiên[\s\S]*Đã chơi được một chút\?/);
 			assert.deepEqual(await p.evaluate(viTri), [false, 'Hôm nay tập gì?'], 'người mới: mục ở sau các lối vào');
 			// lưu như site mới: chặng 3, bài nhạc lý 4 (tên và địa chỉ)
 			await p.evaluate(() =>
@@ -384,7 +384,8 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			await p.waitForFunction(() => document.querySelector('.oz-goi-y.oz-goi-y--rieng'), null, { timeout: 20000 });
 			const chu = await p.locator('.oz-goi-y').innerText();
 			assert.match(chu, /Chặng của bạn: 3\. /);
-			assert.match(chu, /Nhạc lý: bắt đầu từ bài 4: Bài thử/);
+			// bài nhạc lý kế (rà soát 12/2026, U3): tính từ bài bắt đầu, tên theo danh sách bài của site
+			assert.match(chu, /Bài học: Nhịp và số chỉ nhịp/);
 			const d = JSON.parse(await p.locator('.oz-goi-y').getAttribute('data-goi-y'));
 			assert.equal(await p.locator('.oz-goi-y-bai > li').count(), d.chang[2].goi_y.length);
 			assert.deepEqual(await p.evaluate(viTri), [true, 'Hôm nay tập gì?'], 'có gợi ý riêng: mục lên trước các lối vào');
@@ -394,7 +395,7 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			await p.waitForFunction(() => document.querySelector('.oz-goi-y.oz-goi-y--rieng'), null, { timeout: 20000 });
 			const cu = await p.locator('.oz-goi-y').innerText();
 			assert.match(cu, /Chưa có chặng piano của bạn/);
-			assert.match(cu, /Nhạc lý: bắt đầu từ bài 4 \(các bài nhạc lý/);
+			assert.match(cu, /Bài học: Nhịp và số chỉ nhịp/);
 			await ctx.close();
 		} finally {
 			await trinhDuyet.close();

@@ -107,7 +107,7 @@ test('cùng HTML và cùng dữ liệu ghi với mountPiece của practice.js c�
 	for (const r of TRANG_THAI) {
 		// vẽ
 		const cu = chayCu(r ? { repertoire: { [key]: r } } : {}, ngay);
-		// khác có chủ ý: dòng nhắc nói kế hoạch tập ở trang Piano (site mới không có kế hoạch ở trang chủ)
+		// khác có chủ ý: dòng nhắc dẫn tới kế hoạch tập ở trang chủ và trang Piano (link; rà soát 12/2026, U2)
 		assert.equal(dungNutTapBai(r, ngay), cu.box.innerHTML.replace('Bài sẽ hiện trong kế hoạch hôm nay ở trang chủ.', NHAC), String(JSON.stringify(r)));
 		// từng thao tác: cùng kho mới, cùng số buổi ghi vào ngày
 		for (const a of ['learning', 'practiced', 'done', 'remove']) {

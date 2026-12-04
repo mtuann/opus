@@ -147,6 +147,12 @@
 .sl-markdown-content .oz-piece-actions > * {
 	margin-top: 0;
 }
+/* Link trong dòng nhắc (trang chủ, trang Piano; rà soát 12/2026, U2): vùng bấm cao 44 px trên màn hình cảm ứng */
+.sl-markdown-content .oz-piece-actions .oz-stats a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
 .oz-btn--quiet {
 	border-color: transparent;
 	text-decoration: underline;
@@ -1170,10 +1176,41 @@ html.oz-stand-open .main-pane {
 }
 .sl-markdown-content .oz-muc-do {
 	margin-top: 1rem;
+	/* đích của link "Xem kết quả" ở dải dính đáy (#ket-qua-chang): không nằm dưới thanh trên của Starlight */
+	scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
 }
 .sl-markdown-content .oz-muc-do > p {
 	margin: 0.3rem 0 0;
 	max-width: none;
+}
+/* Dải dính đáy "Chặng của bạn" trong khối tự đánh giá (U4): đánh dấu ở trên mà vẫn thấy kết quả */
+.sl-markdown-content .oz-muc-do-dai {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.8rem;
+	max-width: none;
+	margin: 1rem 0 0;
+	padding: 0.5rem 0.8rem;
+	border-top: 2px solid var(--oz-c-lo-trinh);
+	background: var(--sl-color-bg);
+	box-shadow: 0 -0.3rem 0.6rem color-mix(in srgb, var(--sl-color-black) 10%, transparent);
+}
+.sl-markdown-content .oz-muc-do-dai[hidden] {
+	display: none;
+}
+.sl-markdown-content .oz-muc-do-dai a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-inline-start: auto;
+}
+/* Tự đánh giá: ô đã đánh dấu là việc đã làm được, không phải việc đã xong trong ngày: không gạch ngang */
+.sl-markdown-content .oz-piano-level li.oz-viec:has(> .oz-viec-o > .oz-viec-hop:checked) > .oz-viec-chu {
+	text-decoration: none;
 }
 
 /* ---------- Tóm tắt một tờ (bat-dau/tom-tat): hình, và hai mặt A4 khi in như site cũ ---------- */
@@ -2279,8 +2316,13 @@ html.oz-stand-open .main-pane {
 
 /* ---------- Trạng thái bài đã học ở mục lục Nhạc lý (D3-L5; src/scripts/trang-thai-bai.js) ---------- */
 .oz-lesson-bar {
-	min-height: 3.4em;
+	/* dòng số bài, thanh tiến độ, dòng "Bài tiếp theo" (rà soát 12/2026, U3): giữ chỗ để mục lục không xô xuống */
+	min-height: 5em;
 	margin: 0;
+}
+.oz-lesson-ke {
+	display: block;
+	margin-top: 0.4rem;
 }
 .oz-progress {
 	display: block;
@@ -2296,7 +2338,8 @@ html.oz-stand-open .main-pane {
 	height: 100%;
 	background: var(--oz-accent);
 }
-.oz-done {
+.oz-done,
+.oz-ke {
 	margin-left: 0.5rem;
 	padding: 0.05rem 0.45rem;
 	border-radius: 999px;
@@ -2304,6 +2347,12 @@ html.oz-stand-open .main-pane {
 	white-space: nowrap;
 	background: color-mix(in srgb, var(--oz-ok) 15%, transparent);
 	color: var(--oz-ok);
+}
+
+.oz-ke {
+	background: color-mix(in srgb, var(--oz-accent) 15%, transparent);
+	color: var(--sl-color-text-accent);
+	font-weight: 600;
 }
 
 /* Chưa có JavaScript: giữ phần đọc được (bảng bồi âm), ẩn nút không chạy */

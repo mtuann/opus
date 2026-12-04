@@ -7,8 +7,11 @@
 // (tests/piano-d4.test.mjs). dungKeHoach dựng HTML như mountPlan cũ; khác bản cũ: chữ lấy từ dữ liệu đã lưu (tên bài đang
 // tập) được thoát, địa chỉ lạ thì không thành link, trang chưa có trong bản build hiện "sắp có" (src/scripts/lien-ket.js).
 // Ô dựng sẵn lúc build với kế hoạch của người chưa lưu gì (src/plugins/thanh-phan.mjs), nên người mới không thấy ô đổi.
+import { BAI_NHAC_LY, baiDaXong, baiKe } from './bai-ke.js';
 import { esc, lienKet } from './lien-ket.js';
 import { homNay, layKho } from './tien-do.js';
+
+export { BAI_NHAC_LY, baiDaXong };
 
 /** Kỹ năng: id, tên, đường dẫn, bài nhạc lý cần xong để mở (hay null), số phút gợi ý (SKILLS cũ). */
 export const KY_NANG = [
@@ -26,41 +29,6 @@ export const KY_NANG = [
 	['texture', 'Nhận biết kết cấu', 'nhan-dien/luyen-nghe/', '28-ket-cau', 4],
 	['style', 'Đoán phong cách', 'nhan-dien/luyen-nghe/', '28-ket-cau', 5],
 	['play', 'Chơi theo', 'luyen-tap/choi-theo/', null, 6],
-];
-/** Bài nhạc lý theo thứ tự gợi ý (LESSONS cũ: 28–31 trước 21) và tên (LESSON_NAMES). */
-export const BAI_NHAC_LY = [
-	['01-cao-do-ten-not', 'Cao độ và tên nốt'],
-	['02-khuong-nhac-khoa', 'Khuông nhạc và khóa'],
-	['03-truong-do', 'Trường độ và dấu lặng'],
-	['04-nhip', 'Nhịp và số chỉ nhịp'],
-	['05-dau-hoa', 'Cung, nửa cung và dấu hóa'],
-	['06-gam-truong', 'Gam trưởng'],
-	['07-gam-thu', 'Gam thứ'],
-	['08-hoa-bieu', 'Hóa biểu và vòng quãng năm'],
-	['09-quang', 'Quãng'],
-	['10-hop-am-ba', 'Hợp âm ba'],
-	['11-hop-am-bay', 'Hợp âm bảy và thể đảo'],
-	['12-hoa-am-chuc-nang', 'Hòa âm chức năng'],
-	['13-ket', 'Kết và câu nhạc'],
-	['14-ky-hieu-bieu-dien', 'Ký hiệu biểu diễn'],
-	['15-tiet-tau-nang-cao', 'Tiết tấu nâng cao'],
-	['16-dieu-thuc-ngu-cung', 'Điệu thức và ngũ cung'],
-	['17-khoa-do-dich-giong', 'Khóa Đô và dịch giọng'],
-	['18-am-ngoai-hop-am', 'Âm ngoài hợp âm'],
-	['19-at-phu-chuyen-giong', 'Át phụ và chuyển giọng'],
-	['20-doc-tong-pho', 'Đọc tổng phổ'],
-	['28-ket-cau', 'Kết cấu âm nhạc'],
-	['29-chuoi-hoa-am', 'Chuỗi hòa âm'],
-	['30-phat-trien-motip', 'Phát triển môtip'],
-	['31-hinh-thuc-nho', 'Hình thức nhỏ'],
-	['21-hoa-am-bon-be', 'Hòa âm bốn bè'],
-	['22-doi-am', 'Đối âm'],
-	['23-hop-am-muon', 'Hợp âm mượn'],
-	['24-napoli-sau-tang', 'Napoli và sáu tăng'],
-	['25-be-tram-so', 'Bè trầm số'],
-	['26-phan-tich', 'Phân tích một tác phẩm'],
-	['27-ky-hieu-hop-am', 'Ký hiệu hợp âm pop và jazz'],
-	['32-ky-thuat-the-ky-20', 'Kỹ thuật thế kỷ 20'],
 ];
 /** Gam khởi động của tuần theo chặng (KEYS_ALL, KEYS_BY_STAGE), thế tay năm ngón ở chặng 1 (FIVE). */
 export const GAM_MOI_TUAN = [
@@ -144,7 +112,7 @@ function benDan(piano, homNay) {
 
 /**
  * Kế hoạch hôm nay (compute cũ, hàm thuần): state = { today, skills, lessons (tên bài nhạc lý đã xong -> ngày), cardsDue,
- * piano: { stage, rep } }. Trả về { plan, rows, total } như bản cũ.
+ * piano: { stage, rep }, placement (store.placement; thêm ở rà soát 12/2026, U3: bài nhạc lý kế tính từ bài bắt đầu) }. Trả về { plan, rows, total } như bản cũ.
  */
 export function tinhKeHoach(state) {
 	const today = state.today;
@@ -177,23 +145,13 @@ export function tinhKeHoach(state) {
 			pick.push(r);
 		});
 	const plan = benDan(state.piano || {}, today);
-	const next = BAI_NHAC_LY.find(([k]) => !done[k]);
+	// bài kế: chung với trang chủ, mục lục Nhạc lý và câu hỏi cuối bài (bai-ke.js); không có placement thì như bản cũ
+	const next = baiKe(done, state.placement);
 	if (next) plan.push({ kind: 'lesson', name: 'Bài học: ' + next[1], url: 'nhac-ly/' + next[0] + '/', mins: 8, reason: 'bài tiếp theo chưa xong' });
 	if (state.cardsDue > 0) plan.push({ kind: 'cards', name: 'Ôn ' + state.cardsDue + ' thẻ thuật ngữ', url: 'nhac-ly/tu-dien/', mins: 3, reason: 'thẻ đến hạn hôm nay' });
 	pick.slice(0, 2).forEach((r) => plan.push({ kind: 'skill', name: r.name, url: r.url, mins: r.mins, reason: r.reason }));
 	plan.push({ kind: 'listen', name: 'Nghe chủ động một tác phẩm', url: 'nghe-nhac/', mins: 6, reason: 'mỗi ngày một chút' });
 	return { plan, rows, total: plan.reduce((s, p) => s + p.mins, 0) };
-}
-
-/** Bài nhạc lý đã xong (lessonsDone cũ): khóa của store.lessons (/opus/nhac-ly/x/ hay /opus-zero/nhac-ly/x/) -> x. */
-export function baiDaXong(lessons) {
-	const xong = {};
-	if (lessons && typeof lessons === 'object')
-		for (const k of Object.keys(lessons)) {
-			const m = /nhac-ly\/([^/]+)\/?$/.exec(k);
-			if (m) xong[m[1]] = lessons[k];
-		}
-	return xong;
 }
 
 /** Dữ liệu cho tinhKeHoach từ kho đã lưu (current() cũ); `kho(tên, mặc định)` đọc store. */
@@ -206,6 +164,7 @@ export function trangThaiTu(kho, today) {
 		lessons: baiDaXong(kho('lessons', {})),
 		cardsDue: Object.keys(cards).filter((k) => cards[k] && cards[k].due <= today).length,
 		piano: { stage: (lv && lv.stage) || 0, rep: kho('repertoire', {}) || {} },
+		placement: kho('placement', null),
 	};
 }
 
