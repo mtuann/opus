@@ -467,6 +467,11 @@ Hàng 8–13 (để sau): Walsh [#110998](https://imslp.org/wiki/Special:Imagefr
 8. Ba bản ghi lệch nhãn theo P10 (`schubert-impromptu-sol-giang`, `chopin-fantaisie-impromptu`, `liszt-liebestraum`): sửa ở phần 15.
 9. Các hàng còn lại theo bảng đề nghị. Phạm vi viết trước mắt như quyết định ngày 04/12/2026 ở `plans/ben-vung/ra-soat-2026-12.md`: hàng 1–7 (hàng 12 không có bài đạt); hàng 8, 10, 11 để sau.
 
+Kiểm ngày 04/12/2026:
+
+- Bản quét Sonatina của Bartók đã có ở `../opus-zero/_imslp/IMSLP893630-PMLP03799-Bartok-Sz55-Sonatina.pdf`: bìa ghi "Copyright 1919 by Rózsavölgyi & C°, Budapest"; trang 3 (chương 1, *Dudások*) ghi "Copyright 1919 by Rózsavölgyi & C° Budapest - Leipzig" và số bản in "R. és T^sa 3953". Khớp điều kiện của hàng 2: dùng Sonatina. Còn ngờ (N): bản in sau có thể giữ dòng © 1919; lúc viết bài, đối chiếu chương 1 với bình chú Henle HN 1401 về chỗ khác giữa bản 1919 và bản sửa.
+- Chủ repo đã tải vào `../opus-zero/_imslp/`: `IMSLP396133` (Bach-Gesellschaft Bd. 3, BWV 772–786), `IMSLP283546` (Burgmüller Op. 109, Litolff), `IMSLP837095` (bản thu Kolodin *Berceuse*; tên đuôi `.mp3` nhưng là file MPEG-4/M4A, 93,8 s), `IMSLP06173` (Ravel *Sonatine*, Durand), `IMSLP399450` (Chopin, *Nouvelle étude*, bản BnF). Đã có từ trước: `IMSLP50958`, `IMSLP243128`, `IMSLP994456` (*Pathétique*), `IMSLP292670` (K. 330), `IMSLP252526` (*Children's Corner*).
+
 Trước khi viết từng bài: nghe kiểm bản thu (Pitman chương 1, Han Invention 14, BastienM *Berceuse*, Goldstein *Nouvelle étude*) và đọc lại giấy phép. Thứ tự: sau phần 15 và 17 (cột "Cần trước" của phần 22).
 
 ## Câu hỏi chủ repo phải duyệt
