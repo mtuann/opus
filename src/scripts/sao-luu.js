@@ -81,6 +81,10 @@ function locKho(s) {
 				return l;
 			});
 		else if (k === 'blindLog') ra.blindLog = Array.isArray(v) ? v.filter((r) => laDoiTuong(r) && typeof r.d === 'string' && NGAY.test(r.d)) : undefined;
+		// phạm vi luyện hóa biểu (luyen-hoa-bieu.js) và máy đếm nhịp (may-dem-nhip.js), phần 8 của ra-soat-2026-12
+		else if (k === 'keysigRange') ra.keysigRange = v === '4' || v === '7' ? v : undefined;
+		else if (k === 'metronome')
+			ra.metronome = laDoiTuong(v) && laSo(v.bpm) && laSo(v.phach) && typeof v.nhan === 'boolean' ? { bpm: v.bpm, phach: v.phach, nhan: v.nhan } : undefined;
 		else ra[k] = v;
 		if (ra[k] === undefined) delete ra[k];
 	}

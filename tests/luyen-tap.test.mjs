@@ -283,6 +283,16 @@ test('sao lưu (M6): file nhập vào được lọc theo kiểu; dữ liệu đ
 	assert.doesNotMatch(JSON.stringify(f), /<img/, 'không còn thẻ HTML nào');
 });
 
+test('sao lưu (M6): giữ hai trường của phần 8 (keysigRange, metronome) khi đúng kiểu, bỏ khi sai', () => {
+	const tien = (store) => chuanHoa({ format: DINH_DANG, progress: { days: {}, store } }).progress.store;
+	const dung = { keysigRange: '7', metronome: { bpm: 72, phach: 3, nhan: true } };
+	assert.deepEqual(tien(thuong(dung)), dung);
+	assert.deepEqual(tien({ keysigRange: '4' }), { keysigRange: '4' });
+	assert.deepEqual(tien({ keysigRange: '<b>', metronome: { bpm: '<b>', phach: 3, nhan: true } }), {});
+	assert.deepEqual(tien({ keysigRange: 7, metronome: { bpm: 72, phach: 3, nhan: 'x' } }), {});
+	assert.deepEqual(tien({ metronome: { bpm: 72, phach: 4, nhan: false, la: '<b>' } }), { metronome: { bpm: 72, phach: 4, nhan: false } });
+});
+
 test('sao lưu (M6): ba chỗ dựng HTML từ dữ liệu đã lưu đều thoát ký tự', () => {
 	const the = '<img src=x onerror=alert(1)>';
 	// tóm tắt ở trang Dữ liệu (dữ liệu trong máy có thể đã hỏng từ trước, không qua chuanHoa)
