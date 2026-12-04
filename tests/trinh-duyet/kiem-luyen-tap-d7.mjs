@@ -48,6 +48,27 @@ const GIA_MICRO = () => {
 	if (window.MediaDevices) MediaDevices.prototype.getUserMedia = gia;
 	else Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: gia } });
 };
+/** Đếm lần dò cao độ (getFloatTimeDomainData) và Wake Lock giả (lần xin, lần nhả): thu âm không dò cao độ, giữ màn hình sáng (C12). */
+const DEM_DO_VA_KHOA = () => {
+	window.__ozDo = 0;
+	const g = AnalyserNode.prototype.getFloatTimeDomainData;
+	AnalyserNode.prototype.getFloatTimeDomainData = function (...a) {
+		window.__ozDo++;
+		return g.apply(this, a);
+	};
+	window.__ozKhoa = { xin: 0, nha: 0 };
+	const wl = {
+		request: async () => {
+			window.__ozKhoa.xin++;
+			const l = new EventTarget();
+			l.release = async () => {
+				window.__ozKhoa.nha++;
+			};
+			return l;
+		},
+	};
+	Object.defineProperty(navigator, 'wakeLock', { value: wl, configurable: true });
+};
 /** Số ngẫu nhiên cố định (0): câu hỏi, đề, tiết tấu biết trước. */
 const KHONG_NGAU_NHIEN = () => {
 	Math.random = () => 0;
@@ -164,12 +185,14 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 		try {
 			if (!(await dongHoAmChay(trinhDuyet))) return t.skip('đồng hồ âm thanh không chạy (máy không có thiết bị âm thanh)');
 			const ctx = await nguCanh(trinhDuyet, ten, { w: 768, h: 1024, camUng: true, toi: false });
-			const { p, el, loi } = await moTrang(ctx, 'luyen-tap/thu-am/', '.oz-thu-am', { micro: true });
+			const { p, el, loi } = await moTrang(ctx, 'luyen-tap/thu-am/', '.oz-thu-am', { micro: true, truoc: [DEM_DO_VA_KHOA] });
 			if (await el.locator('[data-act="thu"]').isDisabled()) return t.skip('trình duyệt này không có MediaRecorder');
 			const thu = async (ten) => {
 				await el.locator('[data-k="ten"]').fill(ten);
 				await el.locator('[data-act="thu"]').tap();
 				await p.waitForFunction(() => /^Đang thu 0:0[1-9]/.test(document.querySelector('.oz-thu-am-gio').textContent), null, { timeout: 8000 });
+				assert.equal(await p.evaluate(() => window.__ozDo), 0, 'đang thu mà vẫn dò cao độ');
+				assert.ok(await p.evaluate(() => window.__ozKhoa.xin > window.__ozKhoa.nha), 'đang thu mà không giữ màn hình sáng');
 				await el.locator('[data-act="thu"]').tap();
 				await p.waitForFunction((t) => /^(Đã lưu “|Không lưu được)/.test(document.querySelector('.oz-thu-am .oz-feedback').textContent), ten, { timeout: 8000 });
 			};
@@ -183,6 +206,7 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			assert.match(await chu(el, '.oz-feedback'), /^Đã lưu “Minuet, ô 1–8”/);
 			assert.equal(await el.locator('.oz-thu-am-ban').count(), 1);
 			assert.equal(await el.locator('[data-act="thu"]').textContent(), '● Thu');
+			assert.ok(await p.evaluate(() => window.__ozKhoa.xin >= 1 && window.__ozKhoa.nha === window.__ozKhoa.xin), 'dừng thu thì nhả khóa màn hình');
 			assert.equal(homNay(await kho(p)).minutes, 1);
 			assert.match(await el.locator('.oz-thu-am-ban a[download]').getAttribute('download'), /^Minuet_ ô 1_8\.(webm|m4a)$/);
 			assert.ok((await p.evaluate(() => window.__ozMicTat)) >= 1, 'dừng thu thì đóng micro');
@@ -217,10 +241,30 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			await p.reload({ waitUntil: 'load' });
 			await p.waitForFunction(() => document.querySelectorAll('.oz-thu-am-ban').length === 1, null, { timeout: 8000 });
 			assert.equal(await el.locator('[data-la]').count(), 0);
+			// đang thu mà tải lại trang: trình duyệt hỏi lại (beforeunload); đồng ý rời thì phần đã lưu tạm (sau 5 giây) còn trong kho
+			const hop = [];
+			p.removeAllListeners('dialog');
+			p.on('dialog', (d) => (hop.push(d.type()), d.accept()));
+			await el.locator('[data-k="ten"]').fill('Rời trang');
+			await el.locator('[data-act="thu"]').tap();
+			await p.waitForFunction(() => /^Đang thu 0:0[7-9]/.test(document.querySelector('.oz-thu-am-gio').textContent), null, { timeout: 8000 });
+			await p.reload({ waitUntil: 'load' });
+			assert.deepEqual(hop, ['beforeunload'], 'rời trang lúc đang thu mà không hỏi lại');
+			await p.waitForFunction(() => document.querySelectorAll('.oz-thu-am-ban').length === 2, null, { timeout: 8000 });
+			assert.equal(await el.locator('.oz-thu-am-ban strong').first().textContent(), 'Rời trang');
+			assert.match(await el.locator('.oz-thu-am-ban .oz-stats').first().textContent(), / · 0:0[5-9]$/, 'phần lưu tạm dài cỡ 5 giây trở lên');
+			// không thu thì tải lại không hỏi
+			await p.reload({ waitUntil: 'load' });
+			assert.deepEqual(hop, ['beforeunload']);
+			await p.waitForFunction(() => document.querySelector('.oz-thu-am')?.dataset.san, null, { timeout: 8000 });
 			await p.evaluate(() => (window.__ozTuChoi = true));
 			await el.locator('[data-act="thu"]').tap();
 			await p.waitForFunction(() => /^Không mở được micro/.test(document.querySelector('.oz-thu-am .oz-feedback').textContent), null, { timeout: 5000 });
-			assert.deepEqual(loi, []);
+			// Firefox: tải lại trang khi module (như ô tìm kiếm) đang tải dở thì trang cũ báo lỗi tải module: không phải lỗi của trang
+			assert.deepEqual(
+				loi.filter((x) => !/error loading dynamically imported module/.test(x)),
+				[],
+			);
 		} finally {
 			await trinhDuyet.close();
 		}
