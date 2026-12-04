@@ -4,12 +4,12 @@ lan:
   - so: 1
     ngay: 2026-12-04
     nhanh: mo/rs-14-thuat-ngu
-    ma_bam: null
+    ma_bam: sha256:ce1378ec98e94dfe10d5765516c565e37a167a5c521766ecd752d1e19b18b7e2
     nguoi:
       luot_1: 'Claude Opus 5.5 (lượt 1, mo/rs-14-thuat-ngu, phần 14 rà soát 12/2026 (L5), 04/12/2026)'
       luot_2: "Claude Sonnet (agent con, lượt 2 độc lập mo/rs-14-thuat-ngu, không đọc lượt 1, 04/12/2026: 13 câu, 13 đúng)"
-      review: null
-      kiem_mau: null
+      review: "Claude Sonnet (review, agent riêng, mo/rs-14-thuat-ngu, 04/12/2026): 13 nhận định mới hay sửa, 12 đúng, 1 phải sửa (pentatonic-scale n2: chữ mơ hồ về phím đen, đã sửa theo đề xuất); bảng tên đếm lại khớp; doi_chu đúng"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo (chủ repo giao phần 14, 04/12/2026): 3 nhận định mẫu (triplet n2, whole-note n1, secondary-dominant n2), đọc lại chữ bản ghi với nguồn (giáo trình tr. 53; OMT Glossary và Wikipedia Whole note; OMT 1.0 Applied chords): 3 đúng, 0 sai (plans/ben-vung/bao-cao/mo-rs-14-thuat-ngu.md)"
 ghi_chu: 'Thuật ngữ pentatonic scale, nhóm Nhạc lý (Anh – Việt), thêm ở mo/rs-14-thuat-ngu (phần 14 rà soát 12/2026, L5: mục Từ điển còn thiếu). Lời dịch tiếng Việt (cả tên trong ghi_chu: còn gọi …) là lựa chọn của site, không phải nhận định (như các hồ sơ thuật ngữ khác). Kiểm khái niệm khớp với nguồn.'
 nguon:
   - id: omt-modes
@@ -36,15 +36,17 @@ nhan_dinh:
       - https://en.wikipedia.org/wiki/Pentatonic_scale
       - https://novaspro.vn/upload/files/giao_trinh_mon_ly_thuyet_am_nhac_co_ban.pdf
     luot_2_ghi_chu: 'Wikipedia, Pentatonic scale: "A pentatonic scale is a musical scale with five notes per octave"; ngũ cung trưởng "W–W–3/2–W–3/2". Giáo trình novaspro: "Pentatonic – ngũ cung". Đề xuất: chuỗi quãng là của ngũ cung trưởng, nên ghi rõ "ngũ cung trưởng".'
+    review: dung
   - id: n2
-    cau: 'Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7 (Đô – Rê – Mi – Sol – La), trùng năm phím đen của piano.'
+    cau: 'Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7 (như Đô – Rê – Mi – Sol – La); năm phím đen của piano cũng là một gam ngũ cung trưởng (Fa♯ hay Sol♭ trưởng).'
     loai: dinh-nghia
     truong:
       - ghi_chu
     nguon:
       - omt-modes
     ket_qua: da-sua
-    ghi_chu: 'OMT, cùng mục: "It maps exactly onto the black keys of the piano"; "pentatonic scale degrees are often related to the major scale, but with 4̂ and 7̂ omitted: 1̂–2̂–3̂–5̂–6̂". Viết lại cùng lúc với n1 (04/12/2026), ý không đổi, thêm ví dụ Đô – Rê – Mi – Sol – La (bài 16). Câu cũ: "Gam ngũ cung trùng năm phím đen của piano; ngũ cung trưởng là gam trưởng bỏ bậc 4 và bậc 7."'
+    ghi_chu: 'OMT, cùng mục: "It maps exactly onto the black keys of the piano"; "pentatonic scale degrees are often related to the major scale, but with 4̂ and 7̂ omitted: 1̂–2̂–3̂–5̂–6̂". Viết lại cùng lúc với n1 (04/12/2026), ý không đổi, thêm ví dụ Đô – Rê – Mi – Sol – La (bài 16). Câu cũ: "Gam ngũ cung trùng năm phím đen của piano; ngũ cung trưởng là gam trưởng bỏ bậc 4 và bậc 7." Review (Claude Sonnet, agent riêng, 04/12/2026): bản sửa đầu "như Đô – Rê – Mi – Sol – La hay năm phím đen" mơ hồ (Đô – Rê – Mi – Sol – La là phím trắng; phím đen là một ngũ cung trưởng khác: Wikipedia "a G♭ (or equivalently, F♯) major pentatonic scale"); sửa theo chữ review đề xuất.'
+    review: dung
     luot_2: dung
     luot_2_nguon:
       - https://en.wikipedia.org/wiki/Pentatonic_scale

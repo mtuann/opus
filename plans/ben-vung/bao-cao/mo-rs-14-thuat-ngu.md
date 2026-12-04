@@ -25,7 +25,7 @@ Mỗi cặp: đếm trang trong `src/content/docs/` (grep, không phân biệt h
 |---|---|---|---|
 | `whole-note` | whole note | Nốt tròn: bằng hai nốt trắng | |
 | `quarter-note` | quarter note | Nốt đen: bằng nửa nốt trắng, hai nốt móc đơn | |
-| `pentatonic-scale` | pentatonic scale | Gam ngũ cung: gam năm nốt trong một quãng tám | Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7, như Đô – Rê – Mi – Sol – La hay năm phím đen của piano |
+| `pentatonic-scale` | pentatonic scale | Gam ngũ cung: gam năm nốt trong một quãng tám | Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7, như Đô – Rê – Mi – Sol – La; năm phím đen của piano cũng là một gam ngũ cung trưởng |
 | `secondary-dominant` | secondary dominant | Át phụ: hợp âm át của một bậc khác bậc I, chủ âm hóa bậc ấy | Ký hiệu V/V (át của bậc V), V/ii…; tiếng Anh còn gọi applied dominant |
 
 "Liên ba" không thành mục riêng: ghi ở Ghi chú của triplet (tìm kiếm thấy). Secondary dominant trước đây chưa thêm vì không mở được nguồn (`plans/ben-vung/ke-hoach-mo-rong.md` mục 5.3); nay có Glossary của OMT và OMT 1.0 "Applied chords". Bốn mục kia của 5.3 (harmonic rhythm, cent, double notes, half pedal) ngoài phạm vi L5, chưa làm.
@@ -42,4 +42,26 @@ Mỗi cặp: đếm trang trong `src/content/docs/` (grep, không phân biệt h
 - `root`: Ghi chú "Các nốt khác gọi theo quãng tính từ nốt gốc: nốt ba (third), nốt năm (fifth), nốt bảy (seventh). Khác bậc 3, bậc 7 (bậc của gam)" (n2).
 - `nhac-ly/tu-dien`: chữ trang không đổi (mã băm như cũ); `doi_chu` sửa 3 dòng trong khối hàng mới của `mo/thuat-ngu` (Son, modal mixture) và thêm 10 mục. Cột đầu (thuat_ngu, id thẻ ghi nhớ) không đổi chữ nào, nên tiến độ ôn thẻ đã lưu vẫn khớp.
 
-<!-- KET-QUA -->
+## Kiểm định
+
+- **Lượt 1** (Claude Opus 5.5): 13 nhận định mới hay viết lại cần nguồn (triplet n2, closely-related-keys n2, middle-c n2, modal-mixture n1–n2, root-position n2, root n2, whole-note n1, quarter-note n1, pentatonic-scale n1–n2, secondary-dominant n1–n2). Nguồn: Open Music Theory (Glossary, Triads, Notating Rhythm, Intro to Diatonic Modes), OMT 1.0 "Applied chords", giáo trình tiếng Việt. Bốn bản ghi chỉ thêm lời dịch khác ở Ghi chú (leading-tone, polychord, half-diminished-seventh; root-position phần "thế gốc") không có nhận định mới: lời dịch là lựa chọn của site.
+- **Lượt 2** (Claude Sonnet, agent con độc lập, không đọc lượt 1): 13/13 đúng. Đề xuất: chuỗi quãng 2T–2T–3t–2T–3t chỉ đúng cho ngũ cung trưởng; đã sửa (pentatonic-scale n1, n2 `da-sua`, nghĩa chỉ còn "gam năm nốt trong một quãng tám"). Trang OMT Pressbooks trả 403 cho lượt 2: dùng OMT 1.0, Wikipedia (tiếng Anh) và giáo trình.
+- **Review** (Claude Sonnet, agent riêng): 12 đúng, 1 phải sửa: Ghi chú ngũ cung "như Đô – Rê – Mi – Sol – La hay năm phím đen" mơ hồ (phím đen là một ngũ cung trưởng khác, Fa♯/Sol♭); sửa theo chữ đề xuất ("…như Đô – Rê – Mi – Sol – La; năm phím đen của piano cũng là một gam ngũ cung trưởng"). Đếm lại bảng tên: khớp. `doi_chu`: đúng.
+- **Kiểm mẫu** (Claude Opus 5.5, kiểm thay chủ repo): triplet n2, whole-note n1, secondary-dominant n2: 3 đúng.
+- Khóa lại 13 bản ghi (9 mở, 4 mới) và `nhac-ly/tu-dien` (mã băm trang như cũ) ngày 04/12/2026.
+
+## Kiểm thử
+
+- `node tools/khoa.mjs tinh`: mọi mục khớp.
+- `npm run build` (bản thật): đạt. `npm test`: 376 phép thử, 374 đạt, 2 bỏ qua (hai phép kiểm phạm vi chỉ chạy trên nhánh `moi/…`, `them/…`), 0 hỏng. `tests/chuyen.test.mjs` so chữ thật với site cũ (`.cache/site-cu` của thư mục chính, liên kết vào worktree): `doi_chu` của `nhac-ly/tu-dien` đủ.
+- `OPUS_TRINH_DUYET=chromium OPUS_TRANG="nhac-ly/tu-dien/" npm run test:trinh-duyet`: 444 đạt, 0 hỏng.
+- Không cần `../opus-zero` cho các kiểm thử trên (không tạo liên kết nào ở thư mục cha).
+
+## Cần chủ repo quyết
+
+- **Hợp âm ghép hay hợp âm kép** (polychord): mỗi tên một trang. Tạm giữ "hợp âm ghép" (tên Từ điển đang có; review cũng chọn: "kép" đã mang nghĩa khác ở nhịp kép, dấu thăng kép); đổi thì chỉ sửa bài 32.
+- **Chùm ba hay liên ba**: chọn chùm ba theo số trang và giáo trình, nhưng bài lõi 15 (tiêu đề mục "Liên ba") và nhãn công cụ tiết tấu dùng liên ba. Nếu muốn bài lõi giữ liên ba thì đảo lại (đổi `nghia` và Ghi chú của `triplet`), khi ấy 23 trang tác phẩm phải đổi.
+
+## Việc cho các phần sau
+
+Khi mở một trang ở phần 12, 13, 17–20 thì đổi tên bỏ theo bảng trên (danh sách trang ở cột "Trang còn dùng tên bỏ"); `luyen-tai/nghe-hop-am` gom ba việc (thế gốc, bậc 3/5/7 cho nốt hợp âm). Nhãn "liên ba" trong `src/scripts/tiet-tau.js` là việc mã (mức Vừa).

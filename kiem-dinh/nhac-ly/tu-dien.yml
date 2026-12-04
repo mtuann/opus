@@ -33,12 +33,12 @@ lan:
   - so: 4
     ngay: 2026-12-04
     nhanh: mo/rs-14-thuat-ngu
-    ma_bam: null
+    ma_bam: sha256:d98328b2634812e6354ba66d519ac83726e7de96661049c43437092652a32ce8
     nguoi:
       luot_1: 'Claude Opus 5.5 (lượt 1, mo/rs-14-thuat-ngu, 04/12/2026: trang không đổi chữ; bảng đổi theo dữ liệu: 9 bản ghi sửa ghi chú hay lời dịch, 4 thuật ngữ mới (whole note, quarter note, pentatonic scale, secondary dominant); chữ là dữ liệu, kiểm ở hồ sơ từng bản ghi; doi_chu thêm 10 mục, sửa 3 dòng của khối hàng mới mo/thuat-ngu)'
       luot_2: "Không có nhận định mới ở trang; nhận định của từng thuật ngữ qua lượt 2 ở hồ sơ bản ghi (Claude Sonnet, agent con, 04/12/2026: 13 câu, 13 đúng)"
-      review: null
-      kiem_mau: null
+      review: "Claude Sonnet (review, agent riêng, mo/rs-14-thuat-ngu, 04/12/2026): 13 nhận định mới hay sửa, 12 đúng, 1 phải sửa (pentatonic-scale n2: chữ mơ hồ về phím đen, đã sửa theo đề xuất); bảng tên đếm lại khớp; doi_chu đúng"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo (chủ repo giao phần 14, 04/12/2026): 3 nhận định mẫu (triplet n2, whole-note n1, secondary-dominant n2), đọc lại chữ bản ghi với nguồn (giáo trình tr. 53; OMT Glossary và Wikipedia Whole note; OMT 1.0 Applied chords): 3 đúng, 0 sai (plans/ben-vung/bao-cao/mo-rs-14-thuat-ngu.md)"
 ghi_chu: "Trang Từ điển (tầng lõi). Các hàng của bảng (150 mục cũ, 154 sau D3-L5) dựng từ src/data/thuat-ngu.yml bằng chỉ thị ::tu-dien (agent khác đang làm); mọi nhận định về nghĩa, ghi chú của hàng nằm ở hồ sơ từng bản ghi kiem-dinh/du-lieu/thuat-ngu/<id>.yml, không lặp ở đây. Tên nhóm (Tốc độ, Piano, Nhạc lý (Anh – Việt)…) và cột Nghĩa là lựa chọn của site. Hồ sơ trang này chỉ có chữ ngoài bảng: mô tả, đoạn mở đầu, đoạn mô tả thẻ ghi nhớ (câu ve-site: kiểm trên src/scripts/the-nho.js, bản chuyển từ ../opus-zero/docs/assets/js/flashcards.js, và trên tu-dien.md). Mục doi_chu liệt kê mọi ô bảng đổi chữ do D3-L5 sửa src/data/thuat-ngu.yml (cu = ô cũ của tu-dien.md, moi = ô mới sinh từ dữ liệu; cu null = hàng mới; moi null = ô bỏ trống). Chữ cần người giao sửa ở tu-dien.md: không có; tu-dien.md chưa đổi bảng sang chỉ thị nên khi gộp phải dựng lại từ dữ liệu, không giữ bảng cũ. Id thẻ ghi nhớ là chữ ô đầu (thuat_ngu): D3-L5 không đổi chữ nào ở cột đó, nên tiến độ ôn thẻ đã lưu vẫn khớp."
 nguon: []
 nhan_dinh:
@@ -838,7 +838,7 @@ doi_chu:
     moi:
       - "pentatonic scale"
       - "Gam ngũ cung: gam năm nốt trong một quãng tám"
-      - "Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7, như Đô – Rê – Mi – Sol – La hay năm phím đen của piano"
+      - "Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7, như Đô – Rê – Mi – Sol – La; năm phím đen của piano cũng là một gam ngũ cung trưởng"
     ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng mới pentatonic scale. Hồ sơ du-lieu/thuat-ngu/pentatonic-scale."
   - cu: null
     moi:
