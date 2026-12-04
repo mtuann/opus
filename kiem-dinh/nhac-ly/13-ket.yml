@@ -21,6 +21,15 @@ lan:
       luot_2: "không cần (câu ve-site, thủ tục hình)"
       review: "Claude Opus 5.5 (soát hình 2A, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
       kiem_mau: "Claude Opus 5.5 (soát hình 2A, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ma_bam: sha256:f33e3bf65c2c35a25b592d293fa5f98fb39d98e8914a75ccadab2a2023b69390
+    nguoi:
+      luot_1: "Claude Opus 5.5 (rà soát 12/2026 phần 13, mo/rs-13-hoa-am, 04/12/2026)"
+      luot_2: "Claude Sonnet 5.5 (agent con độc lập, 04/12/2026: 18/18 đúng)"
+      review: "Claude Sonnet 5.5 (agent review riêng, 04/12/2026: không lỗi nhạc lý, sửa hai ghi chú hồ sơ)"
+      kiem_mau: "Claude Opus 5.5 kiểm thay chủ repo, 04/12/2026: 13-ket n36, 19-at-phu-chuyen-giong n43, 24-napoli-sau-tang n36: 3/3 đúng"
 ghi_chu: 'Bài nhạc lý 13 (kết và câu nhạc). Nguồn chính: Open Music Theory (OMT), Introduction to Harmony, Cadences, and Phrase Endings (bản Pressbooks, đối chiếu LibreTexts 4.1 vì Pressbooks lúc đầu không mở được), The Phrase, Archetypes, and Unique Forms (đọc từng câu trích), Plagal Motion, Glossary; Encyclopaedia Britannica (Cadence) và Concise Oxford Dictionary of Music (qua Encyclopedia.com) cho plagal, "Amen", deceptive/interrupted; tài liệu Theme Form của Đại học California Irvine cho kết của câu trả lời; bản Mutopia ode.ly và IMSLP K. 467 cho ví dụ. WebFetch ngày 27/10/2026 (bản tóm tắt chữ, không phải HTML thô). Sửa chữ ở lượt 1: (1) ô "Êm, trang nghiêm" của kết plagal thành "Về chủ âm thẳng từ IV, không qua V" (cảm nhận chủ quan); (2) "câu nhạc thường dài 4 ô nhịp và kết thúc bằng một kết" thành "dài 4, 8 hoặc 16 ... thường kết thúc bằng một kết"; (3) câu hỏi, câu trả lời: thêm "thường", câu trả lời "kết mạnh hơn, thường là kết trọn" (sửa cả phần giải thích câu quiz 4); (4) câu về Ode to Joy: bỏ "hoàn hảo" và "giống hệt" (ô cuối của hai câu khác nhau); (5) "ở khắp nơi trong nhạc thời kỳ Cổ điển, đặc biệt ở Mozart và Haydn" thành "thường xuyên trong nhạc cổ điển phương Tây trước năm 1900"; (6) mục Nguồn (thay link chung và musictheory.net bằng các nguồn đã mở). Hai chữ lớn không kiểm được tới tận gốc mà giữ lại vì là cách ví của site, ghi rõ ở n4, n6, n8, n14: ví từng loại kết với dấu chấm hết, chấm phẩy, phẩy hay hỏi, và "như một câu hỏi". Khối abc: bốn khối soạn (I–IV–V–I; I–vi–IV–V; I–V–IV–I; I–V–V7–vi), một trích đoạn Ode to Joy; khối 4 dùng V7 chứ không phải V thuần (không sai kết lừa). Không tính là nhận định: tiêu đề mục, tiêu đề cột bảng "Loại, Hợp âm, Giống dấu câu, Cảm giác" (gộp vào n2-n16), chữ "Kết trọn:", "Kết nửa —" ... đứng trước khối abc đã tính ở n14-n16. Thuật ngữ tiếng Việt chưa có trong src/data/thuat-ngu.yml (cho D3-L5): "kết trọn / kết chưa trọn / kết nửa / kết plagal / kết lừa", "câu hỏi / câu trả lời" (antecedent / consequent), "đoạn nhạc" (period); đã có: cadence ("Kết"), phrase ("Câu nhạc"). Việc trang gọi hai câu ghép là "đoạn nhạc (period)" trùng chữ "đoạn" với section/period dùng ở trang khác (cần D3-L5 xem).'
 nguon:
   - id: omt-intro
@@ -59,6 +68,14 @@ nguon:
     bac: 2
     ten: 'Theme Form (tài liệu khóa học, Đại học California Irvine, PDF): period gồm antecedent và consequent; consequent "usually a perfect authentic cadence"'
     link: https://music.arts.uci.edu/abauer/5.3/downloads/Theme_Form.pdf
+  - id: mt21c-voice
+    bac: 2
+    ten: Robert Hutchinson, Music Theory for the 21st-Century Classroom, 26.7 Voice Leading Root Position Triads in Four Parts
+    link: https://musictheory.pugetsound.edu/mt21c/VoiceLeadingFourPartsRootPosition.html
+  - id: mt21c-objectionable
+    bac: 2
+    ten: Robert Hutchinson, Music Theory for the 21st-Century Classroom, 26.3 Objectionable Parallels
+    link: https://musictheory.pugetsound.edu/mt21c/ObjectionableParallels.html
 nhan_dinh:
   - id: n1
     cau: Kết (cadence) là chuỗi hợp âm ở cuối một câu nhạc, cho người nghe biết câu đã xong hay còn tiếp.
@@ -387,11 +404,12 @@ nhan_dinh:
     nguon:
       - brit-cadence
       - cod-cadence
-    ket_qua: dung
-    ghi_chu: 'Xem n12. Lựa chọn sai: I, IV.'
+    ket_qua: da-bo
+    ghi_chu: 'Xem n12. Lựa chọn sai: I, IV. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): bỏ câu hỏi "Kết lừa thường đi từ V đến đâu?" (lặp bảng), thay bằng câu đọc khuông n36 (L3). Ý câu vẫn ở bảng (n12) và n16.'
     luot_2: dung
     luot_2_nguon: [ "https://musictheory.pugetsound.edu/mt21c/cadences.html" ]
     luot_2_ghi_chu: Deceptive V-vi.
+    review: dung
   - id: n33
     cau: 'Câu hỏi 4: Trong một đoạn nhạc, câu hỏi thường kết thúc bằng kết nửa (đáp án); câu trả lời thường kết thúc bằng kết mạnh hơn, thường là kết trọn.'
     loai: dinh-nghia
@@ -415,6 +433,18 @@ nhan_dinh:
     ket_qua: dung
     ghi_chu: "Kiểm trên bản xem (npm run build:xem, 06/11/2026: HTML trong dist/<trang>/index.html) và module dựng hình (src/scripts/ve-thoi-gian.js, hàm ghi dưới; vị trí mỗi mục là phần trăm của trục, tests/thoi-gian.test.mjs đọc lại); ảnh chụp 360 và 1280 px. hinhDoanNhac. Khớp câu \"Ode to Joy … câu đầu dừng ở Rê (thuộc hợp âm V, kết nửa), câu sau giống câu đầu ở ba ô nhịp đầu nhưng kết ở Đô (chủ âm, kết trọn)\", gạch đầu dòng câu hỏi / câu trả lời và khuông (ô 1–3 và 5–7 cùng nốt; ô 4 E3/2 D/ D2, ô 8 D3/2 C/ C2). Soát hình 2A (gộp review và kiểm mẫu): đối chiếu trên bản xem (npm run build:xem 07/11/2026, dist/<trang>/index.html) và module src/scripts/ve-thoi-gian.js. Câu hỏi ô 1–4, câu trả lời ô 5–8; ô 1–3 và 5–7 cùng màu (khuông: hai nhóm ô trùng nốt và hợp âm); ô 4 \"kết nửa\" (câu đầu dừng ở Rê), ô 8 \"kết trọn\" (kết ở Đô), hai màu khác nhau. Đúng."
     review: dung
+  - id: n36
+    cau: 'Câu hỏi 1 (đọc khuông ngay trên, Sol trưởng: Sol trưởng, rồi Rê – Fa♯ – La – Đô, rồi Mi – Sol – Si): hai hợp âm cuối là V7 – vi, tức kết lừa (V đi về vi thay vì về I).'
+    loai: dinh-nghia
+    nguon:
+      - omt-intro
+      - brit-cadence
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3. Gam Sol trưởng: bậc V là Rê (Rê – Fa♯ – La, thêm Đô là V7), bậc vi là Mi thứ (Mi – Sol – Si). OMT Intro to Harmony: deceptive cadence là V (V7) đi về vi thay vì I; khớp n12, n16 và khối 4 của trang (V7 – vi vẫn là kết lừa, ghi chú khối 4 cũ).'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Deceptive_cadence" ]
+    luot_2_ghi_chu: "Khuông K:G: [Bdg]/G, = Sol; [Acf] (f = Fa♯) + bè trầm Rê = D7; [GBg]/E, = Mi thứ (vi của Sol). Wikipedia: kết lừa là V (V7)–vi thay vì I. Khuông khớp câu."
+    review: dung
 khuong_nhac:
   - khoi: 1
     loai: vi-du-soan
@@ -424,7 +454,7 @@ khuong_nhac:
       - giong
       - hop-am
     ket_qua: dung
-    ghi_chu: 'Soạn cho trang này. M:2/2, L:1/2, K:C, bốn hợp âm: [C,EGc] [F,FAc] | [G,DGB] [C,EGc] = I – IV – V – I; mỗi ô hai hợp âm nốt trắng. Hai hợp âm cuối V – I: cả hai ở thể gốc (bass G rồi C), nốt trên cùng đi B rồi c (chủ âm) nên đúng định nghĩa kết trọn (n3). abcjs (public/vendor/abcjs-basic-min.js, parseOnly) không cảnh báo; mỗi ô đủ độ dài theo tools/khuong-nhac.mjs (15 khối của bốn trang, 0 lỗi).'
+    ghi_chu: 'Soạn cho trang này. M:2/2, L:1/2, K:C, bốn hợp âm: [C,EGc] [F,FAc] | [G,DGB] [C,EGc] = I – IV – V – I; mỗi ô hai hợp âm nốt trắng. Hai hợp âm cuối V – I: cả hai ở thể gốc (bass G rồi C), nốt trên cùng đi B rồi c (chủ âm) nên đúng định nghĩa kết trọn (n3). abcjs (public/vendor/abcjs-basic-min.js, parseOnly) không cảnh báo; mỗi ô đủ độ dài theo tools/khuong-nhac.mjs (15 khối của bốn trang, 0 lỗi). L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): viết lại thành khuông kép: [V:RH] [EGc] [FAc] | [DGB] [EGc] |] ; [V:LH] C, F, | G, C, |]. So nốt với khuông cũ: tách nốt trầm, nốt không đổi. tools/khuong-nhac.mjs: 0 lỗi.'
   - khoi: 2
     loai: vi-du-soan
     kiem:
@@ -433,7 +463,7 @@ khuong_nhac:
       - giong
       - hop-am
     ket_qua: dung
-    ghi_chu: 'Soạn cho trang này. [C,EGc] [A,EAc] | [F,FAc] [G,DGB] = I – vi – IV – V: câu dừng ở V (nốt trên cùng B, hợp âm G B D), đúng kết nửa (n7); nghe như câu hỏi (n14). Không cảnh báo abcjs; ô đủ độ dài.'
+    ghi_chu: 'Soạn cho trang này. [C,EGc] [A,EAc] | [F,FAc] [G,DGB] = I – vi – IV – V: câu dừng ở V (nốt trên cùng B, hợp âm G B D), đúng kết nửa (n7); nghe như câu hỏi (n14). Không cảnh báo abcjs; ô đủ độ dài. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): khuông kép [V:RH] [EGc] [EAc] | [FAc] [DGB] |] ; [V:LH] C, A, | F, G, |]. Tách nốt trầm, nốt không đổi.'
   - khoi: 3
     loai: vi-du-soan
     kiem:
@@ -442,7 +472,7 @@ khuong_nhac:
       - giong
       - hop-am
     ket_qua: dung
-    ghi_chu: 'Soạn cho trang này. [C,EGc] [G,DGB] | [F,FAc] [C,EGc] = I – V – IV – I: hai hợp âm cuối IV – I, bass F rồi C, đúng kết plagal (n9, n15). Không cảnh báo abcjs; ô đủ độ dài.'
+    ghi_chu: 'Soạn cho trang này. [C,EGc] [G,DGB] | [F,FAc] [C,EGc] = I – V – IV – I: hai hợp âm cuối IV – I, bass F rồi C, đúng kết plagal (n9, n15). Không cảnh báo abcjs; ô đủ độ dài. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): khuông kép [V:RH] [EGc] [DGB] | [FAc] [EGc] |] ; [V:LH] C, G, | F, C, |]. Tách nốt trầm, nốt không đổi.'
   - khoi: 4
     loai: vi-du-soan
     kiem:
@@ -451,7 +481,7 @@ khuong_nhac:
       - giong
       - hop-am
     ket_qua: dung
-    ghi_chu: 'Soạn cho trang này. [C,EGc] [G,DGB] | [G,DFB] [A,EAc]: ô 2 có V7 (G B D F; ghi [G,DFB]) rồi vi (A C E) ở hợp âm cuối, bass G rồi A: V – vi thay vì I, đúng kết lừa (n12, n16). Hợp âm [G,DFB] là V7, không phải V thuần như chữ "V đi về vi" của trang; V7 – vi vẫn là kết lừa (Britannica: cadence bắt đầu từ chức năng dominant mà không về chủ). Không cảnh báo abcjs; ô đủ độ dài.'
+    ghi_chu: 'Soạn cho trang này. [C,EGc] [G,DGB] | [G,DFB] [A,EAc]: ô 2 có V7 (G B D F; ghi [G,DFB]) rồi vi (A C E) ở hợp âm cuối, bass G rồi A: V – vi thay vì I, đúng kết lừa (n12, n16). Hợp âm [G,DFB] là V7, không phải V thuần như chữ "V đi về vi" của trang; V7 – vi vẫn là kết lừa (Britannica: cadence bắt đầu từ chức năng dominant mà không về chủ). Không cảnh báo abcjs; ô đủ độ dài. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L2 (ý (N) của file rà soát, đã xác minh): khuông kép [V:RH] [EGc] [DGB] | [DFB] [CEc] |] ; [V:LH] C, G, | G, A, |]. Khuông cũ [G,DFB] [A,EAc] có quãng 5 song song giữa bè trầm và bè tenor (Sol3–Rê4 rồi La3–Mi4); MT21C 26.3 dặn tránh, bài 21 của site dạy tránh. Sửa hợp âm vi thành La3 | Đô4 Mi4 Đô5: cảm âm Si lên Đô, Rê xuống Đô, Fa xuống Mi, ngược chiều bè trầm, vi nhân đôi nốt ba (MT21C 26.7, Principle 26.7.4 và ví dụ 26.7.6: cách viết kết lừa khi cảm âm ở bè trên cùng). Vẫn V7 – vi nên câu n12, n16 đúng. Script kiểm từng cặp bè: hết song song.'
   - khoi: 5
     loai: trich-doan
     kiem:
@@ -462,6 +492,15 @@ khuong_nhac:
       - doi-chieu-an-ban
     ket_qua: dung
     ghi_chu: 'Trích đoạn tác phẩm thật: Beethoven, Giao hưởng số 9, chương 4, giai điệu Ode to Joy (8 ô nhịp đầu), đối chiếu với bản Mutopia ode.ly (L. V. Beethoven, public domain; bản này ở Sol trưởng, giai điệu soprano B B C D | D C B A | G G A B | B. A A2 || B B C D | D C B A | G G A B | A. G G2). Khối abc ở Đô trưởng, M:4/4, L:1/4: E E F G | G F E D | C C D E | E3/2 D/ D2 | E E F G | G F E D | C C D E | D3/2 C/ C2: dịch xuống từ Sol về Đô, đúng từng nốt và độ dài (30 nốt, 8 ô). Hợp âm ghi trên khối (C, G, C, G | C, G, C, G rồi C): ô 4 hợp âm G khi giai điệu dừng ở Rê = bậc V, kết nửa; ô 8 về C ở nốt Đô = chủ âm, kết trọn; khớp các bè alto, tenor của bản Mutopia (cuối câu đầu: soprano a, alto fis, tenor d = hợp âm V của Sol trưởng; cuối câu sau: soprano g, alto d, tenor b = I). Hồ sơ 04-nhip.yml (lượt D3-L1) đã đối chiếu chính giai điệu này với ba bản phổ gốc. Khác bản gốc: chuyển Rê trưởng sang Đô trưởng, viết nhịp 4/4 (bản gốc alla breve); trang này không nói tốc độ. Không cảnh báo abcjs.'
+  - khoi: 6
+    loai: vi-du-soan
+    kiem:
+      - cu-phap
+      - nhip
+      - giong
+      - hop-am
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3: khuông cho câu hỏi 1. K:G, M:2/2, L:1/2, khuông kép: [V:RH] [Bdg] [Acf] | [GBg]2 |] ; [V:LH] G, D, | E,2 |]: I (Sol trưởng) – V7 (Rê3 La4 Đô5 Fa♯5) – vi (Mi3 Sol4 Si4 Sol5, nhân đôi nốt ba như khối 4). Không quãng 5, 8 song song. tools/khuong-nhac.mjs: 0 lỗi.'
 doi_chu:
   - cu: Êm, trang nghiêm
     moi: Về chủ âm thẳng từ IV, không qua V
@@ -488,7 +527,103 @@ doi_chu:
   - cu: "câu hỏi: Trong một đoạn nhạc, câu hỏi thường kết thúc bằng gì? | ✓ Kết nửa | Kết trọn | Kết plagal | Câu trả lời mới kết thúc bằng kết trọn."
     moi: "câu hỏi: Trong một đoạn nhạc, câu hỏi thường kết thúc bằng gì? | ✓ Kết nửa | Kết trọn | Kết plagal | Câu trả lời thường kết thúc bằng kết mạnh hơn, thường là kết trọn."
     ly_do: "n33 (da-sua): cùng lý do n21."
+  - cu:
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        [C,EGc] [F,FAc] | [G,DGB] [C,EGc] |]
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        [C,EGc] [A,EAc] | [F,FAc] [G,DGB] |]
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        [C,EGc] [G,DGB] | [F,FAc] [C,EGc] |]
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        [C,EGc] [G,DGB] | [G,DFB] [A,EAc] |]
+    moi:
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [EGc] [FAc] | [DGB] [EGc] |]
+        [V:LH] C, F, | G, C, |]
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [EGc] [EAc] | [FAc] [DGB] |]
+        [V:LH] C, A, | F, G, |]
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [EGc] [DGB] | [FAc] [EGc] |]
+        [V:LH] C, G, | F, C, |]
+      - |-
+        khuông:  | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [EGc] [DGB] | [DFB] [CEc] |]
+        [V:LH] C, G, | G, A, |]
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bốn khuông kết viết khuông kép (nốt giữ nguyên); L2 kết lừa: hợp âm vi thành La3 | Đô4 Mi4 Đô5, bỏ quãng 5 song song (khuong_nhac khối 4); L3 câu hỏi đọc khuông thay câu \"Kết lừa thường đi từ V đến đâu?\" (n36, khối 6; n32 da-bo)."
+  - cu: null
+    moi:
+      - |-
+        khuông: Khuông cho câu hỏi 1 (Sol trưởng) | X:2
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:G
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [Bdg] [Acf] | [GBg]2 |]
+        [V:LH] G, D, | E,2 |]
+      - "câu hỏi: Khuông ngay trên ở Sol trưởng. Hai hợp âm cuối tạo thành kết gì? | ✓ Kết lừa | Kết trọn | Kết nửa | Rê – Fa♯ – La – Đô là V7 của Sol trưởng; hợp âm cuối Mi – Sol – Si là vi (Mi thứ). V đi về vi thay vì về I: kết lừa."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bốn khuông kết viết khuông kép (nốt giữ nguyên); L2 kết lừa: hợp âm vi thành La3 | Đô4 Mi4 Đô5, bỏ quãng 5 song song (khuong_nhac khối 4); L3 câu hỏi đọc khuông thay câu \"Kết lừa thường đi từ V đến đâu?\" (n36, khối 6; n32 da-bo)."
+  - cu: "câu hỏi: Kết lừa thường đi từ V đến đâu? | I | ✓ vi | IV | Thay vì về chủ, nhạc rẽ sang vi."
+    moi: null
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bốn khuông kết viết khuông kép (nốt giữ nguyên); L2 kết lừa: hợp âm vi thành La3 | Đô4 Mi4 Đô5, bỏ quãng 5 song song (khuong_nhac khối 4); L3 câu hỏi đọc khuông thay câu \"Kết lừa thường đi từ V đến đâu?\" (n36, khối 6; n32 da-bo)."
 mo_khoa:
   - ngay: 2026-11-06
     nhanh: mo/hinh-dot-2a
     ly_do: "thêm hình (đợt hình 2): lưới phách, dải thời gian vẽ lại chữ và bảng của trang"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ly_do: "Rà soát 12/2026 phần 13 (mo/rs-13-hoa-am): L1 khuông kép cho ví dụ hợp âm, bỏ số chỉ nhịp lạ; L2 dẫn bè; L3 một câu hỏi đọc khuông; L8 hộp Trên phím đàn và link; đổi tên thuật ngữ theo phần 14"

@@ -29,7 +29,11 @@ L:1/2
 M:4/2
 Q:1/2=60
 K:C
-[C,EGc] [F,FAc] [G,DFB] [C,EGc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [FAc] [DFB] [EGc] |]
+[V:LH] C, F, G, C, |]
 ```
 
 Bè trầm **V → I** (đi xuống quãng 5, hay lên quãng 4) là chuyển động của **kết trọn** (V – I), loại kết nghe dứt khoát nhất trong nhạc cổ điển phương Tây.
@@ -52,7 +56,11 @@ L:1/2
 M:2/2
 Q:1/2=50
 K:D
-[D,FAd] [A,,EAc] | [B,,FBd] [F,,FAc] | [G,,GBd] [D,FAd] | [G,,GBd] [A,,EAc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [FAd] [EAc] | [FBd] [FAc] | [GBd] [FAd] | [GBd] [EAc] |]
+[V:LH] D, A,, | B,, F,, | G,, D, | G,, A,, |]
 ```
 
 ## Trong giọng thứ
@@ -66,7 +74,11 @@ L:1/2
 M:4/2
 Q:1/2=60
 K:Am
-[A,,EAc] [D,DFA] [E,D^GB] [A,,EAc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EAc] [FAd] [D^GB] [EAc] |]
+[V:LH] A,, D, E, A,, |]
 ```
 
 ## Dẫn bè
@@ -90,15 +102,29 @@ Chủ: **G** (I), **Em** (vi). Hạ át: **C** (IV), **Am** (ii). Át: **D7** (V
 </details>
 
 :::tip[Luyện tập kèm theo]
-[Vòng quãng năm](/opus/luyen-tap/hoa-bieu/#vong-quang-nam): chọn từng giọng và bấm "Nghe I – IV – V – I".
+[Vòng quãng năm](/opus/luyen-tap/hoa-bieu/#vong-quang-nam): chọn từng giọng và bấm "Nghe I – IV – V – I". Rồi tập nhận ra các vòng hợp âm bằng tai ở [Nghe tiến trình hòa âm](/opus/luyen-tai/nghe-tien-trinh/): nghe bè trầm trước.
 :::
 
+```abc
+X:4
+T:Khuông cho câu hỏi 1 (Rê trưởng)
+L:1/4
+M:4/4
+Q:1/4=80
+K:D
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [GBd]4 |]
+[V:LH] G,4 |]
+```
+
 ```quiz
-? Trong Đô trưởng, hợp âm nào có chức năng át?
-- F
-+ G
-- Am
-> G là bậc V.
+? Khuông ngay trên ở Rê trưởng. Hợp âm ấy có chức năng gì?
++ Hạ át
+- Chủ
+- Át
+> Ba nốt Sol – Si – Rê là hợp âm Sol trưởng (G), bậc IV của Rê trưởng: chức năng hạ át.
 ? Hợp âm nào có thể thay thế cho I vì cùng chức năng chủ?
 - IV
 + vi

@@ -21,7 +21,11 @@ L:1/2
 M:3/2
 Q:1/2=60
 K:Cm
-[F,FA_d] [G,DG=B] [C,EGc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [FA_d] [DG=B] [EGc] |]
+[V:LH] F, G, C, |]
 ```
 
 ## Hợp âm sáu tăng (+6)
@@ -54,8 +58,12 @@ Hợp âm sáu Đức thường đi qua **i6/4** trước khi đến V, để tr
 
 ## Nghe trong tác phẩm thật
 
-- Beethoven, chương 1 Sonata *"Ánh trăng"* Op. 27 số 2: hợp âm Napoli xuất hiện ngay ở ô nhịp thứ 3.
+- Beethoven, chương 1 Sonata *"Ánh trăng"* Op. 27 số 2: hợp âm Napoli xuất hiện ngay ở ô nhịp thứ 3 (xem [bài học tác phẩm](/opus/piano/tac-pham/beethoven-anh-trang/)).
 - Hợp âm sáu tăng có mặt trong nhạc của Mozart, Beethoven, Schubert, thường ngay trước hợp âm át. Khi nghe một hợp âm "nhói" ngay trước một hợp âm át lớn, rất có thể đó là +6.
+
+:::tip[Trên phím đàn]
+Chơi N6 – V – i ở Đô thứ như ví dụ đầu bài: tay trái Fa, Sol, Đô; tay phải Fa – La♭ – Rê♭, rồi Rê – Sol – Si, rồi Mi♭ – Sol – Đô. Ngón trên cùng đi Rê♭ xuống Si, bước quãng 3 giảm của hợp âm Napoli. Rồi tìm hợp âm này ở nửa sau ô 3 của [Sonata "Ánh trăng"](/opus/piano/tac-pham/beethoven-anh-trang/) (Rê trưởng, nốt Fa♯ ở bè trầm, trong Đô♯ thứ).
+:::
 
 ## Bài tập viết
 
@@ -70,12 +78,26 @@ Hợp âm sáu Đức thường đi qua **i6/4** trước khi đến V, để tr
 
 </details>
 
+```abc
+X:3
+T:Khuông cho câu hỏi 1 (Mi thứ)
+L:1/2
+M:3/2
+Q:1/2=60
+K:Em
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [Ac=f] [FB^d] [GBe] |]
+[V:LH] A, B, E, |]
+```
+
 ```quiz
-? Hợp âm Napoli trong Đô thứ là hợp âm gì?
-+ Rê♭ trưởng
-- Rê thứ
-- Rê giảm
-> Hợp âm trưởng trên bậc 2 bị hạ.
+? Khuông ngay trên ở Mi thứ. Hợp âm đầu tiên là gì?
++ N6: Fa trưởng, đảo 1
+- iv (La thứ)
+- ii° (Fa♯ giảm)
+> La – Đô – Fa♮ xếp chồng quãng 3 thành Fa – La – Đô: Fa trưởng, hợp âm trên bậc 2 bị hạ (♭II) của Mi thứ. Nốt La ở bè trầm là nốt ba, nên đây là đảo 1: N6. Nốt Fa♮ ở trên cùng đi xuống Rê♯, cảm âm của Mi.
 ? Hai nốt của quãng 6 tăng giải quyết về đâu?
 + Ra ngoài, về quãng 8 trên bậc 5
 - Vào trong, về đồng âm

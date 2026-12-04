@@ -11,12 +11,16 @@ Lấy hợp âm **V của Sol trưởng** (là Rê trưởng, D) và chèn nó t
 
 ```abc
 X:1
-T:I – V/V – V – I trong Đô trưởng (D7 là át phụ của G)
+T:I – V7/V – V – I trong Đô trưởng (D7 là át phụ của G)
 L:1/2
 M:4/2
 Q:1/2=60
 K:C
-[C,EGc] [D,^FAc] [G,DGB] [C,EGc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [D^Fc] [DGB] [EGc] |]
+[V:LH] C, D, G, C, |]
 ```
 
 Tương tự, có thể có **V/ii, V/iii, V/IV, V/vi**: hợp âm át của bất kỳ hợp âm trưởng hoặc thứ nào trong giọng.
@@ -55,7 +59,11 @@ L:1/2
 M:4/2
 Q:1/2=66
 K:C
-[C,EGc] [F,FAc] [A,EAc] [D,D^FA] | [G,DGB]4 |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [FAc] [EAc] [D^FA] | [DGB]4 |]
+[V:LH] C, F, A, D, | G,4 |]
 ```
 
 Đọc theo hai giọng:
@@ -77,6 +85,10 @@ K:C
 
 Trong hình thức sonata, phần trình bày **chuyển sang giọng át** (hoặc giọng trưởng song song nếu ở giọng thứ) cho chủ đề 2, tạo xung đột giữa hai giọng; phần tái hiện đưa chủ đề 2 **về giọng chính**, giải quyết xung đột đó.
 
+:::tip[Trên phím đàn]
+Chơi I – V7/V – V – I như ví dụ đầu bài (tay trái nốt trầm, tay phải ba nốt), rồi ở Sol trưởng (G – A7 – D – G) và Fa trưởng (F – G7 – C – F). Ở hợp âm V7/V, để ý ngón chơi cảm âm tạm thời (Fa♯ trong Đô trưởng) đi lên nửa cung, còn ngón chơi nốt bảy (Đô) đi xuống.
+:::
+
 ## Bài tập viết
 
 1. Trong Sol trưởng, V/V là hợp âm gì? Nó chứa nốt "lạ" nào?
@@ -92,12 +104,26 @@ Trong hình thức sonata, phần trình bày **chuyển sang giọng át** (ho�
 
 </details>
 
+```abc
+X:3
+T:Khuông cho câu hỏi 1 (Fa trưởng)
+L:1/2
+M:4/2
+Q:1/2=60
+K:F
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [Acf] [G=Bf] [Gce] [Acf] |]
+[V:LH] F,, G,, C, F,, |]
+```
+
 ```quiz
-? V/V trong Đô trưởng là hợp âm gì?
-+ D (Rê trưởng)
-- G (Sol trưởng)
-- Dm (Rê thứ)
-> Hợp âm át của G là D.
+? Khuông ngay trên ở Fa trưởng. Hợp âm thứ hai là gì?
++ V7/V, át phụ dẫn về C
+- V7 của Fa trưởng
+- ii (Sol thứ)
+> Sol – Si♮ – Fa là G7 (thiếu nốt Rê). Si♮ không có trong Fa trưởng (hóa biểu có Si♭); nó là cảm âm tạm thời đi lên Đô, nên G7 là át phụ của C (V của Fa trưởng): V7/V.
 ? Dấu hiệu thường gặp của át phụ trên bản nhạc là gì?
 + Một dấu hóa bất thường xuất hiện rồi biến mất ngay
 - Hóa biểu thay đổi

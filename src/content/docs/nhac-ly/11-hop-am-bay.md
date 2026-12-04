@@ -57,10 +57,10 @@ Chồng thêm một quãng 3 lên hợp âm ba, ta được **hợp âm bảy**:
 X:1
 T:5 loại hợp âm bảy
 L:1/4
-M:5/2
+M:4/4
 Q:1/4=80
 K:C
-[CEGB]2 [G,B,DF]2 [DFAc]2 [B,DFA]2 [B,DF_A]2 |]
+[CEGB]4 | [G,B,DF]4 | [DFAc]4 | [B,DFA]4 | [B,DF_A]4 |]
 ```
 
 ## Hợp âm bảy át (V7)
@@ -79,7 +79,11 @@ L:1/2
 M:2/2
 Q:1/2=60
 K:C
-[G,B,DF]2 | [C,CEG]2 |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [B,DF]2 | [CE]2 |]
+[V:LH] G,2 | C,2 |]
 ```
 
 ## Thể đảo của hợp âm bảy
@@ -115,12 +119,26 @@ Thể đảo giúp tay di chuyển ít: từ Đô–Mi–Sol sang Đô–Fa–La
 [Nhận biết hợp âm](/opus/luyen-tai/nghe-hop-am/#luyen-voi-cong-cu) bộ hợp âm bảy, và [xây hợp âm](/opus/luyen-tap/xay-hop-am/) bài "Hợp âm bảy".
 :::
 
+```abc
+X:4
+T:Khuông cho câu hỏi 1
+L:1/4
+M:4/4
+Q:1/4=80
+K:C
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [CF]4 |]
+[V:LH] A,4 |]
+```
+
 ```quiz
-? Hợp âm Đô trưởng có Mi ở bè trầm là thể nào?
-- Thể gốc
-+ Đảo 1
-- Đảo 2
-> Nốt ba ở bè trầm là đảo 1, ký hiệu C/E hoặc số 6.
+? Hợp âm ở khuông ngay trên là hợp âm gì, ở thể nào?
++ Fa trưởng, đảo 1
+- La thứ, thể gốc
+- Fa trưởng, đảo 2
+> Ba nốt La, Đô, Fa xếp chồng quãng 3 thành Fa – La – Đô: Fa trưởng. Nốt ở bè trầm là La, nốt ba của hợp âm, nên đây là đảo 1 (F/A, số 6).
 ? Hợp âm bảy át được xây trên bậc nào?
 - Bậc 1
 - Bậc 4

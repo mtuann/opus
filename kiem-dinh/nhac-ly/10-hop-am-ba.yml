@@ -21,6 +21,15 @@ lan:
       luot_2: "không cần (câu ve-site, thủ tục hình)"
       review: "Claude Opus 5.5 (soát hình 2B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
       kiem_mau: "Claude Opus 5.5 (soát hình 2B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ma_bam: sha256:ee9ea6c8a70ac5b6ff904f25f772e9cc4555168febeaee0085ecc40e8aef294c
+    nguoi:
+      luot_1: "Claude Opus 5.5 (rà soát 12/2026 phần 13, mo/rs-13-hoa-am, 04/12/2026)"
+      luot_2: "Claude Sonnet 5.5 (agent con độc lập, 04/12/2026: 18/18 đúng)"
+      review: "Claude Sonnet 5.5 (agent review riêng, 04/12/2026: không lỗi nhạc lý, sửa hai ghi chú hồ sơ)"
+      kiem_mau: "Claude Opus 5.5 kiểm thay chủ repo, 04/12/2026: 13-ket n36, 19-at-phu-chuyen-giong n43, 24-napoli-sau-tang n36: 3/3 đúng"
 ghi_chu: 'Trang hợp âm ba (tầng lõi). Nguồn chính: Open Music Theory (OMT), Triads, Roman Numerals, Chord Symbols; đối chiếu Mount (FFF) ch. 13 (xếp chồng quãng 3 cho từng loại), 16 (gam thứ hòa âm), 17 (vii°). WebFetch ngày 27/10/2026 (trả bản tóm tắt chữ, không phải HTML thô; chữ trích đã hỏi lại nhiều chiều). Chỗ sửa trang: mô tả và đoạn mở đầu ("cơ bản nhất" thành "ít nốt nhất"); cột Cảm giác của bảng bốn loại theo OMT Triads; mục giọng thứ (gam tự nhiên, riêng V và vii° nâng bậc 7; ghi chú về III+); câu hỏi kiểm tra cuối trang; mục Nguồn. Mục doi_chu tự viết (không build được); người giao chạy lại so-chu --doi-chu để chuẩn hóa dấu nháy. Chưa chắc: không có. Nguồn không nói thẳng: bảng La thứ suy ra từ định nghĩa chất lượng hợp âm của OMT/Mount và gam La thứ tự nhiên/hòa âm (nguồn không liệt kê đủ bảy hợp âm của giọng thứ). Câu về site: các trang chưa chuyển (luyen-tap/ban-phim, luyen-tai/nghe-hop-am, luyen-tap/xay-hop-am, piano/hop-am-rai) kiểm trên ../opus-zero/docs/ và JavaScript cũ. Thuật ngữ trang dùng mà src/data/thuat-ngu.yml chưa có (cho D3-L5): root (nốt gốc), third, fifth (nốt ba, nốt năm), major/minor/diminished/augmented triad (hợp âm trưởng, thứ, giảm, tăng), Roman numeral (số La Mã), harmonic minor (gam thứ hòa âm), natural minor (gam thứ tự nhiên); đã có: chord, triad, leading tone.'
 nguon:
   - id: omt-triads
@@ -254,10 +263,11 @@ nhan_dinh:
     loai: so-lieu
     nguon: *a1
     ket_qua: dung
-    ghi_chu: Khối abc 2, khớp bảng bảy hợp âm của Đô trưởng. Xem khuong_nhac.
+    ghi_chu: 'Khối abc 2, khớp bảng bảy hợp âm của Đô trưởng. Xem khuong_nhac. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): khuông viết lại theo nhịp 4/4, mỗi hợp âm một ô nốt tròn (bỏ M:7/4 sinh ra vì đếm hợp âm); nốt và thứ tự không đổi, nên câu vẫn đúng.'
     luot_2: dung
     luot_2_nguon: [ "https://viva.pressbooks.pub/openmusictheory/chapter/triads/", "https://viva.pressbooks.pub/openmusictheory/chapter/roman-numerals/" ]
     luot_2_ghi_chu: "Kiểm chuỗi ABC nêu trong câu: bảy hợp âm ba của Đô trưởng đúng."
+    review: dung
   - id: n22
     cau: Giọng thứ xây hợp âm từ gam thứ tự nhiên, riêng bậc V và vii° dùng cảm âm được nâng (như ở gam thứ hòa âm), để bậc V có cảm âm và trở thành hợp âm trưởng.
     loai: quy-tac
@@ -306,13 +316,14 @@ nhan_dinh:
     ghi_chu: 'Chưa chuyển: ../opus-zero/docs/luyen-tai/nghe-hop-am.md có "## Luyện với công cụ" (dòng 67). Lô chuyển giữ mục và neo. Review: trang đích đã chuyển: src/content/docs/luyen-tai/nghe-hop-am.md dòng 70 "## Luyện với công cụ" với ::cong-cu{ten="chord-trainer"}; dist có id="luyen-voi-cong-cu".'
     review: dung
   - id: n27
-    cau: "Hợp âm ba ở thế gốc: tay phải ngón 1-3-5, tay trái 5-3-1. Chơi khối, rồi rải từng nốt, rồi thử các hình đệm (Alberti, valse)."
+    cau: "Hợp âm ba ở thể gốc: tay phải ngón 1-3-5, tay trái 5-3-1. Chơi khối, rồi rải từng nốt, rồi thử các hình đệm (Alberti, valse)."
     loai: khuyen-tap
     nguon: []
     ket_qua: khong-can-nguon
-    ghi_chu: 'Lời khuyên tập, khớp ../opus-zero/docs/piano/hop-am-rai.md: bảng ngón bấm "Thể gốc | Đô–Mi–Sol | quãng 3 + quãng 3 | 1-3-5 | 5-3-1", và các mục "Hợp âm rải gãy", hình đệm valse, bass Alberti.'
+    ghi_chu: 'Lời khuyên tập, khớp ../opus-zero/docs/piano/hop-am-rai.md: bảng ngón bấm "Thể gốc | Đô–Mi–Sol | quãng 3 + quãng 3 | 1-3-5 | 5-3-1", và các mục "Hợp âm rải gãy", hình đệm valse, bass Alberti. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): "thế gốc" đổi thành "thể gốc" theo bảng tên của phần 14 (plans/ben-vung/bao-cao/mo-rs-14-thuat-ngu.md; Từ điển root-position); ý câu không đổi.'
     luot_2: dung
     luot_2_ghi_chu: Lời khuyên tập hợp lý, hợp cách dạy phổ biến.
+    review: dung
   - id: n28
     cau: Trang "Hợp âm, hợp âm rải và hình đệm" (/opus/piano/hop-am-rai/) có hình đệm Alberti và valse.
     loai: ve-site
@@ -367,11 +378,12 @@ nhan_dinh:
     cau: Hợp âm Đô – Mi – Sol♯ là hợp âm tăng (hai quãng 3 trưởng chồng lên nhau).
     loai: dinh-nghia
     nguon: *a2
-    ket_qua: dung
-    ghi_chu: 'Mount 13: "Augmented: Two major thirds stacked." C–E, E–G♯.'
+    ket_qua: da-bo
+    ghi_chu: 'Mount 13: "Augmented: Two major thirds stacked." C–E, E–G♯. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): bỏ câu hỏi "Hợp âm Đô – Mi – Sol♯ là loại gì?" (nhớ lại bảng), thay bằng câu đọc khuông n38 (L3). Ý của câu vẫn ở bảng (n12).'
     luot_2: dung
     luot_2_nguon: [ "https://viva.pressbooks.pub/openmusictheory/chapter/triads/" ]
     luot_2_ghi_chu: Khớp nguồn.
+    review: dung
   - id: n35
     cau: Giọng thứ nâng bậc 7 khi xây hợp âm bậc V để bậc V có cảm âm và trở thành hợp âm trưởng; bậc 7 được nâng thành cảm âm nên bậc V thành hợp âm trưởng và có đà đi về chủ âm.
     loai: quy-tac
@@ -398,6 +410,18 @@ nhan_dinh:
     ket_qua: dung
     ghi_chu: "Kiểm trên bản xem (npm run build:xem, 06/11/2026) và module dựng hình: veBanPhim (src/scripts/ve.js), docThongSoBanPhim (src/plugins/thanh-phan.mjs). Khớp đoạn ngay trên: \"Hợp âm trưởng và thứ đều có quãng 5 đúng giữa nốt gốc và nốt năm … Hợp âm giảm có quãng 5 giảm, hợp âm tăng có quãng 5 tăng.\" Ngoặc dài ở tầng trên hai ngoặc quãng 3 (xepNgoac). Soát hình 2B (gộp review và kiểm mẫu): đối chiếu SVG trong dist/ (npm run build:xem, 07/11/2026; aria-label của hình và ảnh 360/1280 px) với chữ trang: ngoặc trên Đô–Sol 5 đúng (trưởng, thứ), Đô–Sol♭ 5 giảm, Đô–Sol♯ 5 tăng, xếp tầng trên hai ngoặc quãng 3; khớp đoạn ngay sau khuông (quãng 5 đúng ở trưởng và thứ, 5 giảm ở giảm, 5 tăng ở tăng). Kết quả: dung."
     review: dung
+  - id: n38
+    cau: 'Câu hỏi 1 (đọc khuông ngay trên, hợp âm Rê – Fa♯ – La): hợp âm trưởng; Rê – Fa♯ là quãng 3 trưởng, Fa♯ – La là quãng 3 thứ.'
+    loai: dinh-nghia
+    nguon:
+      - omt-triads
+      - fff-triads
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3. OMT Triads: hợp âm trưởng là quãng 3 trưởng ở dưới, quãng 3 thứ ở trên (M3 + m3, quãng 5 đúng). Rê–Fa♯ = 4 nửa cung (3 trưởng), Fa♯–La = 3 nửa cung (3 thứ), Rê–La = 7 nửa cung (5 đúng): D trưởng. Khuông: [D^FA]4, K:C nên Fa♯ ghi bằng dấu thăng.'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Secondary_chord" ]
+    luot_2_ghi_chu: "Tự tính: Rê–Fa♯ = 4 nửa cung (3 trưởng), Fa♯–La = 3 nửa cung (3 thứ), nên tam âm trưởng; khuông [D^FA] khớp. Bài đã dùng nguồn Wikipedia chỉ cho chuỗi Rê–Fa♯–La–Đô."
+    review: dung
 khuong_nhac:
   - khoi: 1
     loai: vi-du-soan
@@ -415,7 +439,16 @@ khuong_nhac:
       - hop-am
       - nhip
     ket_qua: dung
-    ghi_chu: "K:C, M:7/4, L:1/4. Một ô bảy hợp âm nốt đen: [CEG] [DFA] [EGB] [FAc] [GBd] [Ace] [Bdf] = C, Dm, Em, F, G, Am, B°, đúng bảy hợp âm của Đô trưởng ở bảng trên (không hóa biểu). Đủ 7 phách."
+    ghi_chu: "K:C, M:7/4, L:1/4. Một ô bảy hợp âm nốt đen: [CEG] [DFA] [EGB] [FAc] [GBd] [Ace] [Bdf] = C, Dm, Em, F, G, Am, B°, đúng bảy hợp âm của Đô trưởng ở bảng trên (không hóa biểu). Đủ 7 phách. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): viết lại M:4/4, L:1/4, mỗi hợp âm một ô nốt tròn: [CEG]4 | [DFA]4 | [EGB]4 | [FAc]4 | [GBd]4 | [Ace]4 | [Bdf]4 |]. So với khuông cũ: cùng bảy hợp âm, cùng nốt, cùng thứ tự; chỉ đổi trường độ (nốt đen thành nốt tròn) và số chỉ nhịp. tools/khuong-nhac.mjs: 0 lỗi."
+  - khoi: 3
+    loai: vi-du-soan
+    kiem:
+      - cu-phap
+      - nhip
+      - giong
+      - hop-am
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3: khuông cho câu hỏi 1. K:C, M:4/4, L:1/4, một ô [D^FA]4: Rê4 – Fa♯4 – La4, hợp âm Rê trưởng, khớp đáp án "Trưởng" (n38). Không cảnh báo abcjs, ô đủ độ dài (tools/khuong-nhac.mjs).'
 doi_chu:
   - cu: "Hợp âm là ba nốt trở lên vang lên cùng lúc. Hợp âm cơ bản nhất là hợp âm ba (triad): ba nốt xếp chồng quãng 3."
     moi: "Hợp âm là ba nốt trở lên vang lên cùng lúc. Hợp âm ít nốt nhất là hợp âm ba (triad): ba nốt xếp chồng quãng 3."
@@ -460,7 +493,40 @@ doi_chu:
       - "Giảm (C°): Đô – Mi♭ – Sol♭."
       - "Tăng (C+): Đô – Mi – Sol♯."
     ly_do: "Đợt hình 2 (mo/hinh-dot-2b): câu dẫn của hình mới (plans/ben-vung/de-xuat-hinh.md, đề xuất 9). Hình có data-sinh nên so-chu không tính chữ trong hình. Câu thuộc n36, n37."
+  - cu: "Hợp âm ba ở thế gốc: tay phải ngón 1-3-5, tay trái 5-3-1. Chơi khối, rồi rải từng nốt, rồi thử các hình đệm (Alberti, valse) ở Hợp âm, hợp âm rải và hình đệm."
+    moi: "Hợp âm ba ở thể gốc: tay phải ngón 1-3-5, tay trái 5-3-1. Chơi khối, rồi rải từng nốt, rồi thử các hình đệm (Alberti, valse) ở Hợp âm, hợp âm rải và hình đệm."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bỏ M:7/4 (khuông 7 hợp âm viết mỗi hợp âm một ô 4/4, nốt giữ nguyên; khuong_nhac khối 2); L3 câu hỏi đọc khuông thay câu \"Đô – Mi – Sol♯\" (n38, khối 3; n34 da-bo); \"thế gốc\" thành \"thể gốc\" theo bảng tên của phần 14 (n27)."
+  - cu: |-
+      khuông: 7 hợp âm của Đô trưởng | X:1
+      L:1/4
+      M:7/4
+      Q:1/4=90
+      K:C
+      [CEG] [DFA] [EGB] [FAc] [GBd] [Ace] [Bdf] |]
+    moi:
+      - |-
+        khuông: 7 hợp âm của Đô trưởng | X:1
+        L:1/4
+        M:4/4
+        Q:1/4=90
+        K:C
+        [CEG]4 | [DFA]4 | [EGB]4 | [FAc]4 | [GBd]4 | [Ace]4 | [Bdf]4 |]
+      - |-
+        khuông: Khuông cho câu hỏi 1 | X:4
+        L:1/4
+        M:4/4
+        Q:1/4=80
+        K:C
+        [D^FA]4 |]
+      - "câu hỏi: Hợp âm ở khuông ngay trên là loại gì? | ✓ Trưởng | Thứ | Giảm | Ba nốt Rê – Fa♯ – La: Rê – Fa♯ là quãng 3 trưởng, Fa♯ – La là quãng 3 thứ, nên đây là hợp âm trưởng (D)."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bỏ M:7/4 (khuông 7 hợp âm viết mỗi hợp âm một ô 4/4, nốt giữ nguyên; khuong_nhac khối 2); L3 câu hỏi đọc khuông thay câu \"Đô – Mi – Sol♯\" (n38, khối 3; n34 da-bo); \"thế gốc\" thành \"thể gốc\" theo bảng tên của phần 14 (n27)."
+  - cu: "câu hỏi: Hợp âm Đô – Mi – Sol♯ là loại gì? | Trưởng | ✓ Tăng | Giảm | Hai quãng 3 trưởng chồng lên nhau: hợp âm tăng."
+    moi: null
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bỏ M:7/4 (khuông 7 hợp âm viết mỗi hợp âm một ô 4/4, nốt giữ nguyên; khuong_nhac khối 2); L3 câu hỏi đọc khuông thay câu \"Đô – Mi – Sol♯\" (n38, khối 3; n34 da-bo); \"thế gốc\" thành \"thể gốc\" theo bảng tên của phần 14 (n27)."
 mo_khoa:
   - ngay: 2026-11-06
     nhanh: mo/hinh-dot-2b
     ly_do: "thêm hình (đợt hình 2): bốn loại hợp âm ba là chồng hai quãng 3 trên phím (plans/ben-vung/de-xuat-hinh.md)"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ly_do: "Rà soát 12/2026 phần 13 (mo/rs-13-hoa-am): L1 khuông kép cho ví dụ hợp âm, bỏ số chỉ nhịp lạ; L2 dẫn bè; L3 một câu hỏi đọc khuông; L8 hộp Trên phím đàn và link; đổi tên thuật ngữ theo phần 14"
