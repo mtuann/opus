@@ -108,15 +108,27 @@ export function ganBanPhim(svg, { thongBao, khiBam, midi = true } = {}) {
 	return { nhay };
 }
 
-/** Cuộn khung bàn phím (khi bàn phím rộng hơn khung) cho các phím được tô nằm trong tầm nhìn: vừa thì ở giữa, không vừa thì từ phím đầu. */
-function cuonToiPhimTo(khung, svg) {
-	if (khung.scrollWidth <= khung.clientWidth + 1) return;
-	const to = [...svg.querySelectorAll('.to')].map((k) => k.getBoundingClientRect());
+/**
+ * Cuộn khung bàn phím (khi bàn phím rộng hơn khung) cho các phím `phimCan` (danh sách số MIDI; mặc định: các phím được tô)
+ * nằm trong tầm nhìn: vừa thì ở giữa, không vừa thì từ phím đầu. Dùng cho mọi công cụ có bàn phím trong khung cuộn
+ * (.oz-phim-cuon): bàn phím, tra gam và hợp âm, xây gam, chép giai điệu.
+ */
+export function cuonToiPhimTo(khung, svg, phimCan) {
+	if (!khung || khung.scrollWidth <= khung.clientWidth + 1) return;
+	const can = phimCan && new Set(phimCan.map(Number));
+	const to = [...svg.querySelectorAll(can ? '[data-m]' : '.to')].filter((k) => !can || can.has(Number(k.dataset.m))).map((k) => k.getBoundingClientRect());
 	if (!to.length) return;
 	const goc = khung.getBoundingClientRect().left - khung.scrollLeft;
 	const trai = Math.min(...to.map((r) => r.left)) - goc;
 	const phai = Math.max(...to.map((r) => r.right)) - goc;
 	khung.scrollLeft = phai - trai <= khung.clientWidth ? (trai + phai - khung.clientWidth) / 2 : trai - 8;
+}
+
+/** Dòng nhắc thêm vào chỗ đọc tên nốt khi bàn phím rộng hơn khung (điện thoại). */
+export const NHAC_KEO = 'Kéo ngang để xem thêm phím.';
+/** Bàn phím rộng hơn khung: thêm NHAC_KEO vào cuối `nhac` (một lần; chữ mất khi người học bấm phím đầu tiên). */
+export function nhacKeoNgang(khung, nhac) {
+	if (khung && nhac && khung.scrollWidth > khung.clientWidth + 1 && !nhac.textContent.includes(NHAC_KEO)) nhac.textContent += ` ${NHAC_KEO}`;
 }
 
 export function mount(goc) {
@@ -134,7 +146,7 @@ export function mount(goc) {
 		if (dangGiu) svg.querySelector('[tabindex="0"]')?.focus();
 		cuonToiPhimTo(khung, svg);
 		// bàn phím rộng hơn khung (điện thoại): nhắc kéo ngang, tới khi người học bấm phím đầu tiên
-		if (nhac && khung.scrollWidth > khung.clientWidth + 1) nhac.textContent += ' Kéo ngang để xem thêm phím.';
+		nhacKeoNgang(khung, nhac);
 	}
 	const nut = goc.querySelector('[data-k="nghe"]');
 	// Trong lúc chờ mẫu âm (tới 2 giây), nút không bị khóa (khóa thì tiêu điểm rơi về body): aria-busy, và bấm thêm thì bỏ qua

@@ -4,7 +4,8 @@
 // "Ưu tiên nốt hay sai": nốt chưa gặp hay hay sai hiện nhiều hơn, theo thống kê từng nốt lưu ở store.noteStats như bản cũ
 // ("<khóa>:<bậc>": [số lần, số lần sai lần đầu]); kỹ năng "notes" và số nốt đọc đúng trong ngày (days[ngày].notes) như bản cũ.
 // Khác bản cũ: nốt vẽ bằng SVG của site (veNotDon trong src/scripts/ve.js), không tải abcjs, nên ô hiện ngay và không có
-// việc dài khi đổi nốt.
+// việc dài khi đổi nốt. Thêm sau (rà soát 12/2026, C4): phạm vi "Thế Đô và nốt mốc"; "Bỏ qua" hiện đáp án trước khi sang
+// nốt kế; dòng thống kê báo mốc 10 nốt của nhật ký và gợi ý bước kế.
 // veDocNot dựng sẵn ô lúc build (khuông trống), mount chọn nốt đầu và thêm phần bấm được.
 import { choiNot, layNgCanh } from './am-thanh.js';
 import { nghe } from './midi.js';
@@ -15,11 +16,43 @@ import { canKyHieu, veNotDon } from './ve.js';
 export const TEN_KHOA = { treble: 'khóa Sol', bass: 'khóa Fa', alto: 'khóa Đô alto', tenor: 'khóa Đô tenor' };
 /** Phạm vi theo bậc (quãng tám × 7 + chữ cái), như RANGES cũ. */
 export const PHAM_VI = {
-	treble: { basic: [29, 39], ledger: [26, 42] }, // D4–G5 | A3–C6
-	bass: { basic: [17, 27], ledger: [14, 30] }, // F2–B3 | C2–E4
-	alto: { basic: [23, 33], ledger: [20, 36] }, // E3–G4 | B2–D5 (dòng giữa là Đô giữa)
-	tenor: { basic: [21, 31], ledger: [18, 34] }, // C3–E4 | G2–B4 (dòng 4 là Đô giữa)
+	treble: { moc: [28, 32], basic: [29, 39], ledger: [26, 42] }, // C4–G4 | D4–G5 | A3–C6
+	bass: { moc: [21, 28], basic: [17, 27], ledger: [14, 30] }, // C3–C4 | F2–B3 | C2–E4
+	alto: { moc: [24, 32], basic: [23, 33], ledger: [20, 36] }, // F3–G4 | E3–G4 | B2–D5 (dòng giữa là Đô giữa)
+	tenor: { moc: [21, 28], basic: [21, 31], ledger: [18, 34] }, // C3–C4 | C3–E4 | G2–B4 (dòng 4 là Đô giữa)
 };
+/**
+ * Các phạm vi, dễ trước (rà soát 12/2026, C4). "Thế Đô và nốt mốc" (Đô3–Sol4): tay phải ở thế Đô (Đô4–Sol4), tay trái
+ * Đô3–Đô4, gồm ba nốt mốc của ngày 4 trong Hai tuần đầu tiên (Đô giữa, Sol4, Fa3); không thuộc site cũ. Mặc định vẫn là
+ * "Trong khuông" như site cũ.
+ */
+export const TEN_PHAM_VI = { moc: 'Thế Đô và nốt mốc', basic: 'Trong khuông', ledger: 'Thêm dòng kẻ phụ' };
+/** Mỗi ngày đọc đúng bao nhiêu nốt thì việc "Đọc nốt" của nhật ký tự đánh dấu (src/scripts/nhat-ky.js). */
+export const MOC_NGAY = 10;
+/** Bước kế theo thứ tự mở rộng gợi ý của trang Đọc nốt (mục "Cách luyện hiệu quả"), bắt đầu từ thế Đô và nốt mốc. */
+export const THU_TU = [
+	['treble', 'moc'],
+	['treble', 'basic'],
+	['bass', 'basic'],
+	['treble', 'ledger'],
+	['bass', 'ledger'],
+	['both', 'ledger'],
+];
+const TEN_CHON_KHOA = { treble: 'khóa Sol', bass: 'khóa Fa', both: 'cả hai khóa', alto: 'khóa Đô alto', tenor: 'khóa Đô tenor' };
+
+/**
+ * Gợi ý sau một lượt (hàm thuần): chưa đủ 10 câu thì không gợi ý; đúng ngay lần đầu từ 90% thì bước kế theo THU_TU (đang ở
+ * bước cuối hay ở khóa Đô thì giữ), dưới 90% thì ở lại.
+ */
+export function goiYTiep(khoa, phamVi, { dung, tong }) {
+	if (tong < 10) return '';
+	if (dung / tong < 0.9) return 'Gợi ý: chưa tới 9/10 đúng ngay lần đầu, ở lại phạm vi này thêm một lúc.';
+	let i = THU_TU.findIndex(([k, p]) => k === khoa && p === phamVi);
+	if (i < 0 && phamVi === 'moc') i = 0;
+	const ke = i >= 0 ? THU_TU[i + 1] : null;
+	if (!ke) return 'Gợi ý: đã đúng đều; thử trả lời trong vòng 2 giây.';
+	return `Gợi ý: đã đúng từ 9/10, thử bước kế: ${TEN_CHON_KHOA[ke[0]]}, phạm vi “${TEN_PHAM_VI[ke[1]]}”.`;
+}
 
 /** Bậc v thành { chu (chỉ số chữ cái), o (quãng tám), m (số MIDI), khoa_hoc ("A3") } (info cũ). */
 export function thongTin(v) {
@@ -70,7 +103,9 @@ export const veDocNot = () =>
 	`<div class="oz-doc-not oz-tool not-content" data-sinh data-pagefind-ignore>` +
 	`<div class="oz-row">` +
 	`<label>Khóa <select data-k="khoa"><option value="treble">Khóa Sol</option><option value="bass">Khóa Fa</option><option value="both">Sol và Fa</option><option value="alto">Khóa Đô (alto)</option><option value="tenor">Khóa Đô (tenor)</option></select></label>` +
-	`<label>Phạm vi <select data-k="pham-vi"><option value="basic">Trong khuông</option><option value="ledger">Thêm dòng kẻ phụ</option></select></label>` +
+	`<label>Phạm vi <select data-k="pham-vi">${Object.entries(TEN_PHAM_VI)
+		.map(([k, t]) => `<option value="${k}"${k === 'basic' ? ' selected' : ''}>${t}${k === 'moc' ? ' (Đô3–Sol4)' : ''}</option>`)
+		.join('')}</select></label>` +
 	`<label>Tên nốt <select data-k="ten"><option value="sol">Đô Rê Mi</option><option value="let">C D E</option></select></label>` +
 	`<label><input type="checkbox" data-k="tieng" checked> Phát âm thanh</label>` +
 	`<label><input type="checkbox" data-k="uu-tien" checked> Ưu tiên nốt hay sai</label></div>` +
@@ -90,6 +125,7 @@ export function mount(goc) {
 	const so = goc.querySelector('.oz-doc-not-so');
 	const chon = (k) => goc.querySelector(`[data-k="${k}"]`);
 	let hien = null;
+	let henBoQua = 0;
 	let khoa = 'treble';
 	let lanDau = true;
 	let khoaNut = false;
@@ -107,15 +143,21 @@ export function mount(goc) {
 	};
 	const capNhatSo = () => {
 		const pt = luot.tong ? Math.round((luot.dung / luot.tong) * 100) : 0;
-		let s = `Lượt này: đúng ngay lần đầu ${luot.dung}/${luot.tong}${luot.tong ? ` (${pt}%)` : ''}. Hôm nay đã đọc đúng ${soHomNay('notes')} nốt.`;
+		const homNay = soHomNay('notes');
+		// mốc của nhật ký (việc "Đọc nốt" tự đánh dấu khi đọc đúng MOC_NGAY nốt trong ngày)
+		const moc = homNay >= MOC_NGAY ? ` Đã đạt mốc ${MOC_NGAY} nốt của nhật ký hôm nay.` : ` Mốc của nhật ký: ${MOC_NGAY} nốt.`;
+		let s = `Lượt này: đúng ngay lần đầu ${luot.dung}/${luot.tong}${luot.tong ? ` (${pt}%)` : ''}. Hôm nay đã đọc đúng ${homNay} nốt.${moc}`;
 		const w = haySai(thongKe());
 		if (w.length) s += ` Hay sai nhất: ${w.join('; ')}.`;
+		const goiY = goiYTiep(chon('khoa').value, chon('pham-vi').value, luot);
+		if (goiY) s += ` ${goiY}`;
 		so.textContent = s;
 	};
 	const ve = () => {
 		khuong.innerHTML = veNotDon(khoa, hien, { nhan: `Một nốt nhạc trên khuông ${TEN_KHOA[khoa]}` });
 	};
 	const tiep = () => {
+		clearTimeout(henBoQua);
 		const chonKhoa = chon('khoa').value;
 		khoa = chonKhoa === 'both' ? (Math.random() < 0.5 ? 'treble' : 'bass') : chonKhoa;
 		hien = chonNot({ khoa, phamVi: chon('pham-vi').value, uuTien: chon('uu-tien').checked, thongKe: thongKe(), truoc: hien });
@@ -168,10 +210,37 @@ export function mount(goc) {
 		const b = e.target.closest('button[data-i]');
 		if (b && b.getAttribute('aria-disabled') !== 'true') tra(Number(b.dataset.i));
 	});
-	goc.querySelector('[data-act="bo-qua"]').addEventListener('click', tiep);
+	// Bỏ qua: lần bấm đầu hiện đáp án (tính như trả lời sai lần đầu, để nốt ấy được hỏi lại nhiều hơn), rồi sang nốt kế;
+	// bấm lần nữa trong lúc đang hiện đáp án thì sang ngay
+	goc.querySelector('[data-act="bo-qua"]').addEventListener('click', () => {
+		if (hien === null) return;
+		if (khoaNut) {
+			clearTimeout(henBoQua);
+			return tiep();
+		}
+		const t = thongTin(hien);
+		khoaNut = true;
+		if (lanDau) {
+			luot.tong++;
+			lanDau = false;
+			ghiThongKe(true);
+		}
+		traLoi.querySelector(`[data-i="${t.chu}"]`)?.classList.add('is-correct');
+		phanHoi.textContent = `Đây là ${SOLFEGE[t.chu]} (${t.khoa_hoc}).`;
+		phanHoi.className = 'oz-feedback';
+		capNhatSo();
+		henBoQua = setTimeout(tiep, 1600);
+	});
 	goc.querySelector('[data-act="nghe"]').addEventListener('click', ngheNot);
-	chon('khoa').addEventListener('change', tiep);
-	chon('pham-vi').addEventListener('change', tiep);
+	// đổi khóa hay phạm vi: lượt mới (gợi ý bước kế tính theo lựa chọn đang dùng)
+	const doiChon = () => {
+		luot.dung = 0;
+		luot.tong = 0;
+		tiep();
+		capNhatSo();
+	};
+	chon('khoa').addEventListener('change', doiChon);
+	chon('pham-vi').addEventListener('change', doiChon);
 	chon('ten').addEventListener('change', () => {
 		for (const b of traLoi.querySelectorAll('button')) b.innerHTML = nhanNut(Number(b.dataset.i), chon('ten').value);
 	});
