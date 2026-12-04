@@ -6,7 +6,7 @@
 // Hàm gộp là hàm thuần và gộp cùng một bản sao lưu nhiều lần cho kết quả như gộp một lần (kiểm thử: tests/luyen-tap.test.mjs, so với data.js cũ).
 // Khác bản cũ: file tải về tên opus-<ngày>.json (site đổi tên), chữ "tải từ Opus Zero" thành "tải từ trang Dữ liệu".
 // veSaoLuu dựng sẵn ô lúc build, mount đọc dữ liệu và thêm phần bấm được.
-import { KHOA, homNay } from './tien-do.js';
+import { KHOA, KHOA_HONG, datKho, docTienDo, ghiTienDo, homNay } from './tien-do.js';
 import { banThu, idb } from './kho-thu.js';
 
 export const DINH_DANG = 'opus-zero-backup';
@@ -20,19 +20,105 @@ const KHO_RIENG = ['lessons', 'skills', 'skillHist', 'cards', 'noteStats', 'blin
 const laDoiTuong = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const sao = (x) => (x === undefined ? x : JSON.parse(JSON.stringify(x)));
 
-/** File đã đọc (JSON) thành { progress, settings, recordings, exported }; không đúng định dạng thì ném lỗi có chữ để hiện. */
+// ---------- Lọc file nhập vào (M6 của plans/ben-vung/ra-soat-2026-12.md) ----------
+// File sao lưu là file người học chọn, có thể đã bị sửa tay hay do người khác gửi: giá trị trong đó về sau được dựng thành HTML
+// ở nhiều công cụ. Lọc theo kiểu ngay khi đọc file: khóa ngày dạng yyyy-mm-dd, số đếm là số, ngày là chuỗi ngày, bản thu có
+// mime audio/*. Dữ liệu đúng định dạng (do site cũ hay site mới xuất) đi qua nguyên vẹn; phần sai kiểu bị bỏ, không báo lỗi.
+
+const NGAY = /^\d{4}-\d{2}-\d{2}$/;
+/** Ngày (yyyy-mm-dd), có thể kèm giờ ISO (thời điểm cập nhật). */
+const THOI_DIEM = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/;
+const MIME_AM = /^audio\/[a-z0-9.+-]+(\s*;\s*[a-z0-9.+-]+=[a-z0-9.+"-]+)*$/i;
+const laSo = (x) => typeof x === 'number' && Number.isFinite(x);
+const so = (x) => (Number.isFinite(Number(x)) && x !== null && x !== '' && typeof x !== 'object' ? Number(x) : 0);
+const ngayHayRong = (x) => typeof x === 'string' && (x === '' || THOI_DIEM.test(x));
+/** Đối tượng chỉ giữ các mục mà `giu(giá trị, khóa)` trả về khác undefined. */
+const locMuc = (o, giu) => {
+	const ra = {};
+	if (!laDoiTuong(o)) return ra;
+	for (const k of Object.keys(o)) {
+		const v = giu(o[k], k);
+		if (v !== undefined) ra[k] = v;
+	}
+	return ra;
+};
+/** Mục chỉ giữ trường là số, chuỗi ngày hay đúng/sai (kỹ năng, thẻ, chặng piano…). */
+const locPhang = (o) => locMuc(o, (v) => (laSo(v) || typeof v === 'boolean' || ngayHayRong(v) ? v : undefined));
+const capSo = (v) => (Array.isArray(v) ? v.slice(0, 2).map(so) : undefined);
+
+/** Một ngày: số đếm ép thành số, việc thành đúng/sai, ghi chú là chuỗi; trường lạ chỉ giữ khi là số hay đúng/sai. */
+function locNgay(d) {
+	if (!laDoiTuong(d)) return undefined;
+	const ra = {};
+	for (const k of Object.keys(d)) {
+		const v = d[k];
+		if (k === 'tasks') ra.tasks = locMuc(v, (x) => !!x);
+		else if (k === 'note') ra.note = typeof v === 'string' ? v : '';
+		else if (TRUONG_SO.includes(k)) ra[k] = so(v);
+		else if (laSo(v) || typeof v === 'boolean') ra[k] = v;
+	}
+	return ra;
+}
+
+/** Kho dài hạn: các phần đã biết lọc theo kiểu; phần lạ giữ nguyên (không công cụ nào đọc tới). */
+function locKho(s) {
+	const ra = {};
+	for (const k of Object.keys(s)) {
+		const v = s[k];
+		if (k === 'lessons') ra.lessons = locMuc(v, (x) => (typeof x === 'string' && THOI_DIEM.test(x) ? x : undefined));
+		else if (k === 'skills' || k === 'cards') ra[k] = locMuc(v, (x) => (laDoiTuong(x) ? locPhang(x) : undefined));
+		else if (k === 'skillHist') ra.skillHist = locMuc(v, (x) => locMuc(x, (y, d) => (NGAY.test(d) ? capSo(y) : undefined)));
+		else if (k === 'noteStats') ra.noteStats = locMuc(v, capSo);
+		else if (k === 'blind' || k === 'pianoLevel') ra[k] = laDoiTuong(v) ? locPhang(v) : undefined;
+		else if (k === 'checks') ra.checks = locMuc(v, (x) => locMuc(x, (y) => (ngayHayRong(y) || typeof y === 'boolean' ? y : undefined)));
+		else if (k === 'listen')
+			ra.listen = locMuc(v, (x) => {
+				if (!laDoiTuong(x)) return undefined;
+				const moc = (m) => locMuc(m, (y) => (laSo(y) ? y : undefined));
+				const l = { ...x, marks: moc(x.marks) };
+				if (typeof l.url !== 'string') delete l.url;
+				if (x.byUrl !== undefined) l.byUrl = locMuc(x.byUrl, moc);
+				return l;
+			});
+		else if (k === 'blindLog') ra.blindLog = Array.isArray(v) ? v.filter((r) => laDoiTuong(r) && typeof r.d === 'string' && NGAY.test(r.d)) : undefined;
+		// phạm vi luyện hóa biểu (luyen-hoa-bieu.js) và máy đếm nhịp (may-dem-nhip.js), phần 8 của ra-soat-2026-12
+		else if (k === 'keysigRange') ra.keysigRange = v === '4' || v === '7' ? v : undefined;
+		else if (k === 'metronome')
+			ra.metronome = laDoiTuong(v) && laSo(v.bpm) && laSo(v.phach) && typeof v.nhan === 'boolean' ? { bpm: v.bpm, phach: v.phach, nhan: v.nhan } : undefined;
+		else ra[k] = v;
+		if (ra[k] === undefined) delete ra[k];
+	}
+	return ra;
+}
+
+/** Tiến độ trong file (progress, hay bản rất cũ { days, store }) sau khi lọc. */
+export function locTienDo(p) {
+	const ra = { ...p, days: locMuc(p.days, (d, k) => (NGAY.test(k) ? locNgay(d) : undefined)) };
+	if (laDoiTuong(p.store)) ra.store = locKho(p.store);
+	else delete ra.store;
+	return ra;
+}
+
+/** Bản thu trong file: id là số dương, mime phải là audio/*, data là chuỗi; nhãn, ngày, độ dài ép kiểu. */
+export const locBanThu = (ds) =>
+	(Array.isArray(ds) ? ds : [])
+		.filter((x) => laDoiTuong(x) && Number(x.id) > 0 && typeof x.mime === 'string' && MIME_AM.test(x.mime) && typeof x.data === 'string' && x.data)
+		.map((x) => ({ id: Number(x.id), label: String(x.label ?? '').slice(0, 200), date: ngayHayRong(x.date) ? x.date : '', dur: so(x.dur), mime: x.mime, data: x.data }));
+
+/** File đã đọc (JSON) thành { progress, settings, recordings, exported }, đã lọc; không đúng định dạng thì ném lỗi có chữ để hiện. */
 export function chuanHoa(obj) {
 	if (!laDoiTuong(obj)) throw new Error('Không phải file sao lưu hợp lệ.');
 	if (obj.format === DINH_DANG) {
 		if (!laDoiTuong(obj.progress) || !laDoiTuong(obj.progress.days)) throw new Error('File sao lưu bị thiếu dữ liệu tiến độ.');
+		const cd = laDoiTuong(obj.settings) ? obj.settings : {};
 		return {
-			progress: obj.progress,
-			settings: laDoiTuong(obj.settings) ? obj.settings : {},
-			recordings: Array.isArray(obj.recordings) ? obj.recordings : [],
-			exported: obj.exported || '',
+			progress: locTienDo(obj.progress),
+			settings: locMuc(cd, (v, k) => (k === 'sound' ? (v === 'piano' || v === 'synth' ? v : undefined) : typeof v === 'string' || v === null ? v : undefined)),
+			recordings: locBanThu(obj.recordings),
+			exported: typeof obj.exported === 'string' && THOI_DIEM.test(obj.exported) ? obj.exported : '',
 		};
 	}
-	if (laDoiTuong(obj.days)) return { progress: obj, settings: {}, recordings: [], exported: '' };
+	if (laDoiTuong(obj.days)) return { progress: locTienDo(obj), settings: {}, recordings: [], exported: '' };
 	throw new Error('Không nhận ra định dạng file. Hãy chọn file .json tải từ trang Dữ liệu của site.');
 }
 
@@ -247,7 +333,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 export function tomTat(s, thu) {
 	return (
 		'<ul>' +
-		`<li>${s.ngay} ngày có luyện tập${s.dau ? ` (từ ${s.dau} đến ${s.cuoi})` : ''}, ${s.ghi_chu} ngày có ghi chú</li>` +
+		`<li>${esc(s.ngay)} ngày có luyện tập${s.dau ? ` (từ ${esc(s.dau)} đến ${esc(s.cuoi)})` : ''}, ${esc(s.ghi_chu)} ngày có ghi chú</li>` +
 		`<li>${s.bai} bài đã hoàn thành quiz; năng lực của ${s.ky_nang} kỹ năng</li>` +
 		`<li>${s.the} thẻ thuật ngữ đang ôn; ${s.nghe_mu} lần nghe mù; mốc nghe ở ${s.moc_nghe} trang</li>` +
 		`<li>${s.bai_tap} bài trong danh sách bài đang tập; ${s.viec} mục đã đánh dấu xong</li>` +
@@ -303,16 +389,10 @@ function b64ThanhBlob(b64, loai) {
 	for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
 	return new Blob([u], { type: loai || 'audio/webm' });
 }
-function docMay() {
-	try {
-		const d = JSON.parse(localStorage.getItem(KHOA) || 'null');
-		return laDoiTuong(d) && laDoiTuong(d.days) ? d : { days: {} };
-	} catch {
-		return { days: {} };
-	}
-}
+// đọc và ghi qua tien-do.js: dữ liệu hỏng được chép sang KHOA_HONG trước khi ghi, ghi hỏng thì báo
+const docMay = docTienDo;
 function ghiMay(d) {
-	localStorage.setItem(KHOA, JSON.stringify(d));
+	if (!ghiTienDo(d)) throw new Error('không ghi được');
 	document.dispatchEvent(new CustomEvent('oz:progress'));
 }
 const docKhoa = (k) => {
@@ -335,7 +415,17 @@ export function mount(goc) {
 	const lamMoi = () =>
 		banThu().then((ds) => {
 			tom.innerHTML = tomTat(moTa(docMay()), { n: ds.length, bytes: ds.reduce((s, r) => s + (r.blob ? r.blob.size : 0), 0) });
+			hong.hidden = docKhoa(KHOA_HONG) === null;
 		});
+	// dữ liệu cũ không đọc được (JSON hỏng) đã được giữ lại ở KHOA_HONG: cho tải về để gửi kèm khi báo lỗi hay tự sửa
+	const hong = document.createElement('div');
+	hong.className = 'oz-row oz-sao-luu-hong';
+	hong.hidden = true;
+	hong.innerHTML =
+		'<p class="oz-stats">Trình duyệt này từng có dữ liệu học không đọc được (bị hỏng). Site đã giữ lại bản ấy, không xóa.</p>' +
+		'<button type="button" class="oz-btn" data-act="tai-hong">Tải bản dữ liệu hỏng</button>';
+	tom.after(hong);
+	hong.querySelector('[data-act="tai-hong"]').addEventListener('click', () => taiVe(`opus-du-lieu-hong-${homNay()}.txt`, docKhoa(KHOA_HONG) ?? ''));
 	const taiVe = (ten, chu) => {
 		const a = document.createElement('a');
 		a.href = URL.createObjectURL(new Blob([chu], { type: 'application/json' }));
@@ -360,6 +450,8 @@ export function mount(goc) {
 			recordings: ds,
 		};
 		taiVe(`opus-${homNay()}${kem ? '-kem-ban-thu' : ''}.json`, JSON.stringify(ra));
+		// ngày sao lưu gần nhất: ô gợi ý tập ở trang chủ nhắc khi đã lâu chưa sao lưu (src/scripts/nhac-sao-luu.js)
+		datKho('saoLuu', homNay());
 		bao(`Đã tải file sao lưu${ds.length ? ` (kèm ${ds.length} bản thu)` : ''}. Hãy giữ file ở nơi an toàn (Google Drive, email cho chính mình…).`, true);
 	});
 	goc.querySelector('[data-k="file"]').addEventListener('change', async (e) => {

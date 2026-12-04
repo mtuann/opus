@@ -9,6 +9,7 @@
 // Khác bản cũ: thanh độ chính xác có chữ phần trăm ngay cạnh (như cũ) và là phần tử trang trí (aria-hidden).
 import { KY_NANG, lienKetTrang, tinhKeHoach, trangThaiTu } from './ke-hoach.js';
 import { bieuDoTienBo } from './hinh-so-sanh.js';
+import { esc } from './lien-ket.js';
 import { homNay, layKho } from './tien-do.js';
 
 /** HTML bảng năng lực (mountSkills cũ) từ kết quả của tinhKeHoach. */
@@ -17,11 +18,11 @@ export function dungBangNangLuc(kq, data) {
 		'<div class="oz-nang-luc-cuon"><table class="oz-nang-luc-bang"><thead><tr><th>Kỹ năng</th><th>Độ chính xác gần đây</th><th>Số lần</th><th>Lần cuối</th></tr></thead><tbody>' +
 		kq.rows
 			.map((x) => {
-				const pt = x.n ? Math.round(x.ema * 100) : null;
+				const pt = x.n ? Math.round(Number(x.ema) * 100) || 0 : null;
 				return (
 					`<tr${x.unlocked ? '' : ' class="oz-khoa"'}><td>${lienKetTrang(x.url, x.name, data)}${x.unlocked ? '' : ' <span class="oz-stats">(mở sau bài học tương ứng)</span>'}</td><td>` +
 					(pt === null ? '<span class="oz-stats">–</span>' : `<span class="oz-thanh" aria-hidden="true"><span style="width:${pt}%"></span></span> ${pt}%`) +
-					`</td><td>${x.n}</td><td>${x.n ? (x.days === 0 ? 'hôm nay' : `${x.days} ngày trước`) : '–'}</td></tr>`
+					`</td><td>${esc(x.n)}</td><td>${x.n ? (x.days === 0 ? 'hôm nay' : `${esc(x.days)} ngày trước`) : '–'}</td></tr>`
 				);
 			})
 			.join('') +
