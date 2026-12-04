@@ -12,6 +12,15 @@ lan:
       luot_2: Claude Sonnet 5.5 (lượt 2 nhánh gom đợt 5, 29/10/2026; bổ sung sau review)
       review: Claude (review D5-gom, nhóm A, 29/10/2026)
       kiem_mau: "chủ repo, 10 nhận định mẫu của đợt 5 (D5-L1 đến D5-L3): 7 đúng (2 có điều kiện, đã sửa theo: chữ concerto ở hinh-thuc/index, bỏ hai mốc chưa kiểm trong ghi chú Stravinsky; bỏ link COD Notre Dame school 404), 0 sai, 3 câu về site không kiểm độc lập được trên máy kiểm (người gom kiểm lại, khớp) (bao-cao/d5-gom/kiem-mau-ket-qua.yml)"
+  - so: 2
+    ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ma_bam: sha256:d557df0e6cc974c227aed8c94b11ab3be6f692a60e1215e577f767ad84394b9c
+    nguoi:
+      luot_1: Claude Opus 5.5 (phần 16 rà soát 12/2026)
+      luot_2: Claude Sonnet 5.5 (lượt 2 rs16, 04/12/2026)
+      review: "Claude Sonnet 5.5 (review rs16: câu ve-site, mã, chữ trang)"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao (04/12/2026): 5 nhận định mẫu của phần 16, 5 đúng: lich-su/opera n36 (Hänsel und Gretel, IMSLP), lich-su/nha-soan-nhac t3 (Pathétique, IMSLP Op. 74), hinh-thuc/bien-tau n38 (aria và 30 biến tấu, IMSLP BWV 988), nhan-dien/nghe-mu n42 (Commons: thu 10/6/1924, phạm vi công cộng), lich-su/nhac-truyen-thong-viet-nam n84 (Mo Mường trên trang Viet Nam của UNESCO)"
 nguon:
   - id: cod-opera
     bac: 2
@@ -237,6 +246,10 @@ nguon:
     bac: 3
     ten: Vietnam News (báo đối ngoại của TTXVN), Concert version of Puccini's opera Madama Butterfly premieres in HCM City (HBSO, bản hòa nhạc hai màn; báo chính thức, dùng khi không có nguồn tốt hơn; lượt 2 và review D5-gom đã mở)
     link: https://vietnamnews.vn/life-style/1799264/concert-version-of-puccini-s-opera-madama-butterfly-premieres-in-hcm-city.html
+  - id: imslp-haensel
+    bac: 2
+    ten: IMSLP, Hänsel und Gretel (Humperdinck, Engelbert)
+    link: https://imslp.org/wiki/H%C3%A4nsel_und_Gretel_(Humperdinck,_Engelbert)
 nhan_dinh:
   - id: n1
     cau: Opera là kịch được hát toàn bộ (hoặc gần như toàn bộ), với dàn nhạc, dàn dựng sân khấu, trang phục và diễn xuất.
@@ -376,15 +389,16 @@ nhan_dinh:
     luot_2_nguon: [ "https://operavision.eu/feature/voice-types" ]
     luot_2_ghi_chu: Contralto là giọng nữ trầm nhất; "alto" là cách gọi thông dụng cho cùng âm vực.
   - id: n14
-    cau: "Countertenor: giọng nam cao (âm vực tương đương contralto, mezzo-soprano hay soprano); vai trong opera Baroque."
+    cau: "Countertenor: giọng nam hát ở âm vực của giọng nữ (tương đương contralto, mezzo-soprano hay soprano); vai trong opera Baroque."
     loai: dinh-nghia
     nguon:
       - cod-countertenor
     ket_qua: da-sua
-    ghi_chu: 'Chữ cũ: "Nam cao (giọng giả thanh)". COD, Countertenor: giọng nam hát ở âm vực alto/mezzo/soprano; "giả thanh" không chốt được (có countertenor hát bằng giọng ngực/falsetto); bỏ.'
+    ghi_chu: 'Chữ cũ: "Nam cao (giọng giả thanh)". COD, Countertenor: giọng nam hát ở âm vực alto/mezzo/soprano; "giả thanh" không chốt được (có countertenor hát bằng giọng ngực/falsetto); bỏ. Phần 16 (04/12/2026): G11: bảng ghi countertenor và tenor đều "Nam cao"; viết lại theo COD (giọng nam hát ở âm vực alto, mezzo, soprano), không thêm "giả thanh" (ghi chú lần trước).'
     luot_2: dung
-    luot_2_nguon: [ "https://operavision.eu/feature/voice-types" ]
-    luot_2_ghi_chu: Countertenor là giọng nam cao nhất, hát vai Baroque (Handel) vốn viết cho castrato.
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Countertenor" ]
+    luot_2_ghi_chu: "Countertenor: giọng nam cỡ alto nữ (E3-D5/E5), có thể tới soprano ('sopranist'); thường dùng trong opera Baroque (vai Handel). Không mở được mục COD; Wikipedia khớp ý."
+    review: dung
   - id: n15
     cau: "Tenor: giọng nam cao (cao nhất trong giọng nam tự nhiên); ví dụ vai Rodolfo (La bohème)."
     loai: dinh-nghia
@@ -618,21 +632,25 @@ nhan_dinh:
     luot_2_nguon: [ "https://www.britannica.com/topic/Tosca" ]
     luot_2_ghi_chu: Ba màn, dựa vở La Tosca của Sardou, công diễn 14/1/1900 tại Roma.
   - id: n36
-    cau: "Hansel und Gretel, Humperdinck: ba màn, theo truyện của anh em nhà Grimm"
+    cau: "Hänsel und Gretel, Humperdinck: ba màn, theo truyện của anh em nhà Grimm"
     loai: lich-su
     nguon:
       - cod-hansel
       - brit-humperdinck
+      - imslp-haensel
     ket_qua: da-sua
-    ghi_chu: 'Chữ cũ: "Cổ tích, hợp xem cùng gia đình"; câu khuyên giữ ở khuyen-tap.'
+    ghi_chu: 'Chữ cũ: "Cổ tích, hợp xem cùng gia đình"; câu khuyên giữ ở khuyen-tap. Phần 16 (04/12/2026): G11: "Hansel" sửa thành "Hänsel" (tên vở, IMSLP).'
     luot_2: dung
-    luot_2_nguon: [ "https://www.britannica.com/topic/Hansel-and-Gretel-opera-by-Humperdinck" ]
-    luot_2_ghi_chu: "Ba màn; công diễn 1893, libretto Adelheid Wette. Dựa truyện anh em Grimm: trang không nêu, hiểu biết chung."
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)" ]
+    luot_2_ghi_chu: Humperdinck, ba màn, theo truyện Grimm (lời của Adelheid Wette).
+    review: dung
   - id: n37
-    cau: "Khuyên: La bohème cảm động, hợp cho lần đầu xem opera; Hansel und Gretel hợp xem cùng gia đình."
+    cau: "Khuyên: La bohème cảm động, hợp cho lần đầu xem opera; Hänsel und Gretel hợp xem cùng gia đình."
     loai: khuyen-tap
     nguon: []
     ket_qua: khong-can-nguon
+    ghi_chu: "Phần 16 (04/12/2026): chỉ sửa chính tả tên vở như n36."
+    review: dung
   - id: n38
     cau: Đọc tóm tắt cốt truyện trước; biết trước giúp bạn tập trung vào âm nhạc.
     loai: khuyen-tap
@@ -896,8 +914,8 @@ doi_chu:
       - —
     ly_do: 'Bảng giọng hát (lượt 1 D5-L1): cột "Vai thường gặp" thành "Ví dụ vai" cụ thể (Met, COD), bỏ "Hiếm"; tên giọng ghi thêm định nghĩa theo COD.'
   - cu: Nam cao (giọng giả thanh)
-    moi: Nam cao (âm vực tương đương contralto, mezzo-soprano hay soprano)
-    ly_do: 'Bảng giọng hát (lượt 1 D5-L1): cột "Vai thường gặp" thành "Ví dụ vai" cụ thể (Met, COD), bỏ "Hiếm"; tên giọng ghi thêm định nghĩa theo COD.'
+    moi: null
+    ly_do: 'Bảng giọng hát (lượt 1 D5-L1): cột "Vai thường gặp" thành "Ví dụ vai" cụ thể (Met, COD), bỏ "Hiếm"; tên giọng ghi thêm định nghĩa theo COD. Rà soát 12/2026 (phần 16): khối này bỏ khỏi trang.'
   - cu:
       - Nam cao
       - Nam chính, người tình
@@ -1016,3 +1034,16 @@ doi_chu:
   - cu: "mô tả: Opera là kịch được hát toàn bộ (hoặc gần như toàn bộ), với dàn nhạc, dàn dựng sân khấu, trang phục và diễn xuất. Opera ra đời ở Ý khoảng năm 1600 và là một…"
     moi: "mô tả: Opera là kịch được hát toàn bộ (hoặc gần như toàn bộ), với dàn nhạc, dàn dựng sân khấu, trang phục và diễn xuất. Opera ra đời ở Ý khoảng năm 1600; nhiều nhà…"
     ly_do: 'Mô tả (lượt 1 D5-L1): đổi theo câu mở đầu, bỏ "một trong những thể loại quan trọng nhất".'
+  - cu: null
+    moi: Giọng nam hát ở âm vực của giọng nữ (tương đương contralto, mezzo-soprano hay soprano)
+    ly_do: 'Rà soát 12/2026, G11 (phần 16): "Hansel" sửa thành "Hänsel" (tên vở của Humperdinck); countertenor và tenor đều ghi "Nam cao": viết lại dòng countertenor theo COD (giọng nam hát ở âm vực giọng nữ; không ghi "giả thanh", như ghi chú n14 lần trước).'
+  - cu: null
+    moi: Hänsel und Gretel
+    ly_do: 'Rà soát 12/2026, G11 (phần 16): "Hansel" sửa thành "Hänsel" (tên vở của Humperdinck); countertenor và tenor đều ghi "Nam cao": viết lại dòng countertenor theo COD (giọng nam hát ở âm vực giọng nữ; không ghi "giả thanh", như ghi chú n14 lần trước).'
+  - cu: Hansel und Gretel
+    moi: null
+    ly_do: 'Rà soát 12/2026, G11 (phần 16): "Hansel" sửa thành "Hänsel" (tên vở của Humperdinck); countertenor và tenor đều ghi "Nam cao": viết lại dòng countertenor theo COD (giọng nam hát ở âm vực giọng nữ; không ghi "giả thanh", như ghi chú n14 lần trước).'
+mo_khoa:
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G11): Hänsel, tên giọng countertenor"

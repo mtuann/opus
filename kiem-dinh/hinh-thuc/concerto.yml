@@ -38,6 +38,15 @@ lan:
       luot_2: "không cần (câu ve-site, thủ tục hình)"
       review: "Claude Opus 5.5 (soát hình 3B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
       kiem_mau: "Claude Opus 5.5 (soát hình 3B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
+  - so: 5
+    ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ma_bam: sha256:06a20a4ea874b8be09026f7697c0abe4a84514783e5af0d9ca6fc10bed61fc48
+    nguoi:
+      luot_1: Claude Opus 5.5 (phần 16 rà soát 12/2026)
+      luot_2: "không cần: lần này chỉ đổi câu ve-site (link), lượt 2 của các câu khác giữ nguyên"
+      review: "Claude Sonnet 5.5 (review rs16: câu ve-site, mã, chữ trang)"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao (04/12/2026): 5 nhận định mẫu của phần 16, 5 đúng: lich-su/opera n36 (Hänsel und Gretel, IMSLP), lich-su/nha-soan-nhac t3 (Pathétique, IMSLP Op. 74), hinh-thuc/bien-tau n38 (aria và 30 biến tấu, IMSLP BWV 988), nhan-dien/nghe-mu n42 (Commons: thu 10/6/1924, phạm vi công cộng), lich-su/nhac-truyen-thong-viet-nam n84 (Mo Mường trên trang Viet Nam của UNESCO)"
 nguon:
   - id: cod-concerto
     bac: 2
@@ -365,10 +374,10 @@ nhan_dinh:
     luot_2: dung
     luot_2_nguon: [ "https://nmphil.org/?p=4635" ]
   - id: n27
-    cau: Liên kết "Hướng dẫn" Mendelssohn dẫn tới /opus/nghe-nhac/mendelssohn-violin/.
+    cau: Liên kết Mendelssohn Concerto violin (cột đầu bảng Nghe thêm) dẫn tới /opus/nghe-nhac/mendelssohn-violin/.
     loai: ve-site
     ket_qua: dung
-    ghi_chu: 'Trang đích chưa chuyển; có ở site cũ ../opus-zero/docs/nghe-nhac/mendelssohn-violin.md (tiêu đề "Mendelssohn: Concerto violin cung Mi thứ"; đã kiểm). Điều cần giữ: đường dẫn ấy. Review: đã kiểm ~/w/opus-zero/docs/nghe-nhac/mendelssohn-violin.md có; trang đích chưa chuyển.'
+    ghi_chu: 'Trang đích chưa chuyển; có ở site cũ ../opus-zero/docs/nghe-nhac/mendelssohn-violin.md (tiêu đề "Mendelssohn: Concerto violin cung Mi thứ"; đã kiểm). Điều cần giữ: đường dẫn ấy. Review: đã kiểm ~/w/opus-zero/docs/nghe-nhac/mendelssohn-violin.md có; trang đích chưa chuyển. Phần 16 (04/12/2026): G3: bỏ cột "Hướng dẫn"; link chuyển vào cột đầu. Trang đích nay đã có (src/content/docs/nghe-nhac/mendelssohn-violin.md).'
     review: dung
   - id: n28
     cau: "Rachmaninoff, Concerto piano số 2: mở đầu bằng loạt hợp âm piano ngân như tiếng chuông, dài 8 ô nhịp."
@@ -381,10 +390,10 @@ nhan_dinh:
     luot_2_nguon: [ "https://www.jaxsymphony.org/rachmaninoffs-second-program-notes/", "https://www.riphil.org/the-story-behind-rachmaninoff-s-piano-concerto-no-2" ]
     luot_2_ghi_chu: "Jax: tám ô piano độc tấu; RIPhil: hợp âm ngân như tiếng chuông."
   - id: n29
-    cau: Liên kết "Hướng dẫn" Rachmaninoff dẫn tới /opus/nghe-nhac/rachmaninoff-2/.
+    cau: Liên kết Rachmaninoff Concerto piano số 2 (cột đầu bảng Nghe thêm) dẫn tới /opus/nghe-nhac/rachmaninoff-2/.
     loai: ve-site
     ket_qua: dung
-    ghi_chu: 'Trang đích chưa chuyển; có ở site cũ ../opus-zero/docs/nghe-nhac/rachmaninoff-2.md (tiêu đề "Rachmaninoff: Concerto piano số 2"; đã kiểm). Điều cần giữ: đường dẫn ấy. Review: đã kiểm ~/w/opus-zero/docs/nghe-nhac/rachmaninoff-2.md có; trang đích chưa chuyển.'
+    ghi_chu: 'Trang đích chưa chuyển; có ở site cũ ../opus-zero/docs/nghe-nhac/rachmaninoff-2.md (tiêu đề "Rachmaninoff: Concerto piano số 2"; đã kiểm). Điều cần giữ: đường dẫn ấy. Review: đã kiểm ~/w/opus-zero/docs/nghe-nhac/rachmaninoff-2.md có; trang đích chưa chuyển. Phần 16 (04/12/2026): như n27; trang đích nay đã có (src/content/docs/nghe-nhac/rachmaninoff-2.md).'
     review: dung
   - id: n30
     cau: "Rodrigo, Concierto de Aranjuez, chương 2: guitar và kèn cor anglais đối đáp."
@@ -446,6 +455,12 @@ nhan_dinh:
     ket_qua: dung
     ghi_chu: "Kiểm trên file src/components/hinh/form-concerto-co-dien.html và bản xem (npm run build:xem, 06/11/2026). Mỗi ô chép một vế của danh sách: ba chương nhanh – chậm – nhanh; phần trình bày của dàn nhạc trước rồi của nghệ sĩ độc tấu; cadenza gần cuối chương 1, dàn nhạc dừng trên một hợp âm, độc tấu một mình, rồi dàn nhạc vào lại để kết; chương 3 thường rondo. Phần giữa chương 1 chỉ ghi \"…\": trang nói chương 1 kết hợp hình thức sonata nhưng không kể các phần còn lại, nên hình không vẽ phát triển, tái hiện (đề xuất 22 có, đã bỏ để giữ \"chỉ vẽ lại\"). Không vẽ chuyện ứng tác hay khuôn mẫu Lãng mạn. Không có câu dẫn mới trong trang. Soát hình 3B (gộp review và kiểm mẫu): Đối chiếu HTML/SVG trong dist/ (npm run build:xem, 07/11/2026), người soát không phải người vẽ. Ba chương nhanh – chậm – nhanh, chương 1: dàn nhạc trình bày, độc tấu trình bày, \"…\", cadenza, dàn nhạc vào lại để kết; chương 3 thường rondo: khớp danh sách. Đã sửa chú thích: thêm \"thường\" (trang: \"thường có một phần trình bày của dàn nhạc trước\") và ghi \"xanh dương\" (ô chương 2 màu xanh lá, \"xanh\" dễ lẫn). Sau sửa: dung."
     review: dung
+  - id: n37
+    cau: 'Bảng "Nghe thêm" có hai cột; dòng Vivaldi Bốn Mùa ghi "(hướng dẫn nghe: Mùa xuân)" với link tới nghe-nhac/vivaldi-mua-xuan.'
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: 'Phần 16 (04/12/2026): G3: bỏ cột "Hướng dẫn" (hai ô trống).'
+    review: dung
 khuong_nhac: []
 ghi_chu: 'Trang concerto và ritornello (tầng lõi), không có khối abc (chỉ bảng, một sơ đồ mermaid và quiz). Nguồn chính: COD qua Encyclopedia.com (concerto, concerto grosso, cadenza), Listen 8e và LCS Productions (ritornello), OMT (Rondo, điệp khúc ở chủ âm), Humanities LibreTexts và Carnegie Mellon (concerto Cổ điển, double exposition), Teoria (Vivaldi, Mùa xuân), IMSLP (Corelli, Handel Op. 6), chú giải chương trình của Bach Choir of Bethlehem, Cleveland Orchestra, Indianapolis Symphony, LA Phil, Reading Symphony (WebFetch ngày 29/10/2026, bản tóm tắt chữ; chỗ quan trọng đã hỏi lại để lấy câu nguyên văn). Chữ đã sửa: bỏ "Vivaldi và Bach dùng" (Bach không có nguồn) thành "Concerto Baroque, như của Vivaldi" (n3), "điệp khúc nhỏ" thành "lần quay lại nhỏ" (n4), bỏ "khoe kỹ thuật, chuyển giọng" (n7), sơ đồ không còn nói ritornello đầu ở "giọng chính" (n8), so sánh với rondo (n9), "mẫu mực" (n13), "Từ Mozart" (n14), cadenza ứng tác (n17), bỏ "trữ tình, như một aria không lời" (n18), Mendelssohn không còn nói "ô nhịp thứ hai" (n20), "phá dần khuôn mẫu" (n22), Brandenburg số 5 "đoạn độc tấu dài như cadenza" (n25), Rachmaninoff "8 ô nhịp" (n28), mục Nguồn. Lô trước yêu cầu giữ (grep hinh-thuc/concerto trong kiem-dinh/): lịch sử Baroque (n44): giữ đường dẫn /opus/hinh-thuc/concerto/ và tiêu đề "Concerto và ritornello": KHỚP. Thống nhất với trang đã khóa: piano/the-loai (concerto thường ba chương, có cadenza): khớp; piano/hoa-am/ket (cadenza bắt đầu từ hợp âm 6/4 ở kết): trang concerto nói dàn nhạc dừng lại trên một hợp âm rồi độc tấu một mình, COD (cadenza) nói cadenza bắt đầu từ hợp âm chủ thể đảo hai (6/4): không mâu thuẫn; lịch sử Baroque (concerto và concerto grosso, Brandenburg số 5): khớp. Chữ trang không có năm sinh–mất nhà soạn nhạc. Câu ve-site trỏ trang chưa chuyển: n12, n24 (nghe-nhac/vivaldi-mua-xuan), n27 (nghe-nhac/mendelssohn-violin), n29 (nghe-nhac/rachmaninoff-2), n31 (tai-lieu-tham-khao). Thuật ngữ trang dùng mà src/data/thuat-ngu.yml chưa có (cho D3-L5): ritornello, tutti, concerto grosso, concertino, ripieno; concerto, cadenza, rondo, sonata đã có. Chưa chắc: không còn.'
 doi_chu:
@@ -502,6 +517,20 @@ doi_chu:
   - cu: "câu hỏi: Cadenza là gì? | ✓ Đoạn độc tấu tự do khi dàn nhạc dừng lại | Chương chậm của concerto | Đoạn dàn nhạc chơi một mình | Thời Mozart thường được ứng tác."
     moi: "câu hỏi: Cadenza là gì? | ✓ Đoạn độc tấu tự do khi dàn nhạc dừng lại | Chương chậm của concerto | Đoạn dàn nhạc chơi một mình | Vốn được ứng tác; về sau nhà soạn nhạc ngày càng viết sẵn."
     ly_do: "n17 (da-sua): cadenza vốn ứng tác, từ thời Mozart và Beethoven nhà soạn nhạc ngày càng viết sẵn (COD); lời giải thích câu hỏi đổi theo."
+  - cu:
+      - Hướng dẫn
+      - Vivaldi Bốn Mùa
+    moi: "Vivaldi Bốn Mùa (hướng dẫn nghe: Mùa xuân)"
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): bỏ cột "Hướng dẫn" (hai dòng trống); link hướng dẫn nghe chuyển vào cột đầu.'
+  - cu: Mùa xuân
+    moi: null
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): bỏ cột "Hướng dẫn" (hai dòng trống); link hướng dẫn nghe chuyển vào cột đầu.'
+  - cu: Hướng dẫn
+    moi: null
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): bỏ cột "Hướng dẫn" (hai dòng trống); link hướng dẫn nghe chuyển vào cột đầu.'
+  - cu: Hướng dẫn
+    moi: null
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): bỏ cột "Hướng dẫn" (hai dòng trống); link hướng dẫn nghe chuyển vào cột đầu.'
 mo_khoa:
   - ngay: 2026-10-29
     nhanh: mo/d5-hinh
@@ -512,3 +541,6 @@ mo_khoa:
   - ngay: 2026-11-06
     nhanh: mo/hinh-dot-3b
     ly_do: "thêm hình (đợt hình 3): concerto thời Cổ điển, hai lần trình bày và cadenza"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G3): thêm link tới hướng dẫn nghe, bài học đã có trang"

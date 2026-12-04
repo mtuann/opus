@@ -12,6 +12,15 @@ lan:
       luot_2: Claude Sonnet 5.5 (lượt 2 nhánh gom đợt 5, 29/10/2026; bổ sung sau review)
       review: Claude (review D5-gom, nhóm B, 29/10/2026)
       kiem_mau: "chủ repo, 10 nhận định mẫu của đợt 5 (D5-L1 đến D5-L3): 7 đúng (2 có điều kiện, đã sửa theo: chữ concerto ở hinh-thuc/index, bỏ hai mốc chưa kiểm trong ghi chú Stravinsky; bỏ link COD Notre Dame school 404), 0 sai, 3 câu về site không kiểm độc lập được trên máy kiểm (người gom kiểm lại, khớp) (bao-cao/d5-gom/kiem-mau-ket-qua.yml)"
+  - so: 2
+    ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ma_bam: sha256:19d34e5971418f3407adc8b19694c10781cf78103af8efcde81bda9dc342c46f
+    nguoi:
+      luot_1: Claude Opus 5.5 (phần 16 rà soát 12/2026)
+      luot_2: "không cần: lần này chỉ đổi câu ve-site (link), lượt 2 của các câu khác giữ nguyên"
+      review: "Claude Sonnet 5.5 (review rs16: câu ve-site, mã, chữ trang)"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao (04/12/2026): 5 nhận định mẫu của phần 16, 5 đúng: lich-su/opera n36 (Hänsel und Gretel, IMSLP), lich-su/nha-soan-nhac t3 (Pathétique, IMSLP Op. 74), hinh-thuc/bien-tau n38 (aria và 30 biến tấu, IMSLP BWV 988), nhan-dien/nghe-mu n42 (Commons: thu 10/6/1924, phạm vi công cộng), lich-su/nhac-truyen-thong-viet-nam n84 (Mo Mường trên trang Viet Nam của UNESCO)"
 ghi_chu: 'Trang Thế kỷ 20 (tầng lõi), 2 khối abc soạn riêng. Nguồn: Jones (LibreTexts), Hutchinson, COD qua Encyclopedia.com, OMT, LoC, Elbphilharmonie, sin80; WebFetch ngày 28/10/2026. Britannica không mở được. Chưa chắc: Boulez, Stockhausen, Cage, Ligeti trong hướng "sau 1945" (n22), tên sách đọc thêm (n43). Lệch dữ liệu: nha-soan-nhac.yml xếp Pärt, Reich, Glass là "Đương đại", trang này liệt họ ở Thế kỷ 20 (n24). Thuật ngữ trang dùng nhưng chưa có hồ sơ thuật ngữ: hợp âm trượt song song (planing), điệu thức, nhạc chuỗi toàn phần, nhạc ngẫu nhiên, tối giản, trường phái Vienna thứ hai, chủ nghĩa hình thức (Liên Xô). Yêu cầu từ lô trước (grep "lich-su/thoi-ky" trong kiem-dinh/): nhac-ly/32 n2 (bảng phong trào có gam toàn cung, nhạc 12 âm, tối giản, ngẫu nhiên) được giữ; lo-trinh-nghe (mục "10 tác phẩm để nghe") được giữ. Review D5-gom (29/10/2026): n22 dung (COD Serialism, Jones 11.03, 11.17); n25, n27 khuông đã kiểm; n38 đổi nhãn ve-site; n43 dung; thêm n44 (ve-site) ghi Reich, Glass, Pärt thuộc Đương đại theo dữ liệu.'
 nguon:
   - id: j-20c
@@ -596,6 +605,12 @@ nhan_dinh:
     ket_qua: da-sua
     ghi_chu: 'Câu thêm ở review D5-gom theo quy tắc chung (dữ liệu đã khóa xếp Pärt, Reich, Glass, Adams vào "Đương đại"): bảng các hướng và mục 10 tác phẩm vẫn nhắc họ ở hàng Tối giản, nên ghi rõ cách site xếp. Đã kiểm src/data/nha-soan-nhac.yml: part sinh 1935, reich 1936, glass 1937, cả ba thoi_ky: Đương đại; ~/w/opus-zero/docs/lich-su/duong-dai.md (trang Âm nhạc hôm nay, chưa chuyển) có bảng Pärt, Reich, Glass. Lô chuyển duong-dai giữ ba tên ấy. Adams không có trên trang này.'
     review: dung
+  - id: n45
+    cau: Mục 6 (Gershwin, Rhapsody in Blue) link tới hướng dẫn nghe nghe-nhac/gershwin-rhapsody.
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: "Phần 16 (04/12/2026): G3."
+    review: dung
 khuong_nhac:
   - khoi: 1
     loai: vi-du-soan
@@ -674,3 +689,7 @@ doi_chu:
       [V:1] e b d' b e b d' b | e b d' b e b d' b | e b d' e' e b d' e' | e b d' e' e b d' e' | e b d' ^f' e b d' ^f' | e b d' ^f' e b d' ^f' |]
       [V:2] [E,B,]8 | [E,B,]8 | [E,B,]8 | [E,B,]8 | [E,B,]8 | [E,B,]8 |]
     ly_do: 'n27 (da-sua): ví dụ cũ đổi hai nốt một lúc, không đúng với "thay đổi từng nốt một".'
+mo_khoa:
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G3): thêm link tới hướng dẫn nghe, bài học đã có trang"

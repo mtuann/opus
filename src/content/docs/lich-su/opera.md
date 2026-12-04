@@ -25,7 +25,7 @@ description: Opera là kịch được hát toàn bộ (hoặc gần như toàn 
 | **Soprano** | Nữ cao | Mimì (*La bohème*) |
 | **Mezzo-soprano** | Nữ trung | Carmen; cũng hát vai nam thiếu niên (như Octavian) |
 | **Contralto** | Nữ trầm (còn gọi là alto) | — |
-| **Countertenor** | Nam cao (âm vực tương đương contralto, mezzo-soprano hay soprano) | Vai trong opera Baroque |
+| **Countertenor** | Giọng nam hát ở âm vực của giọng nữ (tương đương contralto, mezzo-soprano hay soprano) | Vai trong opera Baroque |
 | **Tenor** | Nam cao (cao nhất trong giọng nam tự nhiên) | Rodolfo (*La bohème*) |
 | **Baritone** | Nam trung (giữa tenor và bass) | Marcello (*La bohème*) |
 | **Bass** | Nam trầm (thấp nhất) | Colline (*La bohème*) |
@@ -54,7 +54,7 @@ description: Opera là kịch được hát toàn bộ (hoặc gần như toàn 
 | *La bohème* | Puccini | Bốn màn, hát tiếng Ý; câu chuyện cảm động, hợp cho lần đầu xem opera |
 | *Madama Butterfly* | Puccini | Có aria *Un bel dì vedremo* (màn 2) |
 | *Tosca* | Puccini | Ba màn, theo vở kịch của Sardou; công diễn năm 1900 |
-| *Hansel und Gretel* | Humperdinck | Ba màn, theo truyện của anh em nhà Grimm; hợp xem cùng gia đình |
+| *Hänsel und Gretel* | Humperdinck | Ba màn, theo truyện của anh em nhà Grimm; hợp xem cùng gia đình |
 
 ## Xem opera thế nào?
 

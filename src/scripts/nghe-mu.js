@@ -13,6 +13,9 @@
 // đáp án đầu và mỗi lần lưu phiếu, như record("styles", 1) cũ).
 // Khác bản cũ: ô nhập của phiếu có nhãn thấy được (bản cũ chỉ có chữ gợi ý trong ô); bảng phiếu dựng bằng textContent;
 // người biểu diễn của bản Mozart ghi theo trang tệp (bản cũ: "xem trang tệp").
+// Rà soát 12/2026 (G9): thay bốn bản của bộ cũ: t2 (Brandenburg số 4 của Kevin MacLeod, trang tệp xếp vào "Synthesizer
+// sound": bản dựng, không phải bản thu người chơi), t3, t5, t8 (Mùa xuân, Eine kleine Nachtmusik, Für Elise: bài quá quen,
+// người học nhận ra tên bài chứ không luyện nhận phong cách); thêm hai bản thế kỷ 20 (Gershwin 1924, Bartók).
 import { datKho, ghiNgay, homNay, kyNang, layKho } from './tien-do.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -49,30 +52,30 @@ export const BAN_THU = [
 	},
 	{
 		id: "t2",
-		ten: "J. S. Bach, Brandenburg Concerto số 4, BWV 1049, chương 1 (Allegro)",
-		bieu_dien: "Kevin MacLeod (incompetech.com)",
+		ten: "Corelli, Concerto grosso Rê trưởng, Op. 6 số 4, chương 1 (Adagio – Allegro)",
+		bieu_dien: "Advent Chamber Orchestra",
 		thoi_ky: "baroque",
 		dung: ["baroque"],
 		bien_che: "concerto",
-		dau_hieu: "Một nhóm độc tấu (violin và hai sáo dọc) đối đáp với dàn dây: concerto grosso. Nhịp đều như máy, nhiều chuỗi, các đoạn tutti quay lại như ritornello.",
-		trang: "https://commons.wikimedia.org/wiki/File:Brandenburg_Concerto_No._4_in_G%2C_Movement_I_%28Allegro%29%2C_BWV_1049_%28ISRC_USUAN1100303%29.oga",
+		dau_hieu: "Vài ô Adagio trang nghiêm mở đầu, rồi Allegro: một nhóm độc tấu nhỏ (hai violin và cello) xen kẽ với cả dàn dây; bè trầm liên tục đi đều, nhiều chuỗi: concerto grosso Baroque.",
+		trang: "https://commons.wikimedia.org/wiki/File:Corelli_-_Concerto_Grosso_Op._6_No._4_-_1._Adagio_-_Allegro.ogg",
 		nguon: [
-			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Brandenburg_Concerto_No._4_in_G%2C_Movement_I_%28Allegro%29%2C_BWV_1049_%28ISRC_USUAN1100303%29.oga/Brandenburg_Concerto_No._4_in_G%2C_Movement_I_%28Allegro%29%2C_BWV_1049_%28ISRC_USUAN1100303%29.oga.mp3", type: "audio/mpeg" },
-			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/Brandenburg_Concerto_No._4_in_G%2C_Movement_I_%28Allegro%29%2C_BWV_1049_%28ISRC_USUAN1100303%29.oga", type: "audio/ogg" },
+			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/Corelli_-_Concerto_Grosso_Op._6_No._4_-_1._Adagio_-_Allegro.ogg/Corelli_-_Concerto_Grosso_Op._6_No._4_-_1._Adagio_-_Allegro.ogg.mp3", type: "audio/mpeg" },
+			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/Corelli_-_Concerto_Grosso_Op._6_No._4_-_1._Adagio_-_Allegro.ogg", type: "audio/ogg" },
 		],
 	},
 	{
 		id: "t3",
-		ten: "Vivaldi, Concerto \"Mùa xuân\" cung Mi trưởng, Op. 8 số 1, RV 269, chương 1 (Allegro)",
-		bieu_dien: "John Harrison (violin), Robert Turizziani chỉ huy, Wichita State University Chamber Players",
-		thoi_ky: "baroque",
-		dung: ["baroque"],
+		ten: "Gershwin, Rhapsody in Blue (1924), phần đầu của bản thu rút gọn trên hai mặt đĩa",
+		bieu_dien: "George Gershwin (piano), Paul Whiteman Concert Orchestra, Paul Whiteman chỉ huy (thu ngày 10/6/1924)",
+		thoi_ky: "modern",
+		dung: ["modern"],
 		bien_che: "concerto",
-		dau_hieu: "Dàn dây mở đầu đồng loạt bằng chủ đề tươi sáng, rồi violin độc tấu đối đáp xen kẽ các đoạn tutti quay lại (ritornello); chuyển động liên tục, nhiều chuỗi: concerto Baroque.",
-		trang: "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+		dau_hieu: "Clarinet mở đầu bằng một nét vuốt dài từ trầm lên cao; piano độc tấu và ban nhạc đối đáp; tiết tấu nghịch phách và hòa âm của nhạc jazz trong một tác phẩm hòa nhạc: thế kỷ 20. Tiếng rè của đĩa thu năm 1924 cũng là một manh mối.",
+		trang: "https://commons.wikimedia.org/wiki/File:Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3",
 		nguon: [
-			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga/Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga.mp3", type: "audio/mpeg" },
-			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga", type: "audio/ogg" },
+			{ src: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3", type: "audio/mpeg" },
+			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3/Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3.ogg", type: "audio/ogg" },
 		],
 	},
 	{
@@ -91,16 +94,16 @@ export const BAN_THU = [
 	},
 	{
 		id: "t5",
-		ten: "Mozart, Eine kleine Nachtmusik, K. 525, chương 1",
-		bieu_dien: "Advent Chamber Orchestra",
-		thoi_ky: "classical",
-		dung: ["classical"],
-		bien_che: "orchestra",
-		dau_hieu: "Mở đầu bằng hợp âm rải đi lên đồng loạt; câu nhạc ngắn, cân đối, hỏi – đáp; chủ điệu rõ ràng; tương phản to – nhỏ; hình thức sonata.",
-		trang: "https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg",
+		ten: "Bartók, Sonatina (1915), trọn ba chương",
+		bieu_dien: "La Pianista (piano, thu năm 2009)",
+		thoi_ky: "modern",
+		dung: ["modern"],
+		bien_che: "solo",
+		dau_hieu: "Piano độc tấu; ba chương ngắn dựng trên giai điệu múa dân gian Romania: tiết tấu múa dứt khoát, mỗi chương một điệu múa ngắn; dân ca Đông Âu đưa vào nhạc nghệ thuật: Bartók, thế kỷ 20.",
+		trang: "https://commons.wikimedia.org/wiki/File:Bartok_-_Sonatina.ogg",
 		nguon: [
-			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg/Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg.mp3", type: "audio/mpeg" },
-			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg", type: "audio/ogg" },
+			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Bartok_-_Sonatina.ogg/Bartok_-_Sonatina.ogg.mp3", type: "audio/mpeg" },
+			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bartok_-_Sonatina.ogg", type: "audio/ogg" },
 		],
 	},
 	{
@@ -133,16 +136,16 @@ export const BAN_THU = [
 	},
 	{
 		id: "t8",
-		ten: "Beethoven, Bagatelle \"Für Elise\" cung La thứ, WoO 59",
-		bieu_dien: "V. Gao (piano)",
-		thoi_ky: "classical",
-		dung: ["classical"],
+		ten: "Chaminade, Automne (Étude de concert), Op. 35 số 2 (1886)",
+		bieu_dien: "eldüendesüarez (piano)",
+		thoi_ky: "romantic",
+		dung: ["romantic"],
 		bien_che: "solo",
-		dau_hieu: "Piano độc tấu; mở đầu bằng hình nốt láy móc đơn day dứt ở La thứ, xen kẽ các đoạn tươi sáng; cấu trúc rondo nhỏ, câu nhạc cân đối: Cổ điển.",
-		trang: "https://commons.wikimedia.org/wiki/File:FurElise.ogg",
+		dau_hieu: "Piano độc tấu; phần đầu chậm (Lento), giai điệu trữ tình trên lớp hợp âm rải rộng; phần giữa nhanh (Con fuoco), sôi nổi, mạnh mẽ; rồi giai điệu chậm trở lại: étude hòa nhạc Lãng mạn.",
+		trang: "https://commons.wikimedia.org/wiki/File:Chaminade_-_Automne_(Etude_de_Concert)_Op-35_No-2_(Piano_Performance_by_eld%C3%BCendes%C3%BCarez).wav",
 		nguon: [
-			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/FurElise.ogg/FurElise.ogg.mp3", type: "audio/mpeg" },
-			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/FurElise.ogg", type: "audio/ogg" },
+			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav.mp3", type: "audio/mpeg" },
+			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav.ogg", type: "audio/ogg" },
 		],
 	},
 	{

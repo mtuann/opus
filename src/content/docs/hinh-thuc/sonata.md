@@ -48,7 +48,7 @@ Chi tiết thú vị: Mozart bắt đầu tái hiện ở giọng hạ át (Fa t
 
 ## Biến thể của hình thức sonata
 
-- **Sonata – rondo**: chủ đề 1 quay lại thêm nhiều lần như rondo; ví dụ chương cuối Sonata *Pathétique* (Op. 13) của Beethoven.
+- **Sonata – rondo**: chủ đề 1 quay lại thêm nhiều lần như rondo; ví dụ chương cuối [Sonata *Pathétique*](/opus/nghe-nhac/beethoven-pathetique/) (Op. 13) của Beethoven.
 - **Sonatina**: sonata ngắn và nhẹ hơn; chương đầu theo hình thức sonata nhưng phần phát triển rất ngắn hoặc không có. Những bản sonatina piano đầu tiên (Clementi, Kuhlau) thường viết để dạy đàn.
 - Từ giữa thế kỷ 19 về sau, các nhà soạn nhạc vẫn tiếp tục dùng hình thức sonata.
 

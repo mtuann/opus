@@ -62,7 +62,7 @@ K:C
 3. [Stravinsky, *Le Sacre du printemps*](/opus/nghe-nhac/stravinsky-sacre/).
 4. Schoenberg, *Verklärte Nacht* (trước khi ông bỏ hẳn điệu tính), rồi *Pierrot lunaire*.
 5. Bartók, *Concerto cho dàn nhạc*.
-6. Gershwin, *Rhapsody in Blue*.
+6. [Gershwin, *Rhapsody in Blue*](/opus/nghe-nhac/gershwin-rhapsody/).
 7. Prokofiev, *Peter và chó sói* (xem [Dàn nhạc giao hưởng](/opus/nhac-cu/dan-nhac/)).
 8. [Shostakovich, Giao hưởng số 5](/opus/nghe-nhac/shostakovich-5/).
 9. Messiaen, *Quatuor pour la fin du temps*, chương 5 (viết trong trại tù binh năm 1940–1941).

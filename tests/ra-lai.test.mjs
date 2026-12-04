@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { parse } from 'yaml';
 import { dongRaLai, loiRaLai, soThang, thangKiem, thangViet } from '../src/kiem-dinh.mjs';
-import { denHan, diaChi, noiDungIssue, thangNay } from '../tools/ra-lai.mjs';
+import { denHan, diaChi, nguoiCanXacNhan, noiDungIssue, thangNay } from '../tools/ra-lai.mjs';
 import { BAN_THU } from '../src/scripts/nghe-mu.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -66,6 +66,25 @@ test('denHan: trang có ra_lai từ tháng này trở về trước, quá hạn 
 	assert.equal(thangNay(new Date(Date.UTC(2027, 0, 31))), '2027-01');
 });
 
+test('nguoiCanXacNhan: người mat null sinh trước 1940, chỉ tháng 3 và 9; issue có thêm mục (rà soát 12/2026, G5)', () => {
+	const ds = [
+		{ id: 'a', ten: 'A', sinh: 1936, mat: null },
+		{ id: 'b', ten: 'B', sinh: 1926, mat: null },
+		{ id: 'c', ten: 'C', sinh: 1950, mat: null },
+		{ id: 'd', ten: 'D', sinh: 1920, mat: 2000 },
+	];
+	assert.deepEqual(nguoiCanXacNhan(ds, '2027-04'), []);
+	assert.deepEqual(nguoiCanXacNhan(ds, '2027-03').map((r) => r.id), ['b', 'a']);
+	assert.deepEqual(nguoiCanXacNhan(ds, '2027-09').map((r) => r.id), ['b', 'a']);
+	const md = noiDungIssue([], '01/03/2027', nguoiCanXacNhan(ds, '2027-03'));
+	assert.match(md, /## Nhà soạn nhạc còn ghi là còn sống, sinh trước 1940/);
+	assert.match(md, /B \(sinh 1926\), A \(sinh 1936\)/);
+	assert.doesNotMatch(noiDungIssue([], '01/04/2027'), /còn sống/);
+	// Chỉ có người, không trang nào đến hạn: không in bảng trang rỗng.
+	assert.doesNotMatch(md, /\| Trang \| Rà lại/);
+	assert.match(md, /thấy 0 trang .* và 2 nhà soạn nhạc cần xác nhận còn sống/);
+});
+
 test('tools/ra-lai.mjs: thoát 1 khi có trang đến hạn và ghi nội dung issue; 0 khi không; tháng sai thì 2', (t) => {
 	const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'opus-ra-lai-'));
 	t.after(() => fs.rmSync(tam, { recursive: true, force: true }));
@@ -75,6 +94,9 @@ test('tools/ra-lai.mjs: thoát 1 khi có trang đến hạn và ghi nội dung i
 	assert.equal(co.status, 1, co.stderr);
 	assert.match(fs.readFileSync(ra, 'utf8'), /\| \[`tai-nguyen`\]/);
 	assert.equal(chay('--thang', '2000-01').status, 0);
+	const nguoi = chay('--thang', '2000-03', '--ra', ra);
+	assert.equal(nguoi.status, 1, 'tháng 3: có người sinh trước 1940 còn ghi là còn sống');
+	assert.match(fs.readFileSync(ra, 'utf8'), /György Kurtág \(sinh 1926\)/);
 	assert.equal(chay('--thang', '2027-13').status, 2);
 });
 

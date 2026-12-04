@@ -20,6 +20,15 @@ lan:
       luot_2: "không cần (câu ve-site, thủ tục hình)"
       review: "Claude Opus 5.5 (soát hình 3B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
       kiem_mau: "Claude Opus 5.5 (soát hình 3B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ma_bam: sha256:e1b74a5df8a42a6051ca3ca89e151bb5fe6a8a4f3c9464f53a5eba4b1922c9a3
+    nguoi:
+      luot_1: Claude Opus 5.5 (phần 16 rà soát 12/2026)
+      luot_2: "không cần: lần này chỉ đổi câu ve-site (link), lượt 2 của các câu khác giữ nguyên"
+      review: "Claude Sonnet 5.5 (review rs16: câu ve-site, mã, chữ trang)"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao (04/12/2026): 5 nhận định mẫu của phần 16, 5 đúng: lich-su/opera n36 (Hänsel und Gretel, IMSLP), lich-su/nha-soan-nhac t3 (Pathétique, IMSLP Op. 74), hinh-thuc/bien-tau n38 (aria và 30 biến tấu, IMSLP BWV 988), nhan-dien/nghe-mu n42 (Commons: thu 10/6/1924, phạm vi công cộng), lich-su/nhac-truyen-thong-viet-nam n84 (Mo Mường trên trang Viet Nam của UNESCO)"
 nguon:
   - id: brit-ov
     bac: 2
@@ -278,10 +287,10 @@ nhan_dinh:
     ghi_chu: 'Trang đích chưa chuyển; có ở site cũ ../opus-zero/docs/nghe-nhac/tchaikovsky-1812.md (tiêu đề "Tchaikovsky: 1812 Overture"; đã kiểm). Điều cần giữ: hướng dẫn nghe chi tiết ở đường dẫn ấy. Review: đã kiểm ~/w/opus-zero/docs/nghe-nhac/tchaikovsky-1812.md có ("Tchaikovsky: 1812 Overture"); trang đích chưa chuyển.'
     review: dung
   - id: n23
-    cau: 'Liên kết "Tchaikovsky, 1812 Overture" trong bảng Nghe để luyện dẫn tới /opus/nghe-nhac/tchaikovsky-1812/ (cột Hướng dẫn: "Hướng dẫn nghe").'
+    cau: 'Liên kết "Tchaikovsky, 1812 Overture" trong bảng Nghe để luyện dẫn tới /opus/nghe-nhac/tchaikovsky-1812/.'
     loai: ve-site
     ket_qua: dung
-    ghi_chu: "Như n22. Review: như n22, đã kiểm."
+    ghi_chu: "Như n22. Review: như n22, đã kiểm. Phần 16 (04/12/2026): G3: bỏ cột \"Hướng dẫn\" (chỉ ô này có chữ, link đã ở cột đầu)."
     review: dung
   - id: n24
     cau: "Bảng Nghe để luyện: Tchaikovsky, 1812: hai quốc ca đối đầu."
@@ -325,6 +334,12 @@ nhan_dinh:
     ket_qua: dung
     ghi_chu: "Kiểm trên file src/components/hinh/form-overture.html và bản xem (npm run build:xem, 06/11/2026). Hai dải đúng thứ tự tốc độ của hai gạch đầu dòng (Pháp: chậm – nhanh – chậm; Ý: nhanh – chậm – nhanh); \"tiết tấu chấm\" ở phần chậm mở đầu, \"lối bắt chước\" ở phần nhanh, chép câu trang. Chiều cao ô chỉ phân biệt nhanh, chậm (chú thích nói vậy), không phải số đo tốc độ. Độ rộng ô bằng nhau, không nói độ dài từng phần. Không vẽ chuyện giao hưởng bốn chương về sau, Bach, Handel. Không có câu dẫn mới trong trang. Soát hình 3B (gộp review và kiểm mẫu): Đối chiếu HTML/SVG trong dist/ (npm run build:xem, 07/11/2026), người soát không phải người vẽ. Pháp (Lully) chậm – nhanh – chậm, \"tiết tấu chấm\" chỉ ở phần chậm mở đầu, \"lối bắt chước\" ở phần nhanh; Ý nhanh – chậm – nhanh; ô nhanh cao hơn, cùng đáy; chú thích chép câu \"mẫu cho những bản giao hưởng đầu tiên, vốn có ba chương\". Khớp. Kết quả: dung."
     review: dung
+  - id: n29
+    cau: 'Câu về overture Pháp: Messiah có link "hướng dẫn nghe đoạn Hallelujah" tới nghe-nhac/handel-hallelujah.'
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: 'Phần 16 (04/12/2026): G3; bản ghi handel-hallelujah: "Hallelujah" (Messiah).'
+    review: dung
 khuong_nhac: []
 ghi_chu: 'Trang overture (tầng lõi), không có khối abc (chỉ bảng, danh sách và không có quiz). Nguồn chính: Britannica (Overture), COD qua Encyclopedia.com (overture, concert overture, symphony), Bach Choir of Bethlehem (BWV 1067), Mendelssohn in Scotland (Hebrides), The Orchestra Now (Berlioz), Tchaikovsky Research (1812, Romeo and Juliet), Classic Note (1812), IMSLP (Bach BWV 1066, Mozart K.527) (WebFetch ngày 29/10/2026, bản tóm tắt chữ; chỗ quan trọng đã hỏi lại). Mục Nguồn cũ dựa vào Wikipedia (kể cả bản tiếng Đức); đã thay bằng nguồn bậc 2 đã mở. Chữ đã sửa: câu mở đầu bỏ "ballet", "chơi khi màn còn đóng, để khán giả ổn định chỗ ngồi" (n1), overture Pháp (n5, n6), overture Ý "thêm chương 4" (n8), concert overture "thường kể chuyện, sonata thu gọn" (n10, n11), ba dòng của bảng (n14, n16, n17, n18), phần đi qua 1812 (n19, n20, n21), Don Giovanni "kinh điển" (n26), mục Nguồn. Lô trước yêu cầu giữ (grep hinh-thuc/overture trong kiem-dinh/): không có câu nào trỏ tới. Thống nhất với trang cùng lô: symphonic-poem (1812 là overture, Moldau là symphonic poem; symphonic poem phát triển từ concert overture): khớp. Chữ trang không có năm sinh–mất nhà soạn nhạc (có năm tác phẩm: 1829 Hebrides, 1812 là năm sự kiện). Câu ve-site trỏ trang chưa chuyển: n22, n23 (nghe-nhac/tchaikovsky-1812), n27 (tai-lieu-tham-khao); n12, n13 trỏ sonata và symphonic-poem (đã có ở nhánh). Thuật ngữ trang dùng mà src/data/thuat-ngu.yml chưa có (cho D3-L5): concert overture (overture hòa nhạc), French overture (overture Pháp), Italian overture (overture Ý), sinfonia; overture, symphony, suite, sonata form đã có. Chưa chắc: không còn. Lưu ý cho người giao: Roman Carnival và 1812 được liệt kê là overture hòa nhạc theo cách trang vốn viết; Tchaikovsky Research gọi 1812 là "festival overture" và Romeo và Juliet là "overture-fantasia" (cùng loại một chương độc lập).'
 doi_chu:
@@ -335,9 +350,9 @@ doi_chu:
       - "Overture Pháp (Lully): chậm – nhanh – chậm, với tiết tấu chấm (dotted) trang trọng. Nghe trong các tổ khúc của Bach và Handel."
       - "Overture Ý (nhanh – chậm – nhanh): chính là tổ tiên của giao hưởng — tách khỏi opera, thêm chương 4 và thành symphony thời Cổ điển."
     moi:
-      - "Overture Pháp (Lully): chậm – nhanh – chậm; phần chậm mở đầu có tiết tấu chấm (dotted), phần nhanh theo lối bắt chước. Nghe trong các tổ khúc dàn nhạc của Bach và trong oratorio của Handel, như Messiah."
+      - "Overture Pháp (Lully): chậm – nhanh – chậm; phần chậm mở đầu có tiết tấu chấm (dotted), phần nhanh theo lối bắt chước. Nghe trong các tổ khúc dàn nhạc của Bach và trong oratorio của Handel, như Messiah (có hướng dẫn nghe đoạn Hallelujah)."
       - "Overture Ý (nhanh – chậm – nhanh): là mẫu cho những bản giao hưởng đầu tiên, vốn có ba chương; về sau giao hưởng thường có bốn chương."
-    ly_do: "n5, n6 (da-sua): Britannica, Bach Choir.; n8 (da-sua): Britannica, COD (symphony)."
+    ly_do: "n5, n6 (da-sua): Britannica, Bach Choir.; n8 (da-sua): Britannica, COD (symphony). Rà soát 12/2026, G3 (phần 16): bỏ cột \"Hướng dẫn\" (link đã ở cột đầu, các ô khác trống); thêm link hướng dẫn nghe Hallelujah cạnh Messiah."
   - cu: "Thế kỷ 19, các nhà soạn nhạc viết concert overture: một chương độc lập cho dàn nhạc, thường kể một câu chuyện hoặc vẽ một cảnh — và thường dùng hình thức sonata thu gọn:"
     moi: "Thế kỷ 19, các nhà soạn nhạc viết concert overture: một chương độc lập cho dàn nhạc, không mở đầu cho tác phẩm kịch nào. Nhiều bản dùng hình thức sonata; một số bản gần với symphonic poem khi kể một câu chuyện hoặc vẽ một cảnh:"
     ly_do: "n10, n11 (da-sua): COD, concert overture."
@@ -382,7 +397,16 @@ doi_chu:
   - cu: 'mô tả: Overture ("mở màn") khởi đầu là khúc nhạc mở đầu của opera, ballet hay oratorio — chơi khi màn còn đóng, để khán giả ổn định chỗ ngồi và "vào" không khí. Dần…'
     moi: 'mô tả: Overture ("mở màn") khởi đầu là khúc nhạc dàn nhạc mở đầu một tác phẩm kịch như opera hay oratorio. Dần dần, nó tách ra thành thể loại hòa nhạc độc lập.'
     ly_do: 'n1 (da-sua): mô tả bỏ "ballet", "chơi khi màn còn đóng".'
+  - cu: Hướng dẫn
+    moi: null
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): bỏ cột "Hướng dẫn" (link đã ở cột đầu, các ô khác trống); thêm link hướng dẫn nghe Hallelujah cạnh Messiah.'
+  - cu: Hướng dẫn nghe
+    moi: null
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): bỏ cột "Hướng dẫn" (link đã ở cột đầu, các ô khác trống); thêm link hướng dẫn nghe Hallelujah cạnh Messiah.'
 mo_khoa:
   - ngay: 2026-11-06
     nhanh: mo/hinh-dot-3b
     ly_do: "thêm hình (đợt hình 3): overture Pháp và overture Ý"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G3): thêm link tới hướng dẫn nghe, bài học đã có trang"

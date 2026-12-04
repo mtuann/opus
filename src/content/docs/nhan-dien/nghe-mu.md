@@ -12,7 +12,7 @@ Các bản thu dưới đây lấy từ **Wikimedia Commons**, đều có giấy
 ::cong-cu{ten="blind"}
 
 :::note[Về bộ bản thu này]
-- Bộ gồm bản thu thời **Baroque, Cổ điển, Lãng mạn** và **Ấn tượng**. Site chưa tìm được bản thu thế kỷ 20 có giấy phép mở để đưa vào; phần đó hãy luyện bằng [đoán phong cách](/opus/nhan-dien/luyen-nghe/) và phiếu nghe mù bên dưới.
+- Bộ gồm bản thu thời **Baroque, Cổ điển, Lãng mạn, Ấn tượng** và **thế kỷ 20**, bớt những bài quá quen tai, để bạn đoán bằng phong cách chứ không bằng trí nhớ. Muốn luyện thêm, dùng [đoán phong cách](/opus/nhan-dien/luyen-nghe/) và phiếu nghe mù bên dưới.
 - Số lượng còn ít, nên sau vài vòng bạn sẽ nhớ đáp án. Khi đó, chuyển sang phiếu nghe mù với nguồn nhạc phong phú hơn.
 - Bản thu chỉ tải khi bạn bấm "Nghe bản thu", và được phát trực tiếp từ máy chủ Wikimedia nên cần có mạng. Nếu một bản không phát được, bấm "Bản khác".
 :::
@@ -42,13 +42,13 @@ Ghi dự đoán **trước** khi xem tên, rồi ghi đáp án thật. Site lưu
 Mọi bản thu đến từ Wikimedia Commons; giấy phép và người biểu diễn của từng bản ghi trên trang tệp tương ứng:
 
 - [Bach – Brandenburg Concerto 6 – 2. Adagio](https://commons.wikimedia.org/wiki/File:Bach_-_Brandenburg_Concerto_6_-_2._Adagio.ogg)
-- [Brandenburg Concerto No. 4, Movement I](https://commons.wikimedia.org/wiki/File:Brandenburg_Concerto_No._4_in_G,_Movement_I_(Allegro),_BWV_1049_(ISRC_USUAN1100303).oga)
-- [Vivaldi – Bốn mùa, "Mùa xuân" – 1. Allegro (John Harrison, violin)](https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga)
+- [Corelli – Concerto Grosso Op. 6 No. 4 – 1. Adagio – Allegro](https://commons.wikimedia.org/wiki/File:Corelli_-_Concerto_Grosso_Op._6_No._4_-_1._Adagio_-_Allegro.ogg)
+- [Paul Whiteman Concert Orchestra – Rhapsody in Blue, Part 1 (George Gershwin, piano, 1924)](https://commons.wikimedia.org/wiki/File:Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3)
 - [Bach E major Violin Concerto – 2. Adagio](https://commons.wikimedia.org/wiki/File:Bach_Emaj_Violin_Concerto_-_2._Adagio_sempre_Piano.ogg)
-- [Mozart – Eine kleine Nachtmusik – 1. Allegro](https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg)
+- [Bartók – Sonatina (La Pianista)](https://commons.wikimedia.org/wiki/File:Bartok_-_Sonatina.ogg)
 - [Mozart – Symphony 40 – 4. Allegro assai](https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_Symphony_40_g-moll_-_4._Allegro_assai.ogg)
 - [Mozart – String Quintet No. 4 K.516 – 4. Adagio – Allegro](https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_mozart_-_String_Quintet_No._4_K.516_-_4._Adagio_-_Allegro.ogg)
-- [Beethoven – Für Elise, WoO 59 (V. Gao, piano)](https://commons.wikimedia.org/wiki/File:FurElise.ogg)
+- [Chaminade – Automne (Étude de concert) Op. 35 No. 2 (eldüendesüarez, piano)](https://commons.wikimedia.org/wiki/File:Chaminade_-_Automne_(Etude_de_Concert)_Op-35_No-2_(Piano_Performance_by_eld%C3%BCendes%C3%BCarez).wav)
 - [Chopin – Nocturne op. 9 n. 3 – Patrizia Prati](https://commons.wikimedia.org/wiki/File:Fryderyk_Chopin_-_Nocturne_op._9_n.3_H-dur_-_Patrizia_Prati.ogg)
 - [Debussy – Deuxième Arabesque – Patrizia Prati](https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Deuxi%C3%A8me_Arabesque_-_Patrizia_Prati.ogg)
 

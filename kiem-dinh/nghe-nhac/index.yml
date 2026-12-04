@@ -12,6 +12,15 @@ lan:
       luot_2: Claude Opus 5.5 (lượt 2 nhánh gom D6-L11, 06/11/2026, ba phần)
       review: Claude Opus 5.5 (review D6-L11-gom)
       kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao 06/11/2026 (chủ repo không tự kiểm): 8 nhận định mẫu của D6-L11, 8 đúng (4 có điều kiện: ravel-bolero h3, brahms-4 n12, dvorak-9-largo n6 dựa một phần vào tổng phổ lượt 1 đã đọc; số biến tấu Brahms các nguồn đếm khác nhau), 0 sai (bao-cao/d6-l11-gom/kiem-mau-ket-qua.yml)"
+  - so: 2
+    ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ma_bam: sha256:9469c20be8bf0dc5b5777749f43cfa10e999167b606714ed16584a13a680b38d
+    nguoi:
+      luot_1: Claude Opus 5.5 (phần 16 rà soát 12/2026)
+      luot_2: "không cần: lần này chỉ đổi câu ve-site (link), lượt 2 của các câu khác giữ nguyên"
+      review: "Claude Sonnet 5.5 (review rs16: câu ve-site, mã, chữ trang)"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao (04/12/2026): 5 nhận định mẫu của phần 16, 5 đúng: lich-su/opera n36 (Hänsel und Gretel, IMSLP), lich-su/nha-soan-nhac t3 (Pathétique, IMSLP Op. 74), hinh-thuc/bien-tau n38 (aria và 30 biến tấu, IMSLP BWV 988), nhan-dien/nghe-mu n42 (Commons: thu 10/6/1924, phạm vi công cộng), lich-su/nhac-truyen-thong-viet-nam n84 (Mo Mường trên trang Viet Nam của UNESCO)"
 ghi_chu: 'Trang lối vào mục Nghe nhạc (tầng khung). Hai bảng viết tay của trang cũ ("Nhạc piano"; "Dàn nhạc, giọng hát và thính phòng", cột Thời kỳ, Luyện nghe) thay bằng danh mục sinh từ src/data/tac-pham.yml (::danh-muc-tac-pham, D6-L11): mọi trang tác phẩm có trong bản build, gồm cả bài học, lọc theo loại, chặng, thời kỳ, tác giả; tên, thoi_ky, luyen_nghe, ky_nang_chinh là trường dữ liệu đã kiểm định ở hồ sơ bản ghi, không lập nhận định lại ở đây (trang đã khóa chỉ hiện trường đã khóa). Chữ viết tay còn lại: lời mở đầu, phương pháp 4 lần nghe (khuyen-tap), câu về công cụ và trang khác của site (ve-site). Không có khối abc. Câu ve-site ở hồ sơ khác trỏ tới trang: tai-lieu-tham-khao t32, nhan-dien/nghe-mu n12, nhan-dien/so-sanh-thoi-ky n97 (đường dẫn /opus/nghe-nhac/ còn, trang vẫn là chỉ mục các hướng dẫn nghe); cap-nhat n66, n71, n105 kể thay đổi của site cũ (chia hai bảng nhạc piano và dàn nhạc, "18 tác phẩm"): là nhật ký, đúng với lúc ấy; trang mới không còn chia hai bảng mà có ô lọc. Cụm "kỹ năng quan trọng nhất" của trang cũ bỏ (xếp hạng không kiểm được).'
 nguon: []
 nhan_dinh:
@@ -83,6 +92,18 @@ nhan_dinh:
     loai: ve-site
     ket_qua: dung
     ghi_chu: 'piano/nghe-si (đã khóa): mục "## 30 tác phẩm piano nên nghe", 30 mục, mỗi mục "Nghe: <nghệ sĩ>". Review D6-L11-gom: piano/nghe-si có, đã khóa: mục "## 30 tác phẩm piano nên nghe" (dòng 137). Đúng.'
+    review: dung
+  - id: n12
+    cau: Nghe ở một ứng dụng khác mà không dán link vào được thì tự ghi phút:giây của từng sự kiện vào cột đầu của bảng "Theo dõi khi nghe".
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: 'Phần 16 (04/12/2026): G1. Mẫu trang (AGENTS.md, "Mẫu trang"): bảng "## Theo dõi khi nghe" ngay sau ::khoi-nghe, cột đầu mỗi dòng ghi "…" là chỗ ghi mốc; tools/them-tac-pham.mjs (MUC.nghe) sinh đúng bảng ấy.'
+    review: dung
+  - id: n13
+    cau: 'Mục "Nghe gì trong năm đầu" (ba lối vào: Lộ trình piano năm đầu, Lộ trình nghe hiểu và nhạc lý, Nghệ sĩ piano và bản thu) đứng trước mục "Các hướng dẫn nghe" và danh mục.'
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: "Phần 16 (04/12/2026): G4: chỉ đổi thứ tự mục; chữ n9–n11 không đổi. Không đổi mặc định lọc của danh mục (quyết định 3.4)."
     review: dung
 khuong_nhac: []
 doi_chu:
@@ -244,3 +265,10 @@ doi_chu:
       - 'id: dan-nhac-giong-hat-va-thinh-phong'
     moi: null
     ly_do: 'Hai tiêu đề ### của hai bảng cũ bỏ cùng hai bảng (danh mục có ô lọc thay cho chia bảng); grep site và hồ sơ: không có link tới #nhac-piano hay #dan-nhac-giong-hat-va-thinh-phong.'
+  - cu: 'Các trang có sẵn hướng dẫn nghe từng bước. Mỗi trang có công cụ Nghe kèm bản thu: nhiều trang có sẵn một bản thu mở; bạn cũng có thể dán link YouTube của bản thu mình chọn, rồi bấm "Ghi mốc" trong bảng khi nghe thấy từng sự kiện. Trước khi chọn bản thu, đọc Đọc tên tác phẩm và bản thu.'
+    moi: 'Các trang có sẵn hướng dẫn nghe từng bước. Mỗi trang có công cụ Nghe kèm bản thu: nhiều trang có sẵn một bản thu mở; bạn cũng có thể dán link YouTube của bản thu mình chọn, rồi bấm "Ghi mốc" trong bảng khi nghe thấy từng sự kiện. Nghe ở một ứng dụng khác mà không dán link vào được thì tự ghi phút:giây của từng sự kiện vào cột đầu của bảng "Theo dõi khi nghe". Trước khi chọn bản thu, đọc Đọc tên tác phẩm và bản thu.'
+    ly_do: 'Rà soát 12/2026 (phần 16): thêm câu của G1 (nghe ở ứng dụng khác thì tự ghi phút:giây). G4: mục "Nghe gì trong năm đầu" đưa lên trước mục "Các hướng dẫn nghe" (lối vào cho người mới không nằm dưới danh mục dài); so-chu không coi việc đổi chỗ là khác.'
+mo_khoa:
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G4, G1): đưa mục Nghe gì trong năm đầu lên trước danh mục; câu tự ghi phút:giây"

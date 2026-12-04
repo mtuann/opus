@@ -21,6 +21,15 @@ lan:
       luot_2: "Claude Opus 5.5, agent độc lập (mo/d5-hinh: đối chiếu hình với khối mermaid cũ, chữ trang và ảnh chụp, 29/10/2026)"
       review: Claude Opus 5.5 (mo/d5-hinh, 29/10/2026)
       kiem_mau: "chủ repo báo lỗi (khối mermaid hiện nguyên mã, 29/10/2026); không kiểm mẫu riêng: chỉ đổi cách vẽ sơ đồ, chữ giữ nguyên"
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ma_bam: sha256:553f452556d170d3241c564b67156e5b5fdb69bf336fcf55a15311a395a16fe9
+    nguoi:
+      luot_1: Claude Opus 5.5 (phần 16 rà soát 12/2026)
+      luot_2: "không cần: lần này chỉ đổi câu ve-site (link), lượt 2 của các câu khác giữ nguyên"
+      review: "Claude Sonnet 5.5 (review rs16: câu ve-site, mã, chữ trang)"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao (04/12/2026): 5 nhận định mẫu của phần 16, 5 đúng: lich-su/opera n36 (Hänsel und Gretel, IMSLP), lich-su/nha-soan-nhac t3 (Pathétique, IMSLP Op. 74), hinh-thuc/bien-tau n38 (aria và 30 biến tấu, IMSLP BWV 988), nhan-dien/nghe-mu n42 (Commons: thu 10/6/1924, phạm vi công cộng), lich-su/nhac-truyen-thong-viet-nam n84 (Mo Mường trên trang Viet Nam của UNESCO)"
 nguon:
   - id: omt-rondo
     bac: 2
@@ -367,6 +376,12 @@ nhan_dinh:
     ket_qua: dung
     ghi_chu: "Đối chiếu từng ô, nhãn và nhánh của hình với khối mermaid cũ (doi_chu) và với chữ trên trang; kiểm thử tests/hinh-tinh.test.mjs kiểm chữ của hình. Ảnh chụp bản build ở màn hình rộng và điện thoại, sáng và tối: đọc được, không tràn ngang. Lượt 2 (agent độc lập): giữ đủ nhãn, nhánh, thứ tự; góp ý đã làm: hình fugue chuyển xuống dưới đoạn giới thiệu BWV 847, đoạn chuyển một ô trải hai bè, đáp đề cùng màu chủ đề; rondo không xuống dòng trên điện thoại."
     review: dung
+  - id: n33
+    cau: 'Dòng Mozart K. 331: Rondo alla Turca link tới bài học piano/tac-pham/mozart-alla-turca, kèm "hướng dẫn nghe cả sonata" link tới nghe-nhac/mozart-k331.'
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: 'Phần 16 (04/12/2026): G3; bản ghi mozart-k331: "Sonata K. 331" (hướng dẫn nghe cả sonata), mozart-alla-turca: chương 3.'
+    review: dung
 khuong_nhac: []
 doi_chu:
   - cu:
@@ -399,10 +414,10 @@ doi_chu:
       - "Chương cuối của nhiều concerto Mozart và Beethoven: thường là rondo hoặc sonata – rondo."
       - 'Vivaldi Mùa xuân: hình thức ritornello của concerto Baroque cũng dựa trên ý tưởng "một đoạn quay lại nhiều lần", nhưng mỗi lần ở giọng khác, xem Concerto và ritornello.'
     moi:
-      - "Mozart, chương 3 Sonata piano K. 331, Rondo alla Turca: mô phỏng âm nhạc quân đội Ottoman (Janissary), một ví dụ nổi tiếng của thể loại alla turca."
+      - "Mozart, chương 3 Sonata piano K. 331, Rondo alla Turca (có hướng dẫn nghe cả sonata): mô phỏng âm nhạc quân đội Ottoman (Janissary), một ví dụ nổi tiếng của thể loại alla turca."
       - "Chương cuối của nhiều concerto thời Cổ điển, như concerto của Mozart: thường là rondo hoặc sonata – rondo."
       - 'Vivaldi Mùa xuân: hình thức ritornello của concerto Baroque cũng dựa trên ý tưởng "một đoạn quay lại nhiều lần" (ritornello xen với các đoạn độc tấu), xem Concerto và ritornello.'
-    ly_do: 'n22, n23, n24, n26 (da-sua, da-bo): Britannica (Janissary music, Ritornello), COD, Britannica (Rondo); bỏ "rất phổ biến ở Vienna thời đó", concerto Beethoven và "mỗi lần ở giọng khác" (không nguồn).'
+    ly_do: 'n22, n23, n24, n26 (da-sua, da-bo): Britannica (Janissary music, Ritornello), COD, Britannica (Rondo); bỏ "rất phổ biến ở Vienna thời đó", concerto Beethoven và "mỗi lần ở giọng khác" (không nguồn). Rà soát 12/2026, G3 (phần 16): thêm link tới bài học Alla turca và hướng dẫn nghe Sonata K. 331.'
   - cu:
       - Open Music Theory, phần hình thức.
       - Ví dụ tác phẩm đối chiếu với bản nhạc trên IMSLP. Xem tài liệu tham khảo.
@@ -422,3 +437,6 @@ mo_khoa:
   - ngay: 2026-10-29
     nhanh: mo/d5-hinh
     ly_do: "Lỗi phát hiện sau khi lên site (chủ repo báo, 29/10/2026): khối mermaid hiện nguyên mã vì site mới không vẽ Mermaid; thay bằng hình tĩnh của site (::hinh)."
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G3): thêm link tới hướng dẫn nghe, bài học đã có trang"

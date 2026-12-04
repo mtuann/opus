@@ -21,6 +21,15 @@ lan:
       luot_2: "không có lượt 2: chỉ thêm câu về chính site (n64)"
       review: Claude Opus 5.5 (mo/tong-quan, 09/11/2026)
       kiem_mau: chủ repo yêu cầu rà và sửa (09/11/2026); không kiểm mẫu riêng, chủ repo đọc diff trước khi push
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ma_bam: sha256:aa1e960e76eadd0851da2b63856afcdc66930151e6aef2592fe1df9ee9f0d306
+    nguoi:
+      luot_1: Claude Opus 5.5 (phần 16 rà soát 12/2026)
+      luot_2: "không cần: lần này chỉ đổi câu ve-site (link), lượt 2 của các câu khác giữ nguyên"
+      review: "Claude Sonnet 5.5 (review rs16: câu ve-site, mã, chữ trang)"
+      kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao (04/12/2026): 5 nhận định mẫu của phần 16, 5 đúng: lich-su/opera n36 (Hänsel und Gretel, IMSLP), lich-su/nha-soan-nhac t3 (Pathétique, IMSLP Op. 74), hinh-thuc/bien-tau n38 (aria và 30 biến tấu, IMSLP BWV 988), nhan-dien/nghe-mu n42 (Commons: thu 10/6/1924, phạm vi công cộng), lich-su/nhac-truyen-thong-viet-nam n84 (Mo Mường trên trang Viet Nam của UNESCO)"
 nguon:
   - id: cod-classical
     bac: 2
@@ -850,6 +859,12 @@ nhan_dinh:
     ket_qua: dung
     review: dung
     ghi_chu: 'mo/tong-quan (09/11/2026): câu mới. Trang này là trang vào của nhóm Nhạc cổ điển (src/nhom.mjs, vao: lich-su/index; thẻ trang chủ "Thời kỳ, hình thức, nhà soạn nhạc") nhưng chưa link tới các mục khác của nhóm. Kiểm: menu bên của bản build, nhóm Nhạc cổ điển gồm hinh-thuc/*, nhan-dien/*, nhac-cu/dan-nhac, lich-su/* (có nha-soan-nhac, opera, viet-nam); tiêu đề các trang: "Hình thức & thể loại", "Nghe để nhận diện", "Nhà soạn nhạc", "Nhập môn opera", "Dàn nhạc giao hưởng", "Nhạc cổ điển ở Việt Nam"; hinh-thuc/index có sonata, fugue, rondo và mục thể loại (giao hưởng, concerto); nhan-dien/index mở bằng nghe đoạn nhạc lạ để đoán thời kỳ, thể loại, tác giả. Link kiểm bằng ~/w/neo.py trên bản build.'
+  - id: n65
+    cau: 'Các dòng "Nghe thử" link tới hướng dẫn nghe và bài học đã có: Bốn Mùa (Mùa xuân), Hallelujah, Giao hưởng số 94, Eine kleine Nachtmusik, Giao hưởng số 40, Pathétique, Ballade số 1 (bài học), Hồ thiên nga, chương Largo của Giao hưởng số 9 Dvořák, Giao hưởng số 4 của Brahms, Boléro, Le Sacre du printemps, Giao hưởng số 5 của Shostakovich.'
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: 'Phần 16 (04/12/2026): G3. "(chương Largo)" thêm vì hướng dẫn dvorak-9-largo chỉ về chương 2.'
+    review: dung
 khuong_nhac: []
 ghi_chu: 'Trang tổng quan lịch sử (tang khung). Nguồn chính: COD (Encyclopedia.com), Clark chương 2 đến 7, Britannica; năm sinh–mất kiểm với src/data/nha-soan-nhac.yml. Hình periods: chữ trong hình (7 thời kỳ, mốc năm, tên nhà soạn nhạc) khớp bảng của trang; Pärt, Adams, Shaw ở Đương đại khớp nha-soan-nhac.yml. Đã sửa/bỏ: mô tả "đặc điểm âm nhạc", bảng (Baroque, Đương đại), Trung cổ, Phục hưng, Baroque, Cổ điển, Lãng mạn (Beethoven), Thế kỷ 20 (ấn tượng), Đọc thêm, mục Nguồn. Chưa chắc: "Cuối thế kỷ" cho tối giản; Schoenberg và Copland không có trong nha-soan-nhac.yml; Reich và Glass ở Thế kỷ 20 trong trang nhưng ở Đương đại trong dữ liệu. Mốc các thời kỳ là quy ước của site. Review D5-gom (nhóm A): opera ra đời quanh 1600 (Peri), L''Orfeo là vở đầu tiên còn trong tiết mục; tối giản từ thập niên 1960; Reich, Glass ghi "site xếp vào thời Đương đại" theo dữ liệu đã khóa.'
 doi_chu:
@@ -904,7 +919,13 @@ doi_chu:
       - Encyclopaedia Britannica; IMSLP (trang tác phẩm). Mốc năm của các thời kỳ là quy ước của site (các nguồn lệch nhau vài chục năm).
       - Xem tài liệu tham khảo.
     ly_do: "n52 (da-sua): mục Nguồn viết lại theo nguồn đã mở."
+  - cu: "Nghe thử: Schubert Ständchen; Chopin Ballade số 1; Tchaikovsky Hồ thiên nga; Dvořák Giao hưởng số 9 Từ Thế giới mới; Brahms Giao hưởng số 4."
+    moi: "Nghe thử: Schubert Ständchen; Chopin Ballade số 1; Tchaikovsky Hồ thiên nga; Dvořák Giao hưởng số 9 Từ Thế giới mới (chương Largo); Brahms Giao hưởng số 4."
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): thêm link tới hướng dẫn nghe; "(chương Largo)" ghi rõ hướng dẫn chỉ về chương 2.'
 mo_khoa:
   - ngay: 2026-11-09
     nhanh: mo/tong-quan
     ly_do: "mo/tong-quan: rà các trang tổng quan (09/11/2026, chủ repo yêu cầu): trang vào nhóm Nhạc cổ điển chưa link tới Hình thức, Nhận diện, Nhà soạn nhạc, Opera, Việt Nam"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G3): thêm link tới hướng dẫn nghe, bài học đã có trang"

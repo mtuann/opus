@@ -9,7 +9,7 @@ Nhạc cổ điển không dừng lại ở Beethoven. Các nhà soạn nhạc v
 
 | Nhà soạn nhạc | Năm sinh | Nên nghe trước | Ghi chú |
 |---|---|---|---|
-| Arvo Pärt (Estonia) | 1935 | *Spiegel im Spiegel*, *Fratres* | Phong cách "tintinnabuli": tĩnh lặng, như tiếng chuông |
+| Arvo Pärt (Estonia) | 1935 | [*Spiegel im Spiegel*](/opus/nghe-nhac/part-spiegel/), *Fratres* | Phong cách "tintinnabuli": tĩnh lặng, như tiếng chuông |
 | Steve Reich (Mỹ) | 1936 | *Music for 18 Musicians* | Một trong những người khai sinh chủ nghĩa tối giản |
 | Philip Glass (Mỹ) | 1937 | *Glassworks*, nhạc phim *The Hours* | Tối giản, mẫu lặp lại |
 | John Adams (Mỹ) | 1947 | *Short Ride in a Fast Machine* | Tối giản và hậu tối giản; opera *Nixon in China* (1987) |
