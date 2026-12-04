@@ -37,10 +37,14 @@ async function moi(ctx, truoc) {
 	// Ô tìm kiếm (Starlight) nạp giao diện Pagefind (ui-core) lúc rảnh; phép thử chuyển trang nhanh nên Firefox thỉnh thoảng
 	// báo lỗi nạp module ấy khi lần nạp bị bỏ dở (như kiem-ung-dung.mjs). Không tính lỗi ấy; mọi lỗi khác vẫn làm hỏng.
 	p.on('pageerror', (e) => !/dynamically imported module: .*\/_astro\/ui-core\./.test(String(e)) && loi.push(String(e)));
-	if (truoc) {
-		await p.goto((await goc()) + '404.html', { waitUntil: 'load' }).catch(() => {});
-		await p.evaluate((d) => localStorage.setItem('opus-zero:v1', JSON.stringify(d)), truoc);
-	}
+	// đặt dữ liệu trước khi trang đầu tiên chạy, một lần cho cả thẻ (sessionStorage giữ cờ qua các lần chuyển trang); không
+	// mở trang trung gian (rời trang khi nó đang nạp module thì WebKit báo lỗi nạp module)
+	if (truoc)
+		await p.addInitScript((d) => {
+			if (sessionStorage.getItem('oz-thu-dat')) return;
+			localStorage.setItem('opus-zero:v1', JSON.stringify(d));
+			sessionStorage.setItem('oz-thu-dat', '1');
+		}, truoc);
 	return { p, loi };
 }
 const moGoiY = async (p) => {

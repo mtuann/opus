@@ -48,6 +48,21 @@ Kết quả (máy local, có `../opus-zero` và `.cache/site-cu/` qua liên kế
 - `npm run test:trinh-duyet` (ba trình duyệt): lần đầu hỏng ở `kiem-hien-thi.mjs`: hai link mới trong dòng nhắc dưới nút "Tôi đang tập" (`span.oz-stats` trong `.oz-piece-actions`, không phải đoạn văn nên không được miễn) cao 18 px trên màn hình cảm ứng; sửa bằng CSS (link ấy `inline-flex`, cao từ 44 px). Lần hai: 900 phép thử, 898 đạt, 1 hỏng, 1 bỏ qua; chỗ hỏng là phép thử mới của nhánh (Firefox, U3): `TypeError: error loading dynamically imported module: …/_astro/ui-core….js`, lần nạp giao diện tìm kiếm bị bỏ dở khi phép thử chuyển trang nhanh; bỏ qua lỗi ấy như `kiem-ung-dung.mjs` đã làm. Chạy lại `kiem-dan-duong.mjs` và `kiem-tap-bai.mjs` trên ba trình duyệt: 18/18 đạt.
 - `npm run lighthouse` (trang chủ, `bat-dau/tom-tat/`, `hinh-thuc/bien-tau/`): hiệu năng 100, 99, 100; trợ năng, thực hành tốt, SEO 100. Thêm ba trang đã đổi (`LH_TRANG`): `nhac-ly/` 100, `bat-dau/kiem-tra-dau-vao/` 99, `nhac-ly/03-truong-do/` 96 (CLS 0,108: khuông nhạc vẽ khi tới gần màn hình; nhánh chỉ thêm `data-bai-ke` vào khối câu hỏi, chưa so với `main`); ba mục còn lại 100. Đều đạt luật 7.
 
+## Gộp `main` (`cdb3318`) và sửa theo review
+
+Review (Sonnet, chỉ đọc diff) không có chỗ phải sửa; năm ý nhỏ làm luôn khi gộp `main` (phần 2, 4 (U5), 6, 8, 10, 11 đã vào `main`):
+
+- Xung đột: `src/scripts/quiz.js` (phía `main` thêm `esc` của `lien-ket.js`; giữ cả `bai-ke.js` và `lienKet` của nhánh), bảng mục 2 của file rà soát (giữ "xong" của phần 1 và phần 2). Dòng trạng thái đầu file rà soát thành "đang làm giai đoạn I".
+- Dòng nhắc sao lưu (`nhac-sao-luu.js`, M3) tự thêm lại khi ô gợi ý bị dựng lại (MutationObserver, gỡ dòng cũ trước khi thêm), nên `ve()` của U2 chạy lại không làm lặp hay mất dòng nhắc. Phép thử mới trong `kiem-dan-duong.mjs`: người có ngày tập cũ, chưa sao lưu, bấm "Tôi mới bắt đầu": vẫn đúng một dòng nhắc.
+- `cauBaiKe` (quiz.js) nhận bài đang xem: bài kế đứng trước bài vừa xong theo thứ tự gợi ý thì ghi "Bài còn dở: …" thay "Bài tiếp theo: …" (phép thử trong `tests/bai-ke.test.mjs`).
+- `goi-y.js`: phần đưa ô lên trước các lối vào tách thành `duaLen`, chạy sau mỗi lần vẽ (bấm "Tôi mới bắt đầu" thì ô lên ngay); `pageshow` mà dữ liệu đã bị xóa thì ô về phần dựng sẵn (nút bật) và về chỗ cũ. Phép thử trong `kiem-dan-duong.mjs` (U1). Chiều cao: ô dựng sẵn chỉ đổi khi người học đã có dữ liệu (Lighthouse đo trang chủ không có dữ liệu: CLS 0); với người có dữ liệu, ô vốn được dựng lại và chuyển chỗ (như `homeOrder()` cũ), chừa chiều cao tối thiểu không bỏ được việc chuyển chỗ ấy nên chưa làm.
+- `.oz-muc-do` có `scroll-margin-top` (thanh trên của Starlight không che ô kết quả khi bấm "Xem kết quả"; phép thử U4 kiểm).
+- Phép thử U4 lấy số câu mỗi bài từ `data-placement`.
+
+CLS của `nhac-ly/03-truong-do/` (Lighthouse, 3 lần, máy local): `main` (`cdb3318`, build trong worktree tạm) 0,045, hiệu năng 99; nhánh sau khi gộp 0,045, hiệu năng 99. Không lùi; số 0,108 ở lần đo trước là lúc máy chạy song song nhiều bộ kiểm thử của agent khác.
+
+Kiểm thử sau khi gộp: `npm run build` đạt; `node tools/khoa.mjs tinh` đạt; `npm test` 391 phép thử, 389 đạt, 0 hỏng, 2 bỏ qua; KET_QUA_SAU_GOP
+
 ## Còn lại, cho phần sau
 
 - `luyen-tap/` có "Trước" là `nghe-nhac/debussy-golliwogg` (ranh giới hai nhóm menu Tác phẩm và Luyện tập): U1 chỉ yêu cầu đổi chỗ hai trang người mới; chưa đổi.
