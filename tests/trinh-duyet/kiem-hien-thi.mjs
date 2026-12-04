@@ -3,7 +3,7 @@
 // các con của một hàng không lệch nhau; trên màn hình cảm ứng, vùng bấm từ 44 px.
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CO, TRANG, TRINH_DUYET, cuonHet, dongMayChu, goc, nguCanh, tenTrang } from './chung.mjs';
+import { CO, TRANG_NHE, TRINH_DUYET, cuonHet, dongMayChu, goc, nguCanh, tenTrang } from './chung.mjs';
 
 after(dongMayChu);
 
@@ -79,7 +79,7 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 		try {
 			for (const co of CO) {
 				const ctx = await nguCanh(trinhDuyet, ten, co);
-				for (const trang of TRANG) {
+				for (const trang of TRANG_NHE) {
 					await t.test(`${co.ten}: ${tenTrang(trang)}`, async () => {
 						const p = await ctx.newPage();
 						const loi = [];

@@ -9,6 +9,9 @@ name: Đăng site lên GitHub Pages
 #   trang đã đổi (có đổi src/data/ thì đủ trang mẫu). Không WebKit, Firefox, Lighthouse: mã không đổi so với bản đã đăng.
 # - có mã (hay không có mốc): thêm Lighthouse (chạy riêng sau cùng, để đo không bị kiểm thử khác làm chậm), và WebKit,
 #   Firefox ở job ba-trinh-duyet song song với nhau.
+# Trang đã đổi (tools/trang-mau.mjs, M1 của rà soát 12/2026): trang có file đổi từ mốc cộng trang mới khóa trong
+# kiem-dinh/khoa.json (lên bản thật mà file trang không đổi). 8 trang đầu qua mọi phép thử Chromium; phần vượt chỉ qua bộ
+# nhẹ (kiem-hien-thi, kiem-tro-nang), tối đa 40 trang; trang còn lại bị bỏ, in ở bước "Trang đã đổi" thành cảnh báo.
 on:
   push:
     branches: [main]
@@ -88,6 +91,11 @@ jobs:
         run: |
           if node -e "require('playwright').chromium.launch().then((b) => b.close())" 2>/dev/null; then exit 0; fi
           timeout --kill-after=20s 300 npx playwright install-deps chromium
+      # in trang đã đổi chia theo bộ (mọi phép thử, bộ nhẹ, bỏ); trang bị bỏ thành ::warning:: ở tab Summary
+      - name: Trang đã đổi
+        env:
+          OPUS_NEN: ${{ steps.viec.outputs.moc }}
+        run: node tools/trang-mau.mjs
       # npm test và kiểm thử trình duyệt chạy cùng lúc; in lại nhật ký của từng phần, hỏng phần nào thì job hỏng
       - name: npm test và kiểm thử Chromium (song song)
         env:

@@ -5,12 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
 import { moMayChu } from '../../tools/may-chu.mjs';
-import { trangMau } from '../../tools/trang-mau.mjs';
+import { trangMau, trangNhe } from '../../tools/trang-mau.mjs';
 
 export const DIST = path.resolve(import.meta.dirname, '../../dist');
 
 /** Trang mẫu: trang chủ, trang 404, trang đã đổi trên nhánh, mỗi loại khối một trang. Chưa build thì báo lỗi. */
 export const TRANG = trangMau(DIST);
+/** Trang cho bộ nhẹ (kiem-hien-thi, kiem-tro-nang): TRANG cộng trang đã đổi vượt trần của trang mẫu (M1, tools/trang-mau.mjs). */
+export const TRANG_NHE = trangNhe(DIST);
 export const tenTrang = (t) => t || '(trang chủ)';
 
 /** Trang có khối cần JavaScript (khuông nhạc, câu hỏi, khối nghe) trong bản build. */

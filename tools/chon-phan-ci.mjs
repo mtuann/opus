@@ -11,6 +11,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { trangMoiKhoa } from './trang-mau.mjs';
 
 const GOC = fileURLToPath(new URL('../', import.meta.url));
 
@@ -82,6 +83,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 	if (args.includes('--deploy')) {
 		const v = viecDeploy(files);
 		console.error(`deploy: file đổi từ mốc ${nen || '(không có)'}: ${files === null ? 'không đọc được' : files.length} (${v.kieu})`);
+		// trang lần đầu lên bản thật nhờ khóa (file trang có thể không đổi): vào trang đã đổi của kiểm thử trình duyệt (M1)
+		const moi = nen && !/^0+$/.test(nen) ? trangMoiKhoa(GOC, { OPUS_NEN: nen }) : [];
+		if (moi.length) console.error(`deploy: ${moi.length} trang mới khóa từ mốc (tính là trang đã đổi): ${moi.map((t) => t || '(trang chủ)').join(', ')}`);
 		const dong = `kieu=${v.kieu}\nchi-trang-doi=${v.chiTrangDoi ? '1' : ''}\nlighthouse=${v.lighthouse ? '1' : ''}\nba-trinh-duyet=${v.baTrinhDuyet ? '1' : ''}\n`;
 		process.stdout.write(dong);
 		if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, dong);
