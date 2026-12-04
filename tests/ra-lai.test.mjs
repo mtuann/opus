@@ -80,6 +80,9 @@ test('nguoiCanXacNhan: người mat null sinh trước 1940, chỉ tháng 3 và 
 	assert.match(md, /## Nhà soạn nhạc còn ghi là còn sống, sinh trước 1940/);
 	assert.match(md, /B \(sinh 1926\), A \(sinh 1936\)/);
 	assert.doesNotMatch(noiDungIssue([], '01/04/2027'), /còn sống/);
+	// Chỉ có người, không trang nào đến hạn: không in bảng trang rỗng.
+	assert.doesNotMatch(md, /\| Trang \| Rà lại/);
+	assert.match(md, /thấy 0 trang .* và 2 nhà soạn nhạc cần xác nhận còn sống/);
 });
 
 test('tools/ra-lai.mjs: thoát 1 khi có trang đến hạn và ghi nội dung issue; 0 khi không; tháng sai thì 2', (t) => {

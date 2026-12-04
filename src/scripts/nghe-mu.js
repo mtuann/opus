@@ -64,7 +64,6 @@ export const BAN_THU = [
 			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/Corelli_-_Concerto_Grosso_Op._6_No._4_-_1._Adagio_-_Allegro.ogg", type: "audio/ogg" },
 		],
 	},
-
 	{
 		id: "t3",
 		ten: "Gershwin, Rhapsody in Blue (1924), phần đầu của bản thu rút gọn trên hai mặt đĩa",
@@ -79,7 +78,6 @@ export const BAN_THU = [
 			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3/Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3.ogg", type: "audio/ogg" },
 		],
 	},
-
 	{
 		id: "t4",
 		ten: "J. S. Bach, Concerto violin cung Mi trưởng, BWV 1042, chương 2 (Adagio)",
@@ -101,14 +99,13 @@ export const BAN_THU = [
 		thoi_ky: "modern",
 		dung: ["modern"],
 		bien_che: "solo",
-		dau_hieu: "Piano độc tấu; ba chương ngắn dựng trên giai điệu múa dân gian Romania: tiết tấu múa dứt khoát, nhịp đổi giữa 2/4 và 3/4, tay trái lặp đi lặp lại một hình nốt như nhạc cụ dân gian; dân ca Đông Âu đưa vào nhạc nghệ thuật: Bartók, thế kỷ 20.",
+		dau_hieu: "Piano độc tấu; ba chương ngắn dựng trên giai điệu múa dân gian Romania: tiết tấu múa dứt khoát, mỗi chương một điệu múa ngắn; dân ca Đông Âu đưa vào nhạc nghệ thuật: Bartók, thế kỷ 20.",
 		trang: "https://commons.wikimedia.org/wiki/File:Bartok_-_Sonatina.ogg",
 		nguon: [
 			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Bartok_-_Sonatina.ogg/Bartok_-_Sonatina.ogg.mp3", type: "audio/mpeg" },
 			{ src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bartok_-_Sonatina.ogg", type: "audio/ogg" },
 		],
 	},
-
 	{
 		id: "t6",
 		ten: "Mozart, Giao hưởng số 40, K. 550, chương 4",
@@ -144,14 +141,13 @@ export const BAN_THU = [
 		thoi_ky: "romantic",
 		dung: ["romantic"],
 		bien_che: "solo",
-		dau_hieu: "Piano độc tấu; phần đầu chậm (Lento), giai điệu trữ tình trên lớp hợp âm rải rộng; phần giữa nhanh (Con fuoco), sôi nổi, lên tới cao trào rất mạnh (fff); rồi phần đầu trở lại rất nhỏ (pp): étude hòa nhạc Lãng mạn.",
+		dau_hieu: "Piano độc tấu; phần đầu chậm (Lento), giai điệu trữ tình trên lớp hợp âm rải rộng; phần giữa nhanh (Con fuoco), sôi nổi, mạnh mẽ; rồi giai điệu chậm trở lại: étude hòa nhạc Lãng mạn.",
 		trang: "https://commons.wikimedia.org/wiki/File:Chaminade_-_Automne_(Etude_de_Concert)_Op-35_No-2_(Piano_Performance_by_eld%C3%BCendes%C3%BCarez).wav",
 		nguon: [
 			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav.mp3", type: "audio/mpeg" },
 			{ src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav/Chaminade_-_Automne_%28Etude_de_Concert%29_Op-35_No-2_%28Piano_Performance_by_eld%C3%BCendes%C3%BCarez%29.wav.ogg", type: "audio/ogg" },
 		],
 	},
-
 	{
 		id: "t9",
 		ten: "Chopin, Nocturne cung Si trưởng, Op. 9 số 3",

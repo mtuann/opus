@@ -75,7 +75,7 @@ Vài nét của chèo: **trống chèo** vang lên gọi bà con tới sân đì
 
 Nghệ sĩ tiêu biểu: **NSND Thanh Ngoan** (Nhà hát Chèo Việt Nam), gắn bó hơn 40 năm với chèo và từng giữ vai trò Giám đốc nhà hát.
 
-Lưu ý: khác với quan họ hay ca trù, **chèo chưa được UNESCO ghi danh** (tính đến tháng 12/2026; hồ sơ đang chờ xét); ngày 20/10/2021, Thủ tướng đồng ý để Bộ Văn hóa, Thể thao và Du lịch lập hồ sơ nghệ thuật chèo đệ trình UNESCO.
+Lưu ý: khác với quan họ hay ca trù, **chèo chưa được UNESCO ghi danh** (tính đến tháng 12/2026; hồ sơ đang chờ xét); ngày 20/10/2021, Văn phòng Chính phủ truyền đạt ý kiến Phó Thủ tướng đồng ý để Bộ Văn hóa, Thể thao và Du lịch lập hồ sơ nghệ thuật chèo đệ trình UNESCO.
 
 Gợi ý xem: tìm *"chèo Quan Âm Thị Kính"*, *"trích đoạn chèo"* trên YouTube; ưu tiên các bản diễn của Nhà hát Chèo Việt Nam.
 

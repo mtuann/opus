@@ -76,20 +76,25 @@ export function noiDungIssue(ds, ngay, nguoi = []) {
 				'Ai đã mất thì mở khóa bản ghi (`node tools/khoa.mjs mo du-lieu/nha-soan-nhac/<id>`), điền `mat`, rồi sửa các trang ghi người ấy còn sống (`grep -rn "<tên>" src/content/docs/`, như mục "Hôm nay" của `piano/nha-soan-nhac`).',
 			]
 		: [];
+	const phanTrang = ds.length
+		? [
+				'',
+				'| Trang | Rà lại | Trạng thái | Lý do của hạn |',
+				'|---|---|---|---|',
+				...dong,
+				'',
+				'Cách rà lại (`plans/ben-vung/chuan-kiem-dinh.md` mục 3 và 7): mỗi lần rà là một lần kiểm định mới. Trên nhánh `mo/ra-lai-<trang>`:',
+				'',
+				'1. `node tools/khoa.mjs mo <trang> --ly-do "rà lại theo lịch (ra_lai)"`;',
+				'2. kiểm lại các nhận định dễ cũ (giá, ứng dụng, cuộc thi, lịch diễn, chương trình thi, link), sửa trang khi cần, điền lần mới trong `lan` của hồ sơ;',
+				'3. đặt `ra_lai` (hay `ra_soat`) mới trong `src/data/trang.yml` (sau tháng kiểm, không quá 12 tháng), rồi `node tools/khoa.mjs khoa <trang>`.',
+			]
+		: [];
 	return [
-		`Lần kiểm tra tự động ngày ${ngay}: \`node tools/ra-lai.mjs\` thấy ${ds.length} trang tham chiếu có hạn đến hạn rà lại (\`ra_lai\` trong \`src/data/trang.yml\`).`,
+		`Lần kiểm tra tự động ngày ${ngay}: \`node tools/ra-lai.mjs\` thấy ${ds.length} trang có hạn đến hạn rà lại (\`ra_lai\`, \`ra_soat\` trong \`src/data/trang.yml\`)${nguoi.length ? ` và ${nguoi.length} nhà soạn nhạc cần xác nhận còn sống` : ''}.`,
+		...phanTrang,
 		'',
-		'| Trang | Rà lại | Trạng thái | Lý do của hạn |',
-		'|---|---|---|---|',
-		...dong,
-		'',
-		'Cách rà lại (`plans/ben-vung/chuan-kiem-dinh.md` mục 3 và 7): mỗi lần rà là một lần kiểm định mới. Trên nhánh `mo/ra-lai-<trang>`:',
-		'',
-		'1. `node tools/khoa.mjs mo <trang> --ly-do "rà lại theo lịch (ra_lai)"`;',
-		'2. kiểm lại các nhận định dễ cũ (giá, ứng dụng, cuộc thi, lịch diễn, chương trình thi, link), sửa trang khi cần, điền lần mới trong `lan` của hồ sơ;',
-		'3. đặt `ra_lai` (hay `ra_soat`) mới trong `src/data/trang.yml` (sau tháng kiểm, không quá 12 tháng), rồi `node tools/khoa.mjs khoa <trang>`.',
-		'',
-		'Issue tự đóng khi không còn trang nào đến hạn.',
+		'Issue tự đóng khi lần kiểm sau không còn trang nào đến hạn và không còn người cần xác nhận.',
 		...phanNguoi,
 		'',
 	].join('\n');
