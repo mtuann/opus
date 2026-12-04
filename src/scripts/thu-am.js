@@ -5,10 +5,16 @@
 // Micro qua src/scripts/micro.js như các công cụ micro khác: nhận lượt (giuMicro) trước khi mở, tắt khử vọng, lọc ồn, tự chỉnh
 // âm lượng (to nhỏ trong bản thu đúng như người học chơi), Audio Session "play-and-record" khi đang thu; công cụ khác nhận
 // micro, hay rời trang, thì dừng thu và vẫn lưu phần đã thu. Bấm "Thu" lần nữa trong lúc trình duyệt đang hỏi quyền thì bỏ qua.
+// Rà soát 12/2026 (C12): lúc thu micro mở mà không dò cao độ (giuMoMicro, đỡ tốn pin); MediaRecorder ghi từng đoạn 1 giây
+// (start(1000)) và lưu tạm vào kho trong lúc thu (ghiTam: sau 5 giây, rồi mỗi khi thêm được một phần tư độ dài, và khi trang
+// bị ẩn), nên trang bị đóng giữa chừng thì phần đã lưu tạm vẫn còn: việc ghi IndexedDB bắt đầu trong pagehide không xong kịp
+// (đo 04/12/2026 trên Chromium, Firefox). Đóng hay tải lại trang lúc đang thu thì trình duyệt hỏi lại (beforeunload); màn hình
+// giữ sáng trong lúc thu (src/scripts/giu-sang.js).
 // Khác bản cũ: tên file tải về giữ chữ có dấu (bản cũ thay mọi chữ có dấu bằng "_"); không lưu được (bộ nhớ đầy, Safari
 // duyệt riêng tư) thì vẫn hiện bản vừa thu để nghe và tải về (bản cũ chỉ báo lỗi, bản thu mất). Xóa hỏi lại bằng hộp xác nhận như cũ.
 import { idb } from './kho-thu.js';
-import { coMicro, dongMicro, giuMicro, luongMicro, moMicro, ngheMicro } from './micro.js';
+import { giuSang } from './giu-sang.js';
+import { coMicro, dongMicro, giuMicro, giuMoMicro, luongMicro, moMicro } from './micro.js';
 import { ghiNgay, homNay } from './tien-do.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -59,6 +65,12 @@ export function mount(goc) {
 	}
 	let urls = [];
 	let dang = null;
+	// đang thu mà đóng hay tải lại trang: trình duyệt hỏi lại (chữ của hộp do trình duyệt đặt). Chỉ gắn trong lúc thu:
+	// beforeunload làm vài trình duyệt không giữ trang trong bộ nhớ đệm quay lại (bfcache)
+	const hoiLai = (e) => {
+		e.preventDefault();
+		e.returnValue = '';
+	};
 
 	const veLai = async () => {
 		urls.forEach((u) => URL.revokeObjectURL(u));
@@ -106,7 +118,39 @@ export function mount(goc) {
 		if (d.mr.state !== 'inactive') d.mr.stop();
 	};
 
+	const tenBan = () => (oTen.value.trim() || `Bản thu ${new Date().toLocaleString('vi-VN')}`).slice(0, 80);
+	/**
+	 * Ghi bản thu `d` vào kho (một giao dịch: lần đầu đọc khóa để chọn id, các lần sau ghi đè cùng id). id là Date.now() như site
+	 * cũ, nhưng luôn lớn hơn mọi id đã có: hai bản lưu trong cùng một mili giây (hay đồng hồ làm tròn, như Firefox) không ghi
+	 * đè nhau, bản mới luôn ở trên (kiểm thử chập chờn, kế hoạch mở rộng mục 7).
+	 */
+	const ghi = (d, ten, dur, blob) =>
+		idb('readwrite', (s) => {
+			const dat = () => s.put({ id: d.id, label: ten, date: homNay(), dur, mime: blob.type, blob });
+			if (d.id) return void dat();
+			const k = s.getAllKeys();
+			k.onsuccess = () => {
+				const ids = (k.result || []).map(Number).filter(Number.isFinite);
+				d.id = Math.max(Date.now(), ...ids.map((x) => x + 1));
+				dat();
+			};
+		});
+	/** Lưu tạm phần đã thu (đang thu): sau 5 giây, rồi khi độ dài tăng thêm một phần tư (tổng lượng ghi cỡ vài lần bản thu), và khi trang bị ẩn. */
+	const ghiTam = (d, ngay = false) => {
+		if (d.daLuu || d.dangGhi || !d.manh.length) return;
+		const dur = (Date.now() - d.bat) / 1000;
+		if (!ngay && dur - d.lanGhi < Math.max(5, dur / 4)) return;
+		d.lanGhi = dur;
+		d.dangGhi = ghi(d, tenBan(), dur, new Blob(d.manh, { type: d.mr.mimeType || 'audio/webm' }))
+			.catch(() => {})
+			.finally(() => (d.dangGhi = null));
+	};
+
 	const luu = async (d) => {
+		if (d.daLuu) return;
+		d.daLuu = true;
+		giuSang('thu-am', false);
+		removeEventListener('beforeunload', hoiLai);
 		clearInterval(d.dem);
 		gio.textContent = '';
 		nut.textContent = '● Thu';
@@ -115,13 +159,11 @@ export function mount(goc) {
 		dang = null;
 		const blob = new Blob(d.manh, { type: d.mr.mimeType || 'audio/webm' });
 		const dur = (Date.now() - d.bat) / 1000;
-		const ten = (oTen.value.trim() || `Bản thu ${new Date().toLocaleString('vi-VN')}`).slice(0, 80);
+		const ten = tenBan();
 		try {
-			// id là Date.now() như site cũ, nhưng luôn lớn hơn mọi id đã có: hai bản lưu trong cùng một mili giây (hay đồng hồ
-			// làm tròn, như Firefox) không ghi đè nhau, bản mới luôn ở trên (kiểm thử chập chờn, kế hoạch mở rộng mục 7)
-			const ids = ((await idb('readonly', (s) => s.getAllKeys())) || []).map(Number).filter(Number.isFinite);
-			const id = Math.max(Date.now(), ...ids.map((x) => x + 1));
-			await idb('readwrite', (s) => s.put({ id, label: ten, date: homNay(), dur, mime: blob.type, blob }));
+			// lần lưu tạm đang chạy xong trước (để biết id), rồi ghi đè bằng bản đủ
+			await d.dangGhi;
+			await ghi(d, ten, dur, blob);
 			bao(`Đã lưu “${ten}” (${thoiGian(dur)}).`, 'ok');
 			ghiNgay('minutes', soPhut(dur));
 		} catch {
@@ -159,8 +201,8 @@ export function mount(goc) {
 			return bao('Không mở được micro. Hãy cho phép trang dùng micro.', 'bad');
 		}
 		if (d.huy) return;
-		// giữ micro mở trong lúc thu (micro.js đóng khi không còn ai nghe)
-		d.thoi = ngheMicro(() => {});
+		// giữ micro mở trong lúc thu, không dò cao độ (micro.js đóng khi không còn ai nghe hay giữ)
+		d.thoi = giuMoMicro();
 		try {
 			d.mr = new MediaRecorder(luongMicro());
 		} catch {
@@ -170,13 +212,18 @@ export function mount(goc) {
 			return bao('Trình duyệt này không thu được âm thanh từ micro.', 'bad');
 		}
 		d.manh = [];
-		d.mr.ondataavailable = (e) => e.data?.size && d.manh.push(e.data);
+		d.lanGhi = 0;
+		d.mr.ondataavailable = (e) => {
+			if (!e.data?.size) return;
+			d.manh.push(e.data);
+			ghiTam(d);
+		};
 		d.mr.onstop = () => luu(d);
 		// lỗi khi đang thu (micro bị rút ra…): dừng và lưu phần đã thu
 		d.mr.onerror = () => dung();
 		d.cho = false;
 		try {
-			d.mr.start();
+			d.mr.start(1000);
 		} catch {
 			// không bắt đầu được (luồng micro vừa kết thúc…): trả micro, không kẹt ở trạng thái đang thu
 			d.thoi();
@@ -186,6 +233,8 @@ export function mount(goc) {
 			return bao('Trình duyệt này không thu được âm thanh từ micro.', 'bad');
 		}
 		d.bat = Date.now();
+		giuSang('thu-am', true);
+		addEventListener('beforeunload', hoiLai);
 		nut.textContent = '■ Dừng';
 		bao('');
 		d.dem = setInterval(() => (gio.textContent = `Đang thu ${thoiGian((Date.now() - d.bat) / 1000)}`), 250);
@@ -240,6 +289,22 @@ export function mount(goc) {
 	}
 	ds.addEventListener('change', (e) => e.target.dataset.id && chonSoSanh(e.target));
 
-	addEventListener('pagehide', dung);
+	// trang bị ẩn lúc đang thu (chuyển ứng dụng, khóa máy: trình duyệt có thể đóng trang mà không báo): lưu tạm ngay
+	document.addEventListener('visibilitychange', () => {
+		if (document.visibilityState === 'hidden' && dang && !dang.cho) ghiTam(dang, true);
+	});
+	// rời trang lúc đang thu: thử lưu các đoạn đã có (mỗi giây một đoạn) ngay, không chờ sự kiện stop; không chắc xong kịp,
+	// phần lưu tạm thì đã có
+	addEventListener('pagehide', () => {
+		const d = dang;
+		if (!d || d.cho) return dung();
+		d.mr.onstop = null;
+		try {
+			if (d.mr.state !== 'inactive') d.mr.stop();
+		} catch {
+			// trình ghi đã dừng
+		}
+		luu(d);
+	});
 	veLai().catch(() => bao('Không mở được kho lưu trữ của trình duyệt (chế độ ẩn danh?).', 'bad'));
 }

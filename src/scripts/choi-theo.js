@@ -6,9 +6,11 @@
 //   bắt đầu thì đếm 4 tiếng gõ rồi nghe. Lưu như bản cũ: kỹ năng "play" (đạt khi đúng từ 80%), days[ngày].melodies.
 // - Hát lại: nghe một nốt (hay hai nốt cách một quãng) rồi hát lại nốt cuối trong 3 giây; kim lệch theo cent khi đang hát,
 //   bỏ qua quãng tám (giọng nam hát thấp hơn một quãng tám vẫn đúng); đúng khi lệch không quá 50 cent. Kỹ năng "sing".
+// Chơi theo giữ màn hình sáng từ lúc đếm vào tới khi chấm xong (src/scripts/giu-sang.js, rà soát 12/2026 C12).
 // veChoiTheo, veHatLai dựng sẵn ô lúc build, mount thêm phần bấm được.
 import { choiNot, chuanBi, layNgCanh, tiengGo } from './am-thanh.js';
 import { boQuangTam, caoDoOnDinh, chamCaoDo, chamMidi, tomTatCham } from './cham-diem.js';
+import { giuSang } from './giu-sang.js';
 import { hangKetQua, pianoRoll, tenNot } from './hinh-so-sanh.js';
 import { coMicro, dongMicro, giuMicro, midiCuaTanSo, moMicro, ngheMicro } from './micro.js';
 import { coMidi, ketNoi, nghe, veTrangThaiMidi } from './midi.js';
@@ -142,6 +144,7 @@ export function mountChoiTheo(goc) {
 			return;
 		}
 		clearTimeout(r.hen);
+		giuSang('choi-theo', false);
 		r.thoi();
 		r.nha?.();
 		nutDung.hidden = true;
@@ -201,6 +204,7 @@ export function mountChoiTheo(goc) {
 		dang = { nguon, can, phach, khung: [], phim: [], nha, thoi: () => {} };
 		const r = dang;
 		r.thoi = nguon === 'midi' ? nghe((su) => su.loai === 'on' && r.phim.push({ t: su.luc, m: su.m })) : ngheMicro((k) => r.khung.push(k));
+		giuSang('choi-theo', true);
 		nutDung.hidden = false;
 		nutBat.hidden = true;
 		bao('1 – 2 – 3 – 4… chơi!');
