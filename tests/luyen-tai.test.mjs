@@ -284,6 +284,9 @@ test('cùng định dạng lưu với progress.js cũ: cùng chuỗi thao tác c
 	w.OZProgress.record('chords', 1);
 	w.OZProgress.skill('cadence', true);
 	w.OZProgress.record('chords', 1);
+	// site mới ghi thêm trường phiên bản `v` (M3), site cũ không có: so phần còn lại
+	assert.equal(moi.v, 1);
+	delete moi.v;
 	assert.deepEqual(moi, JSON.parse(kho2.get('opus-zero:v1')));
 });
 

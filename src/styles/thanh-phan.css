@@ -3566,3 +3566,55 @@ ul.oz-dm-ds > li[hidden] {
 .oz-fig-grid.oz-bm.oz-bm4 {
 	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
 }
+
+/* ---------- An toàn dữ liệu người học (M3 của ra-soat-2026-12): nhắc sao lưu, ghi hỏng, bản dữ liệu hỏng ---------- */
+/* dòng nhắc sao lưu trong ô gợi ý tập (src/scripts/nhac-sao-luu.js) */
+.sl-markdown-content .oz-goi-y > .oz-nhac-sao-luu {
+	margin-top: 0.7rem;
+	padding-top: 0.6rem;
+	border-top: 1px solid var(--sl-color-hairline);
+	font-size: var(--sl-text-sm);
+}
+/* dải báo không ghi được tiến độ (baoGhiHong trong src/scripts/tien-do.js) */
+.oz-ghi-hong {
+	position: fixed;
+	z-index: 100;
+	inset-inline: 0.75rem;
+	bottom: 0.75rem;
+	max-width: 40rem;
+	margin-inline: auto;
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	padding: 0.75rem 1rem;
+	border: 2px solid var(--oz-bad);
+	border-radius: 0.5rem;
+	background: var(--sl-color-bg);
+	color: var(--sl-color-white);
+	box-shadow: var(--sl-shadow-md);
+	font-size: var(--sl-text-sm);
+}
+.oz-ghi-hong > p {
+	flex: 1;
+	margin: 0;
+}
+.oz-ghi-hong > .oz-btn {
+	flex: none;
+}
+.oz-sao-luu-hong {
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+.oz-sao-luu-hong[hidden] {
+	display: none;
+}
+.oz-sao-luu-hong > p {
+	margin: 0;
+}
+@media print {
+	.oz-ghi-hong,
+	.oz-nhac-sao-luu {
+		display: none;
+	}
+}

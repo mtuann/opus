@@ -1,6 +1,7 @@
 // Câu hỏi kiểm tra nhanh (khối ```quiz), chuyển từ ../opus-zero/docs/assets/js/quiz.js. Câu hỏi và lựa chọn đã dựng
 // sẵn bằng HTML lúc build (src/plugins/thanh-phan.mjs); ở đây biến chúng thành nút bấm, trộn thứ tự lựa chọn, báo đúng
 // sai, và ghi bài là "đã học" khi làm hết (cùng chỗ lưu với site cũ: store.lessons, theo đường dẫn trang).
+import { esc } from './lien-ket.js';
 import { ghiNgay, homNay, layKho, datKho } from './tien-do.js';
 
 /** Khóa bài theo đường dẫn, luôn có / ở cuối (như site cũ). */
@@ -28,7 +29,7 @@ export function mount(root) {
 	const capNhatDau = () => {
 		const bai = layKho('lessons', {});
 		const xong = bai[khoa] ?? bai[khoaCu];
-		dau.innerHTML = `<strong>Kiểm tra nhanh</strong> <span class="oz-stats">${qs.length} câu${xong ? ', đã hoàn thành ngày ' + xong : ''}</span>`;
+		dau.innerHTML = `<strong>Kiểm tra nhanh</strong> <span class="oz-stats">${qs.length} câu${xong ? ', đã hoàn thành ngày ' + esc(xong) : ''}</span>`;
 	};
 	let daXong = 0;
 	let dungNgay = 0;

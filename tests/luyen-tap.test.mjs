@@ -16,7 +16,9 @@ import { chuTrangThai } from '../src/scripts/chon-am.js';
 import { GOC, luaChon } from '../src/scripts/tra-phim.js';
 import { PHAM_VI, chonNot, haySai, thongTin, trongSo } from '../src/scripts/doc-not.js';
 import { CAP, cham, taoCau } from '../src/scripts/chep.js';
-import { DINH_DANG, chuanHoa, gop, moTa, thayDoi } from '../src/scripts/sao-luu.js';
+import { DINH_DANG, chuanHoa, gop, moTa, thayDoi, tomTat } from '../src/scripts/sao-luu.js';
+import { dungBangNangLuc } from '../src/scripts/nang-luc.js';
+import { tinhKeHoach, trangThaiTu } from '../src/scripts/ke-hoach.js';
 import { tanSoCoBan } from '../src/scripts/micro.js';
 import { caoDoOnDinh, chamCaoDo, chamMidi, tomTatCham } from '../src/scripts/cham-diem.js';
 import { DAY, docTanSo } from '../src/scripts/so-cao-do.js';
@@ -224,6 +226,75 @@ test('sao lưu: nhận file của site cũ (format opus-zero-backup, và bản r
 	assert.equal(chiNot.bao_cao.khac, 2);
 	assert.equal(thayDoi(gop(chiNot.gop, { days: {}, store: { noteStats: { 'treble:30': [3, 1] } } }).bao_cao, 0).tong, 0, 'gộp lại: không đổi');
 	assert.equal(gop({ days: {} }, { days: {}, store: { noteStats: {} } }).bao_cao.khac, 0, 'phần rỗng không tính');
+});
+
+test('sao lưu (M6): file nhập vào được lọc theo kiểu; dữ liệu đúng định dạng đi qua nguyên vẹn', () => {
+	let seed = 11;
+	const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648), seed / 2147483648);
+	for (let i = 0; i < 200; i++) {
+		const p = sinh(rnd);
+		assert.deepEqual(chuanHoa({ format: DINH_DANG, version: 2, progress: thuong(p) }).progress, p, 'file của site mới');
+		assert.deepEqual(chuanHoa(thuong(p)).progress, p, 'bản rất cũ { days, store }');
+	}
+	const the = '<img src=x onerror=alert(1)>';
+	const f = chuanHoa({
+		format: DINH_DANG,
+		exported: the,
+		settings: { sound: the, midiAuto: '1' },
+		progress: {
+			days: { [the]: { notes: 3 }, '2026-10-01': { notes: '7', minutes: the, tasks: { 'doc-not': 1 }, note: 5, la: the, dem: 2 } },
+			store: {
+				lessons: { '/opus/nhac-ly/01-cao-do-ten-not/': the, '/opus/nhac-ly/02-khuong-nhac/': '2026-10-01' },
+				skills: { intervals: { n: the, c: 1, ema: 0.5, last: '2026-12-01' } },
+				skillHist: { intervals: { [the]: [1, 1], '2026-12-01': ['2', the] } },
+				noteStats: { 'treble:30': [the, 1] },
+				cards: { Allegro: { box: 2, due: the, added: '2026-10-01' } },
+				listen: { '/opus/nghe-nhac/ravel-bolero/': { url: 5, marks: { 0: 5, 1: the } } },
+				blindLog: [{ d: the, t: 'x' }, { d: '2026-10-01', t: 'Bach' }],
+				checks: { 'piano/lo-trinh/': { a1: the, a2: '2026-10-01' } },
+				pianoLevel: { stage: 3, ten: the, updated: '2026-10-01T12:00:00Z' },
+			},
+		},
+		recordings: [
+			{ id: 1, mime: 'text/html', data: 'AA==' },
+			{ id: `2" onclick="x`, mime: 'audio/webm', data: 'AA==' },
+			{ id: 3, mime: 'audio/webm;codecs=opus', data: 'AA==', label: 'Minuet', date: the, dur: 'x' },
+			{ id: 4, mime: 'audio/mp4', data: 'AA==', label: 'Bản 4', date: '2026-10-01', dur: 12.5 },
+		],
+	});
+	assert.deepEqual(Object.keys(f.progress.days), ['2026-10-01'], 'khóa ngày phải là yyyy-mm-dd');
+	assert.deepEqual(f.progress.days['2026-10-01'], { notes: 7, minutes: 0, tasks: { 'doc-not': true }, note: '', dem: 2 }, 'số đếm ép thành số, trường lạ không phải số thì bỏ');
+	const s = f.progress.store;
+	assert.deepEqual(s.lessons, { '/opus/nhac-ly/02-khuong-nhac/': '2026-10-01' });
+	assert.deepEqual(s.skills.intervals, { c: 1, ema: 0.5, last: '2026-12-01' });
+	assert.deepEqual(s.skillHist.intervals, { '2026-12-01': [2, 0] });
+	assert.deepEqual(s.noteStats['treble:30'], [0, 1]);
+	assert.deepEqual(s.cards.Allegro, { box: 2, added: '2026-10-01' });
+	assert.deepEqual(s.listen['/opus/nghe-nhac/ravel-bolero/'], { marks: { 0: 5 } });
+	assert.deepEqual(s.blindLog, [{ d: '2026-10-01', t: 'Bach' }]);
+	assert.deepEqual(s.checks['piano/lo-trinh/'], { a2: '2026-10-01' });
+	assert.deepEqual(s.pianoLevel, { stage: 3, updated: '2026-10-01T12:00:00Z' });
+	assert.deepEqual(f.settings, { midiAuto: '1' });
+	assert.equal(f.exported, '');
+	assert.deepEqual(f.recordings, [
+		{ id: 3, label: 'Minuet', date: '', dur: 0, mime: 'audio/webm;codecs=opus', data: 'AA==' },
+		{ id: 4, label: 'Bản 4', date: '2026-10-01', dur: 12.5, mime: 'audio/mp4', data: 'AA==' },
+	], 'mime phải là audio/*, id là số');
+	assert.doesNotMatch(JSON.stringify(f), /<img/, 'không còn thẻ HTML nào');
+});
+
+test('sao lưu (M6): ba chỗ dựng HTML từ dữ liệu đã lưu đều thoát ký tự', () => {
+	const the = '<img src=x onerror=alert(1)>';
+	// tóm tắt ở trang Dữ liệu (dữ liệu trong máy có thể đã hỏng từ trước, không qua chuanHoa)
+	const h = tomTat({ ngay: the, dau: the, cuoi: the, ghi_chu: the, bai: 0, ky_nang: 0, the: 0, nghe_mu: 0, moc_nghe: 0, bai_tap: 0, viec: 0 }, null);
+	assert.doesNotMatch(h, /<img/);
+	assert.match(h, /&lt;img/);
+	// bảng năng lực
+	const kho = { skills: { intervals: { n: the, c: 1, ema: the, last: '2026-12-01' } } };
+	const b = dungBangNangLuc(tinhKeHoach(trangThaiTu((k, m) => kho[k] ?? m, '2026-12-04')), { goc: '/opus/', trang: [] });
+	assert.doesNotMatch(b, /<img/);
+	// đầu câu hỏi (quiz.js dựng trong trình duyệt): ngày đã hoàn thành qua esc
+	assert.match(fs.readFileSync(path.join(ROOT, 'src/scripts/quiz.js'), 'utf8'), /đã hoàn thành ngày ' \+ esc\(xong\)/);
 });
 
 // ---------- Micro, chấm điểm ----------
