@@ -5,20 +5,22 @@
 // (bai-dang-tap.js), kế hoạch tập (ke-hoach.js) và nhật ký (nhat-ky.js: days[ngày].piano, mucNgay) đọc dữ liệu này.
 // Bốn thao tác như bản cũ: đang tập, hôm nay đã tập (mỗi ngày một buổi, ghi days[hôm nay].piano), đã chơi được, bỏ khỏi
 // bài đang tập. Bản build dựng sẵn trạng thái "chưa tập" với nút tắt (dungNutTapBai), để hộp không cao lên khi script chạy;
-// script bật nút và vẽ theo dữ liệu đã lưu. Khác bản cũ: dòng nhắc nói kế hoạch tập ở trang Piano (site mới không có kế
-// hoạch ở trang chủ); chữ lấy từ dữ liệu đã lưu được thoát.
+// script bật nút và vẽ theo dữ liệu đã lưu. Khác bản cũ: dòng nhắc dẫn tới kế hoạch tập ở trang chủ và trang Piano (link;
+// rà soát 12/2026, U2: ô gợi ý tập ở trang chủ có buổi tập hôm nay); chữ lấy từ dữ liệu đã lưu được thoát.
 import { truoc } from './bai-dang-tap.js';
 import { esc } from './lien-ket.js';
 import { datKho, ghiNgay, homNay, layKho } from './tien-do.js';
 
-/** Dòng nhắc khi chưa tập (bản cũ: "Bài sẽ hiện trong kế hoạch hôm nay ở trang chủ."). */
-export const NHAC = 'Bài sẽ hiện trong kế hoạch tập hôm nay ở trang Piano.';
+/** Dòng nhắc khi chưa tập (bản cũ: "Bài sẽ hiện trong kế hoạch hôm nay ở trang chủ."), link theo gốc site `goc`. */
+export const nhacTapBai = (goc = '/opus/') =>
+	`Bài sẽ hiện trong kế hoạch tập hôm nay ở <a href="${esc(goc)}">trang chủ</a> và <a href="${esc(goc)}piano/#phan-oc-nhac-va-luyen-tai-hom-nay">trang Piano</a>.`;
+export const NHAC = nhacTapBai();
 
 /**
  * HTML các nút theo bản ghi `r` của store.repertoire (render cũ; r có thể không có). `tat`: nút tắt (bản dựng sẵn lúc build,
  * khi script chưa chạy).
  */
-export function dungNutTapBai(r, today, { tat = false } = {}) {
+export function dungNutTapBai(r, today, { tat = false, goc } = {}) {
 	r = r && typeof r === 'object' ? r : undefined;
 	const st = r ? r.status : '';
 	const t = tat ? ' disabled' : '';
@@ -35,7 +37,7 @@ export function dungNutTapBai(r, today, { tat = false } = {}) {
 			'<span class="oz-stats">Bạn đã chơi được bài này' + (r.doneOn ? ' (' + esc(r.doneOn) + ')' : '') + '.</span>' +
 			`<button type="button" class="oz-btn" data-a="learning"${t}>Tập lại</button>`;
 	} else {
-		h = `<button type="button" class="oz-btn oz-btn--primary" data-a="learning"${t}>Tôi đang tập bài này</button>` + `<span class="oz-stats">${NHAC}</span>`;
+		h = `<button type="button" class="oz-btn oz-btn--primary" data-a="learning"${t}>Tôi đang tập bài này</button>` + `<span class="oz-stats">${goc ? nhacTapBai(goc) : NHAC}</span>`;
 	}
 	const n = Number(r?.n) || 0;
 	const khi = n && st !== 'removed' ? truoc(r.last, today) : '';
@@ -91,7 +93,7 @@ export function mount(o) {
 	if (o.dataset.san) return;
 	const key = khoaTrang(location.pathname, o.dataset.goc || '/');
 	const ve = () => {
-		o.innerHTML = dungNutTapBai(layKho('repertoire', {})?.[key], homNay());
+		o.innerHTML = dungNutTapBai(layKho('repertoire', {})?.[key], homNay(), { goc: o.dataset.goc || '/opus/' });
 	};
 	o.addEventListener('click', (e) => {
 		const b = e.target.closest('button[data-a]');

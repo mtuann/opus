@@ -167,13 +167,18 @@ export function docQuiz(src) {
 
 /**
  * Khối ```quiz: danh sách câu hỏi và lựa chọn dựng sẵn bằng HTML (đọc được khi chưa có JavaScript và khi in);
- * src/scripts/quiz.js biến thành nút bấm, trộn thứ tự lựa chọn, báo đúng sai.
+ * src/scripts/quiz.js biến thành nút bấm, trộn thứ tự lựa chọn, báo đúng sai. Ở bài nhạc lý (`trang` như
+ * "nhac-ly/04-nhip"), data-bai-ke mang thư mục bài nhạc lý và các bài có trong bản build: làm hết câu hỏi thì dòng kết
+ * dẫn tới bài nhạc lý kế tiếp (src/scripts/bai-ke.js; rà soát 12/2026, U3), bài chưa có thì "sắp có".
  */
-export function quiz(src) {
+export function quiz(src, trang = '', ds) {
 	const qs = docQuiz(src);
 	const data = qs.map((x) => ({ q: md(x.q), opts: x.opts.map((o) => ({ t: md(o.t), ok: o.ok })), why: md(x.why) }));
+	const baiKe = /^nhac-ly\/\d\d-[a-z0-9-]+$/.test(trang)
+		? { goc: `${DUONG_GOC}nhac-ly/`, co: (ds ?? trangTrongBan()).filter((t) => /^nhac-ly\/\d\d-[a-z0-9-]+$/.test(t)).map((t) => t.slice('nhac-ly/'.length)) }
+		: null;
 	return (
-		`<div class="oz-quiz" data-quiz="${esc(JSON.stringify(data))}">` +
+		`<div class="oz-quiz" data-quiz="${esc(JSON.stringify(data))}"${baiKe ? ` data-bai-ke="${esc(JSON.stringify(baiKe))}"` : ''}>` +
 		`<p class="oz-quiz-head"><strong>Kiểm tra nhanh</strong> <span class="oz-stats">${qs.length} câu</span></p>` +
 		`<ol class="oz-quiz-list">` +
 		data.map((x) => `<li><p>${x.q}</p><ul>${x.opts.map((o) => `<li>${o.t}</li>`).join('')}</ul></li>`).join('') +
@@ -574,10 +579,20 @@ export function goiYTap(duLieu = duLieuCho('ô gợi ý tập ở trang chủ', 
 		nhac_ly: lk('nhac-ly/'),
 		nang_cao: lk(BAI_NANG_CAO),
 		bai_nhac_ly: ds.filter((t) => /^nhac-ly\/[^/]+$/.test(t) && t !== 'nhac-ly/index').map((t) => `${DUONG_GOC}${t}/`),
+		// rà soát 12/2026 (U1, U2): người mới, buổi tập hôm nay (cùng kế hoạch với trang Piano), Nhật ký
+		hai_tuan: lk('piano/hai-tuan-dau/'),
+		muoi_bai: lk('piano/10-bai-dau-tien/'),
+		nhat_ky: lk('luyen-tap/nhat-ky/'),
+		ke_hoach: lk('piano/#phan-oc-nhac-va-luyen-tai-hom-nay'),
+		...lienKetCongCuTap(ds),
 	};
 	return (
 		`<div class="oz-goi-y oz-tool" data-goi-y="${esc(JSON.stringify(data))}">` +
-		`<p><strong>Chưa có chặng của bạn.</strong> Làm ${lienKet(data.kiem_tra.href, 'bài kiểm tra đầu vào', data.kiem_tra.co)}: ` +
+		`<p><strong>Mới bắt đầu?</strong> Theo ${lienKet(data.hai_tuan.href, 'Hai tuần đầu tiên', data.hai_tuan.co)} bên phím đàn, ` +
+		`rồi ${lienKet(data.muoi_bai.href, '10 bài đầu tiên', data.muoi_bai.co)}. ` +
+		`Bấm "Tôi mới bắt đầu" để ô này gợi ý buổi tập mỗi ngày.</p>` +
+		`<p class="oz-row oz-goi-y-moi"><button type="button" class="oz-btn" data-a="moi" disabled>Tôi mới bắt đầu</button></p>` +
+		`<p><strong>Đã chơi được một chút?</strong> Làm ${lienKet(data.kiem_tra.href, 'bài kiểm tra đầu vào', data.kiem_tra.co)}: ` +
 		`ô này sẽ gợi ý bài nên tập theo chặng của bạn.</p>` +
 		`<p class="oz-stats">Kết quả chỉ lưu trong trình duyệt trên máy của bạn.</p></div>`
 	);

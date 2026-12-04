@@ -3,6 +3,8 @@
 // một nhóm (hai trong ba) là xong chặng ấy, đếm liền từ nhóm đầu. Hiện chặng và bài nên bắt đầu; khi người học đánh dấu
 // thì lưu chặng như site cũ (store.pianoLevel: stage, date, updated) để trang chủ gợi ý bài.
 // Dữ liệu (tên chặng, Grade, bài nên bắt đầu, link kèm cờ "có trong bản build") ở data-chang: src/plugins/thanh-phan.mjs.
+// Rà soát 12/2026 (U4): ô kết quả nằm cuối khối, xa chỗ đánh dấu, nên khi đã đánh dấu (hay đã lưu) có thêm dải dính đáy
+// màn hình "Chặng của bạn: N" (.oz-muc-do-dai, trong khối nên chỉ dính khi đang xem danh sách), link xuống ô kết quả.
 import { lienKet } from './lien-ket.js';
 import { datKho, homNay, layKho } from './tien-do.js';
 
@@ -26,6 +28,13 @@ export async function mount(root) {
 	const ds = [...khoi.querySelectorAll('ul')].filter((ul) => ul.querySelector(':scope > li.oz-viec'));
 	// ô đã đánh dấu (lưu trong trình duyệt) phải hiện trước khi đếm
 	khoi.querySelectorAll('li.oz-viec').forEach(ganViec);
+	if (!root.id) root.id = 'ket-qua-chang';
+	const dai = document.createElement('p');
+	dai.className = 'oz-muc-do-dai';
+	dai.hidden = true;
+	// ngay trước ô kết quả, con trực tiếp của khối: dải dính đáy trong suốt chiều cao danh sách
+	if (root.parentElement === khoi) root.before(dai);
+	else khoi.append(dai);
 
 	function hien(luu) {
 		const s = tinhChang(
@@ -46,6 +55,8 @@ export async function mount(root) {
 			(c.goi_y.length ? `<p class="oz-stats">Nên bắt đầu với: ${c.goi_y.map((x) => lienKet(x.href, x.ten, x.co)).join(', ')}.</p>` : '') +
 			`<p class="oz-stats">Chi tiết từng chặng: ${lienKet(lo_trinh.href, 'lộ trình piano', lo_trinh.co)}.</p>` +
 			(luu || daLuu ? '<p class="oz-stats">Đã lưu. Trang chủ sẽ gợi ý bài theo chặng này.</p>' : '');
+		dai.hidden = !(coDanh || luu || daLuu);
+		dai.innerHTML = `<span>Chặng của bạn: <strong>${c.id}. ${c.ten}</strong></span> <a href="#${root.id}">Xem kết quả</a>`;
 	}
 	khoi.addEventListener('oz:check', () => hien(true));
 	hien(false);

@@ -176,7 +176,10 @@ test('ô gợi ý tập: dữ liệu theo chặng (goi_y, chang), luôn đăng n
 	const html = goiYTap(duLieuCho('thử', { luonKhoa: true }), ds);
 	assert.match(html, /^<div class="oz-goi-y oz-tool" data-goi-y="/);
 	assert.ok(canTaiScript(html));
-	assert.match(html, /<strong>Chưa có chặng của bạn\.<\/strong> Làm <a href="\/opus\/bat-dau\/kiem-tra-dau-vao\/">bài kiểm tra đầu vào<\/a>/);
+	assert.match(html, /<strong>Đã chơi được một chút\?<\/strong> Làm <a href="\/opus\/bat-dau\/kiem-tra-dau-vao\/">bài kiểm tra đầu vào<\/a>/);
+	// rà soát 12/2026, U1: người mới thấy Hai tuần đầu tiên và nút "Tôi mới bắt đầu" (tắt tới khi script chạy)
+	assert.match(html, /<strong>Mới bắt đầu\?<\/strong> Theo <span class="oz-sap-co" data-href="\/opus\/piano\/hai-tuan-dau\/"/);
+	assert.match(html, /<button type="button" class="oz-btn" data-a="moi" disabled>Tôi mới bắt đầu<\/button>/);
 	const d = json(html, 'data-goi-y');
 	assert.deepEqual(d.chang, goiYTheoChang(duLieuCho('thử'), ds));
 	assert.deepEqual([d.kiem_tra, d.nhac_ly, d.nang_cao], [
@@ -193,24 +196,49 @@ test('ô gợi ý tập: dữ liệu theo chặng (goi_y, chang), luôn đăng n
 	assert.throws(() => congCu({ ten: 'goi-y-tap', chang: '3' }, 'index'), /không nhận thông số/);
 });
 
-test('ô gợi ý tập trong trình duyệt: chặng và bài nhạc lý đã lưu (site mới, site cũ); dữ liệu hỏng thì bỏ qua', () => {
-	const d = json(goiYTap(duLieuCho('thử', { luonKhoa: true }), ['nhac-ly/index', 'nhac-ly/04-nhip', 'piano/lo-trinh/chang-3']), 'data-goi-y');
-	assert.equal(dungGoiY(d, null, null), null, 'chưa lưu gì: giữ phần dựng sẵn');
-	for (const start of ['x', '4a', ' 4', '0', 0, -1, 4.5, null]) assert.equal(dungGoiY(d, { stage: '3' }, { start }), null, `chặng không phải số, bài ${JSON.stringify(start)} không dùng được`);
-	assert.equal(dungGoiY(d, { stage: 9 }, null), null, 'chặng ngoài 1–7');
-	const c3 = dungGoiY(d, { stage: 3, date: '2026-10-20' }, null);
+test('ô gợi ý tập trong trình duyệt: chặng, bài nhạc lý kế, bài đang tập, buổi tập hôm nay, chuỗi ngày (site mới, site cũ); dữ liệu hỏng thì bỏ qua', () => {
+	const ds = ['nhac-ly/index', 'nhac-ly/04-nhip', 'piano/lo-trinh/chang-3', 'piano/index', 'luyen-tap/nhat-ky', 'piano/tac-pham/minuet-sol'];
+	const d = json(goiYTap(duLieuCho('thử', { luonKhoa: true }), ds), 'data-goi-y');
+	const hom = '2026-12-04';
+	const goi = (store, days = {}) => dungGoiY(d, { days, store }, hom);
+	assert.equal(dungGoiY(d, null, hom), null, 'chưa lưu gì: giữ phần dựng sẵn');
+	assert.equal(goi({}), null);
+	for (const start of ['x', '4a', ' 4', '0', 0, -1, 4.5, null]) assert.equal(goi({ pianoLevel: { stage: '3' }, placement: { start } }), null, `chặng không phải số, bài ${JSON.stringify(start)} không dùng được`);
+	assert.equal(goi({ pianoLevel: { stage: 9 } }), null, 'chặng ngoài 1–7');
+	assert.equal(goi({ repertoire: { 'piano/tac-pham/x/': { status: 'removed' } } }), null, 'không có bài đang tập');
+	const c3 = goi({ pianoLevel: { stage: 3, date: '2026-10-20' } });
 	assert.match(c3, /Chặng của bạn: <a href="\/opus\/piano\/lo-trinh\/chang-3\/">3\. Sơ trung cấp<\/a><\/strong> \(<span class="oz-khong-ngat">≈ Grade 3<\/span>\)/);
 	const goiY = d.chang[2].goi_y;
 	assert.ok(goiY.length > 0);
 	for (const x of goiY) assert.ok(c3.includes(lienKetJs(x.href, x.ten, x.co)), `thiếu bài nên bắt đầu ${x.href}`);
-	assert.doesNotMatch(c3, /Nhạc lý:/);
-	// bài nhạc lý lưu ở site mới: tên và địa chỉ; có trong bản build thì là link, chưa có thì "sắp có"
-	assert.match(dungGoiY(d, null, { start: 4, ten: 'Nhịp <b>', href: '/opus/nhac-ly/04-nhip/' }), /Chưa có chặng piano của bạn[\s\S]*<strong>Nhạc lý:<\/strong> bắt đầu từ <a href="\/opus\/nhac-ly\/04-nhip\/">bài 4: Nhịp &lt;b&gt;<\/a>\./);
-	assert.match(dungGoiY(d, null, { start: 5, ten: 'Quãng', href: '/opus/nhac-ly/05-quang/' }), /<span class="oz-sap-co" data-href="\/opus\/nhac-ly\/05-quang\/"[^>]*>bài 5: Quãng <span class="oz-sap-co-nhan"/);
-	// site cũ chỉ lưu số bài, dạng chuỗi (placement.js cũ: "@ 4 | …" tách ra "4"); địa chỉ lạ thì không dùng
-	for (const lop of [{ start: '4' }, { start: '04' }, { start: 4 }, { start: 4, href: 'javascript:alert(1)' }, { start: 4, href: '/opus/piano/gam/' }, { start: 4, href: '/opus/nhac-ly/../x/' }])
-		assert.match(dungGoiY(d, null, lop), /bắt đầu từ bài 4 \(<a href="\/opus\/nhac-ly\/">các bài nhạc lý<\/a>\)\./, JSON.stringify(lop));
-	assert.match(dungGoiY(d, { stage: 7 }, { start: 'done' }), /bạn đã nắm phần nền tảng; tiếp với <span class="oz-sap-co" data-href="\/opus\/nhac-ly\/15-tiet-tau-nang-cao\/"/);
+	// buổi tập hôm nay: cùng kế hoạch với trang Piano (ke-hoach.js), bài nhạc lý kế là bài 1; link Nhật ký
+	assert.match(c3, /<strong>Buổi tập hôm nay<\/strong> \(khoảng \d+ phút, như ở <a href="\/opus\/piano\/#phan-oc-nhac-va-luyen-tai-hom-nay">trang Piano<\/a>\)/);
+	assert.match(c3, /<ol class="oz-plan-list">[\s\S]*Bài học: Cao độ và tên nốt/);
+	assert.match(c3, /Xem các ngày đã tập ở <a href="\/opus\/luyen-tap\/nhat-ky\/">Nhật ký luyện tập<\/a>/);
+	assert.doesNotMatch(c3, /Chuỗi ngày tập/);
+	// bài nhạc lý kế tính từ bài bắt đầu của bài kiểm tra, bỏ bài đã xong (U3); site cũ lưu số bài dạng chuỗi
+	for (const placement of [{ start: 4, ten: 'Nhịp <b>', href: '/opus/nhac-ly/04-nhip/' }, { start: '4' }, { start: '04' }, { start: 4, href: 'javascript:alert(1)' }]) {
+		const h = goi({ placement });
+		assert.match(h, /Chưa có chặng piano của bạn/, JSON.stringify(placement));
+		assert.match(h, /<a href="\/opus\/nhac-ly\/04-nhip\/">Bài học: Nhịp và số chỉ nhịp<\/a>/, JSON.stringify(placement));
+		assert.doesNotMatch(h, /javascript|<b>/);
+	}
+	assert.match(goi({ placement: { start: 3 }, lessons: { '/opus/nhac-ly/03-truong-do/': '2026-12-01' } }), /Bài học: Nhịp và số chỉ nhịp/);
+	assert.match(goi({ placement: { start: 5 } }), /<span class="oz-sap-co" data-href="\/opus\/nhac-ly\/05-dau-hoa\/"[^>]*>Bài học: Cung, nửa cung và dấu hóa/);
+	assert.match(goi({ pianoLevel: { stage: 7 }, placement: { start: 'done' } }), /Bài học: Tiết tấu nâng cao/);
+	// người chưa có chặng có nút "Tôi mới bắt đầu" (bật), link Hai tuần đầu tiên
+	assert.match(goi({ placement: { start: 4 } }), /<button type="button" class="oz-btn" data-a="moi">Tôi mới bắt đầu<\/button>/);
+	assert.doesNotMatch(c3, /data-a="moi"/);
+	// U2: bài đang tập (tên thoát) và chuỗi ngày: hai ngày tập liền tới hôm nay
+	const rep = { 'piano/tac-pham/minuet-sol/': { name: 'Minuet <Sol>', status: 'learning', n: 2, last: '2026-12-03' }, 'piano/tac-pham/cu/': { name: 'Cũ', status: 'done' } };
+	const days = { '2026-12-03': { piano: 1 }, '2026-12-04': { piano: 1 }, '2026-11-30': { piano: 1 } };
+	const co = goi({ pianoLevel: { stage: 2 }, repertoire: rep }, days);
+	assert.match(co, /<a href="\/opus\/piano\/tac-pham\/minuet-sol\/">Tập bài: Minuet &lt;Sol&gt;<\/a> <span class="oz-stats">· 15 phút · 1 ngày chưa tập<\/span>/);
+	assert.doesNotMatch(co, /Tập bài: Cũ/);
+	assert.doesNotMatch(co, /Nên bắt đầu với/, 'đã có bài đang tập: không gợi ý bài mới');
+	assert.match(co, /<strong>Chuỗi ngày tập: 2 ngày<\/strong> liên tiếp/);
+	// chỉ có ngày tập (người dùng site cũ chưa lưu chặng) cũng thấy ô riêng
+	assert.match(goi({}, days), /Chuỗi ngày tập: 2 ngày/);
 });
 
 test('bản thật: trang chưa khóa không qua plugin của dự án (lỗi cú pháp không làm hỏng bản build đăng lên site); bản xem thì có', () => {

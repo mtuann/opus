@@ -107,7 +107,7 @@ export function opusMarkdown({ base, docsDir, khoa = docKhoa }) {
 			code(node) {
 				try {
 					if (node.lang === 'abc') return { type: 'html', value: khuongAbc(node.value) };
-					if (node.lang === 'quiz') return { type: 'html', value: quiz(node.value) };
+					if (node.lang === 'quiz') return { type: 'html', value: quiz(node.value, trang) };
 					// bài kiểm tra đầu vào (khối ```placement của site cũ): đợt 2 làm thành phần
 					if (node.lang === 'placement') return { type: 'html', value: congCu({ ten: 'placement' }, trang) };
 				} catch (e) {

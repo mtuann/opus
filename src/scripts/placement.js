@@ -1,9 +1,11 @@
 // Bài kiểm tra đầu vào, phần nhạc lý (khối ```placement), chuyển từ ../opus-zero/docs/assets/js/placement.js: hỏi lần lượt
 // từng câu, thứ tự lựa chọn trộn mỗi lần, thêm "Tôi chưa biết"; cuối bài có bảng kết quả theo bài và bài nên bắt đầu.
-// Kết quả lưu như site cũ (store.placement: ngày, bài bắt đầu hay "done"), thêm tên và địa chỉ bài để trang chủ gợi ý.
+// Kết quả lưu như site cũ (store.placement: ngày, bài bắt đầu hay "done"), thêm tên và địa chỉ bài để trang chủ gợi ý, và
+// kết quả từng bài (ket_qua: [{ n, dung, tong }], rà soát 12/2026, U4; chỉ thêm trường, site cũ bỏ qua): mở lại trang thì
+// thấy "Kết quả lần trước" và nút "Làm lại" thay vì câu 1.
 // Dữ liệu (chữ đã dựng thành HTML lúc build, link kèm cờ "có trong bản build") ở data-placement: src/plugins/thanh-phan.mjs.
 import { lienKet } from './lien-ket.js';
-import { datKho, homNay } from './tien-do.js';
+import { datKho, homNay, layKho } from './tien-do.js';
 
 function tron(a) {
 	for (let i = a.length - 1; i > 0; i--) {
@@ -29,6 +31,25 @@ export function ketQua(bai, traLoi) {
 	});
 	return { theoBai, batDau: theoBai.find((x) => !x.nam)?.b ?? null };
 }
+
+/**
+ * Kết quả đã lưu (store.placement) đọc lại theo các bài của khối (hàm thuần, để kiểm thử): { theoBai, batDau, ngay } như
+ * ketQua, hay null khi không có ket_qua hay ket_qua không khớp các bài (khối đã đổi, dữ liệu hỏng).
+ */
+export function ketQuaDaLuu(bai, luu) {
+	const kq = luu && typeof luu === 'object' && Array.isArray(luu.ket_qua) ? luu.ket_qua : null;
+	if (!kq || kq.length !== bai.length) return null;
+	const theoBai = [];
+	for (const b of bai) {
+		const r = kq.find((x) => x && x.n === b.n);
+		if (!r || r.tong !== b.cau.length || !Number.isInteger(r.dung) || r.dung < 0 || r.dung > r.tong) return null;
+		theoBai.push({ b, nam: r.dung === r.tong, dung: r.dung, tong: r.tong });
+	}
+	return { theoBai, batDau: theoBai.find((x) => !x.nam)?.b ?? null, ngay: typeof luu.date === 'string' ? luu.date : '' };
+}
+
+/** Ngày YYYY-MM-DD thành dd/mm/yyyy; dạng khác thì bỏ. */
+const ngayVi = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split('-').reverse().join('/') : '');
 
 export function mount(root) {
 	if (root.dataset.ready) return;
@@ -69,7 +90,18 @@ export function mount(root) {
 
 	function xong() {
 		const { theoBai, batDau } = ketQua(bai, traLoi);
-		dau.textContent = 'Kết quả';
+		ve(theoBai, batDau, 'Kết quả');
+		than.querySelector('.oz-feedback').focus({ preventScroll: true });
+		datKho(
+			'placement',
+			Object.assign(batDau ? { date: homNay(), start: batDau.n, ten: chuThuan(batDau.ten), href: batDau.href } : { date: homNay(), start: 'done' }, {
+				ket_qua: theoBai.map(({ b, dung, tong }) => ({ n: b.n, dung, tong })),
+			}),
+		);
+	}
+
+	function ve(theoBai, batDau, tieuDe) {
+		dau.textContent = tieuDe;
 		tien.value = cau.length;
 		tien.setAttribute('aria-label', 'Đã làm hết');
 		const goiY = batDau
@@ -89,12 +121,16 @@ export function mount(root) {
 		lai.textContent = 'Làm lại';
 		lai.addEventListener('click', () => {
 			traLoi.length = 0;
+			daBam = true;
 			hien();
 		});
 		than.append(lai);
-		than.querySelector('.oz-feedback').focus({ preventScroll: true });
-		datKho('placement', batDau ? { date: homNay(), start: batDau.n, ten: chuThuan(batDau.ten), href: batDau.href } : { date: homNay(), start: 'done' });
 	}
 
-	hien();
+	// mở lại trang: kết quả lần trước (nếu đã lưu từng bài), không bắt làm lại từ câu 1
+	const cu = ketQuaDaLuu(bai, layKho('placement', null));
+	if (cu) {
+		const ngay = ngayVi(cu.ngay);
+		ve(cu.theoBai, cu.batDau, `Kết quả lần trước${ngay ? ' (' + ngay + ')' : ''}`);
+	} else hien();
 }

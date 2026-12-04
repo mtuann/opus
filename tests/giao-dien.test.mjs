@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
-import { NHOM, NHOM_THEM, diaChiVao, menu, nhomCuaTrang, nhomMenu, svgNhom } from '../src/nhom.mjs';
+import { BAT_DAU_PIANO, NHOM, NHOM_THEM, diaChiVao, menu, nhomCuaTrang, nhomMenu, svgNhom } from '../src/nhom.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CSS = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'opus.css'), 'utf8');
@@ -37,14 +37,18 @@ function tuongPhan(a, b) {
 	return (x + 0.05) / (y + 0.05);
 }
 
-test('trang thuộc nhóm đúng như plans/lam-lai/anh-xa.md, đủ 233 trang cũ (tầng lấy từ src/data/trang.yml)', () => {
+test('trang thuộc nhóm đúng như plans/lam-lai/anh-xa.md, đủ 233 trang cũ (tầng lấy từ src/data/trang.yml); trừ BAT_DAU_PIANO sang Bắt đầu', () => {
 	const tang = new Map(parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'trang.yml'), 'utf8')).map((r) => [r.id, r.tang]));
 	const anhXa = fs.readFileSync(path.join(ROOT, 'plans', 'lam-lai', 'anh-xa.md'), 'utf8');
 	const dong = [...anhXa.matchAll(/^\| `([^`]+)` \| [^|]+ \| ([^|]+) \|$/gm)].map((m) => [m[1], m[2].trim()]);
 	assert.equal(dong.length, 233, 'anh-xa.md không còn đủ 233 dòng trang');
 	const theoTen = Object.fromEntries(NHOM.map((n) => [n.ten, n.id]));
 	// "Trang chủ" và "Thêm" không có nhãn nhóm
+	// rà soát 12/2026 (U1): hai trang của người mới chuyển từ Piano sang Bắt đầu
+	assert.deepEqual(BAT_DAU_PIANO.map((id) => dong.find(([x]) => x === id)?.[1]), ['Piano', 'Piano']);
+	for (const id of BAT_DAU_PIANO) assert.equal(nhomCuaTrang(id, tang.get(id))?.id, 'bat-dau', id);
 	const lech = dong
+		.filter(([id]) => !BAT_DAU_PIANO.includes(id))
 		.filter(([id, ten]) => (theoTen[ten] ?? null) !== (nhomCuaTrang(id, tang.get(id))?.id ?? null))
 		.map(([id, ten]) => `${id}: anh-xa.md ghi ${ten}, src/nhom.mjs cho ${nhomCuaTrang(id, tang.get(id))?.ten ?? 'không nhóm'}`);
 	assert.deepEqual(lech, []);
@@ -111,6 +115,14 @@ test('trang chủ có đủ thẻ nhóm, đúng thứ tự, tên, mô tả, màu
 	const tang = new Map(parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'trang.yml'), 'utf8')).map((r) => [r.id, r.tang]));
 	for (const n of NHOM) assert.equal(nhomCuaTrang(n.vao, tang.get(n.vao))?.id, n.id, `trang mở đầu ${n.vao} không thuộc nhóm ${n.id}`);
 	assert.ok(NHOM.every((n) => tang.has(n.vao)), 'trang mở đầu của nhóm phải có trong src/data/trang.yml');
+});
+
+test('rà soát 12/2026, U1: Hai tuần đầu tiên và 10 bài đầu tiên ở nhóm Bắt đầu, ngay sau Bài 0 (Trước, Tiếp theo thứ tự menu)', () => {
+	const m = menu(['bat-dau/index', 'bat-dau/kiem-tra-dau-vao', 'piano/10-bai-dau-tien', 'bat-dau/bai-0', 'piano/hai-tuan-dau', 'piano/index', 'piano/ban-do-ban-phim', 'piano/nam-ngon']);
+	const theo = Object.fromEntries(m.map((g) => [g.label, g.items.map((x) => x.slug)]));
+	assert.deepEqual(theo['Bắt đầu'], ['bat-dau', 'bat-dau/bai-0', 'piano/hai-tuan-dau', 'piano/10-bai-dau-tien', 'bat-dau/kiem-tra-dau-vao']);
+	assert.deepEqual(theo['Piano'], ['piano', 'piano/ban-do-ban-phim', 'piano/nam-ngon']);
+	assert.equal(nhomMenu('piano/hai-tuan-dau'), 'bat-dau');
 });
 
 test('menu đủ 9 nhóm theo thứ tự (8 nhóm nội dung và Thêm); trang vào đúng nhóm, theo thứ tự menu cũ; nhóm chưa có trang vẫn có', () => {
