@@ -34,7 +34,9 @@ const ngay = (p, lui = 0) =>
 async function moi(ctx, truoc) {
 	const p = await ctx.newPage();
 	const loi = [];
-	p.on('pageerror', (e) => loi.push(String(e)));
+	// Ô tìm kiếm (Starlight) nạp giao diện Pagefind (ui-core) lúc rảnh; phép thử chuyển trang nhanh nên Firefox thỉnh thoảng
+	// báo lỗi nạp module ấy khi lần nạp bị bỏ dở (như kiem-ung-dung.mjs). Không tính lỗi ấy; mọi lỗi khác vẫn làm hỏng.
+	p.on('pageerror', (e) => !/dynamically imported module: .*\/_astro\/ui-core\./.test(String(e)) && loi.push(String(e)));
 	if (truoc) {
 		await p.goto((await goc()) + '404.html', { waitUntil: 'load' }).catch(() => {});
 		await p.evaluate((d) => localStorage.setItem('opus-zero:v1', JSON.stringify(d)), truoc);
