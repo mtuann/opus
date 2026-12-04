@@ -48,7 +48,7 @@ Kết quả (máy local, có `../opus-zero` và `.cache/site-cu/` qua liên kế
 - `npm run test:trinh-duyet` (ba trình duyệt): lần đầu hỏng ở `kiem-hien-thi.mjs`: hai link mới trong dòng nhắc dưới nút "Tôi đang tập" (`span.oz-stats` trong `.oz-piece-actions`, không phải đoạn văn nên không được miễn) cao 18 px trên màn hình cảm ứng; sửa bằng CSS (link ấy `inline-flex`, cao từ 44 px). Lần hai: 900 phép thử, 898 đạt, 1 hỏng, 1 bỏ qua; chỗ hỏng là phép thử mới của nhánh (Firefox, U3): `TypeError: error loading dynamically imported module: …/_astro/ui-core….js`, lần nạp giao diện tìm kiếm bị bỏ dở khi phép thử chuyển trang nhanh; bỏ qua lỗi ấy như `kiem-ung-dung.mjs` đã làm. Chạy lại `kiem-dan-duong.mjs` và `kiem-tap-bai.mjs` trên ba trình duyệt: 18/18 đạt.
 - `npm run lighthouse` (trang chủ, `bat-dau/tom-tat/`, `hinh-thuc/bien-tau/`): hiệu năng 100, 99, 100; trợ năng, thực hành tốt, SEO 100. Thêm ba trang đã đổi (`LH_TRANG`): `nhac-ly/` 100, `bat-dau/kiem-tra-dau-vao/` 99, `nhac-ly/03-truong-do/` 96 (CLS 0,108: khuông nhạc vẽ khi tới gần màn hình; nhánh chỉ thêm `data-bai-ke` vào khối câu hỏi, chưa so với `main`); ba mục còn lại 100. Đều đạt luật 7.
 
-## Gộp `main` (`cdb3318`) và sửa theo review
+## Gộp `main` (`cdb3318`, rồi `0386b6f`) và sửa theo review
 
 Review (Sonnet, chỉ đọc diff) không có chỗ phải sửa; năm ý nhỏ làm luôn khi gộp `main` (phần 2, 4 (U5), 6, 8, 10, 11 đã vào `main`):
 
@@ -61,7 +61,9 @@ Review (Sonnet, chỉ đọc diff) không có chỗ phải sửa; năm ý nhỏ 
 
 CLS của `nhac-ly/03-truong-do/` (Lighthouse, 3 lần, máy local): `main` (`cdb3318`, build trong worktree tạm) 0,045, hiệu năng 99; nhánh sau khi gộp 0,045, hiệu năng 99. Không lùi; số 0,108 ở lần đo trước là lúc máy chạy song song nhiều bộ kiểm thử của agent khác.
 
-Kiểm thử sau khi gộp: `npm run build` đạt; `node tools/khoa.mjs tinh` đạt; `npm test` 391 phép thử, 389 đạt, 0 hỏng, 2 bỏ qua; KET_QUA_SAU_GOP
+Lần chạy ba trình duyệt sau lần gộp đầu: 1140 phép thử, 1134 đạt, 2 hỏng, 4 bỏ qua. Hỏng (1) phép thử mới của nhánh trên WebKit: «Unhandled Promise Rejection: TypeError: Importing a module script failed.», do phép thử mở trang 404 để đặt dữ liệu rồi rời ngay khi trang ấy đang nạp module; sửa: đặt dữ liệu bằng `addInitScript` (một lần mỗi thẻ, cờ ở `sessionStorage`), không mở trang trung gian. (2) `firefox: micro: bấm hai lần…` (mã của `main`, không do nhánh): Audio Session `playback` thay `play-and-record`; lần chạy đủ sau không lặp lại.
+
+Kiểm thử sau lần gộp thứ hai (`main` `0386b6f`, thêm phần 14, M1/M11): `npm run build` đạt; `node tools/khoa.mjs tinh` đạt; `npm test` 391 phép thử, 389 đạt, 0 hỏng, 2 bỏ qua; `npm run test:trinh-duyet` (ba trình duyệt) 1140 phép thử, 1136 đạt, 0 hỏng, 4 bỏ qua; `npm run lighthouse`: trang chủ 100, `bat-dau/tom-tat/` 99, `hinh-thuc/bien-tau/` 99; thêm `nhac-ly/03-truong-do/` 99 (CLS 0,045), `nhac-ly/` 100, `bat-dau/kiem-tra-dau-vao/` 100; trợ năng, thực hành tốt, SEO đều 100.
 
 ## Còn lại, cho phần sau
 
