@@ -4,7 +4,7 @@
 // (store.skills, chỉ tính lần trả lời đầu của mỗi câu) và số hóa biểu đã đọc đúng trong ngày (days[ngày].keysigs).
 // Phần điều khiển dựng sẵn lúc build (src/plugins/thanh-phan.mjs); hóa biểu vẽ bằng SVG của site (src/scripts/ve.js).
 import { GIONG, chuHoaBieu, tenChuCua, tenVietCua } from './nhac-ly.js';
-import { ghiNgay, kyNang } from './tien-do.js';
+import { datKho, ghiNgay, kyNang, layKho } from './tien-do.js';
 import { canKyHieu, veHoaBieu } from './ve.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -26,6 +26,13 @@ export function meo(n, loai = 'truong') {
 
 /** Các giọng được hỏi: hóa biểu có tối đa `toiDa` dấu hóa. */
 export const giongDuocHoi = (toiDa) => GIONG.filter((k) => Math.abs(k.n) <= toiDa);
+
+/**
+ * Phạm vi mặc định: đến 4 dấu hóa, như trang khuyên bắt đầu (rà soát 12/2026, C2). Phạm vi người học đã chọn được nhớ ở
+ * store.keysigRange (opus-zero:v1; trường mới, site cũ không có): "4" hay "7".
+ */
+export const PHAM_VI_DAU = '4';
+export const phamViDaChon = (luu) => (luu === '4' || luu === '7' ? luu : PHAM_VI_DAU);
 
 /** Câu hỏi theo loại (giọng trưởng hay giọng thứ). */
 export const CAU_HOI = { truong: 'Hóa biểu này là của giọng trưởng nào?', thu: 'Hóa biểu này là của giọng thứ nào?' };
@@ -54,6 +61,11 @@ export function mount(goc) {
 	const phien = { dung: 0, tong: 0 };
 	let cau = null;
 	let truoc = null;
+	// phạm vi: lựa chọn đã lưu, chưa có thì mặc định đến 4 dấu hóa
+	chon('pham-vi').value = phamViDaChon(layKho('keysigRange'));
+	chon('pham-vi').addEventListener('change', () => datKho('keysigRange', chon('pham-vi').value));
+	// lời nhắc (đúng, sai và mẹo) ngay dưới câu hỏi, trên lưới nút: dưới lưới nút thì ở điện thoại nó nằm ngoài màn hình
+	hoi.after(phanHoi);
 
 	function tiep() {
 		const ds = giongDuocHoi(Number(chon('pham-vi').value));

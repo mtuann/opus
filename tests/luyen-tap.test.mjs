@@ -149,8 +149,10 @@ test('chép giai điệu: câu như gen của dictation.js cũ (cùng số ngẫ
 				assert.deepEqual(thuong(chayCu('dictation.js', { Math: M }).OZDictation.gen(cap)), taoCau(cap, day(i * 3 + cap)), `cấp ${cap}`);
 			}
 	} else t.diagnostic('không có ../opus-zero/: bỏ phần so với dictation.js cũ');
-	assert.deepEqual(cham([60, 64, 67, 60], [60, 64, 67, 60]), { dung: 4, dat: true, chu: 'Hoàn toàn chính xác! ✓ Đô · ✓ Mi · ✓ Sol · ✓ Đô' });
-	assert.equal(cham([60, 64], [60, 65]).chu, 'Đúng 1/2 nốt. ✓ Đô · ✗ Mi (bạn nhập Fa)');
+	assert.deepEqual(cham([60, 64, 67, 60], [60, 64, 67, 60]), { dung: 4, dat: true, chu: 'Hoàn toàn chính xác! ✓ Đô4 · ✓ Mi4 · ✓ Sol4 · ✓ Đô4' });
+	assert.equal(cham([60, 64], [60, 65]).chu, 'Đúng 1/2 nốt. ✓ Đô4 · ✗ Mi4 (bạn nhập Fa4)');
+	// tên kèm quãng tám (rà soát 12/2026, C5): cần Đô4 mà nhập Đô5 thì phản hồi nói rõ, không còn "✗ Đô (bạn nhập Đô)"
+	assert.equal(cham([60, 72], [72, 72]).chu, 'Đúng 1/2 nốt. ✗ Đô4 (bạn nhập Đô5) · ✓ Đô5');
 	const h = soSanhChep([60, 64], [60, 65]);
 	assert.match(h, /^<svg class="oz-ss" viewBox="0 0 164 /);
 	assert.equal((h.match(/class="oz-ss-dat"/g) ?? []).length, 1);

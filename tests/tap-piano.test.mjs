@@ -59,7 +59,8 @@ test('dựng sẵn ba công cụ: chữ thật, data-sinh, không ghi nguồn m�
 	assert.match(mdn, /<input type="range" class="oz-mdn-keo" min="30" max="240" value="80" aria-label="Tốc độ \(BPM\)">/);
 	assert.match(mdn, /<div class="oz-stats oz-mark">Andante — vừa phải, như bước đi<\/div>/);
 	assert.equal((mdn.match(/class="oz-beat"/g) ?? []).length, 4);
-	assert.equal((mdn.match(/<button type="button"/g) ?? []).length, 4);
+	// −5, −, +, +5 (±5 thêm ở rà soát 12/2026, C3), Bắt đầu, Gõ để đo tốc độ
+	assert.equal((mdn.match(/<button type="button"/g) ?? []).length, 6);
 	const rep = dung('::cong-cu{ten="repertoire" compact=""}');
 	assert.match(rep, /^<div class="oz-bai-dang-tap oz-tool not-content" data-sinh data-pagefind-ignore data-compact hidden data-bai-dang-tap="[^"]+"><\/div>$/);
 	const rep2 = dung('::cong-cu{ten="repertoire"}');
@@ -106,10 +107,15 @@ test('máy đếm nhịp: tên tốc độ, khoảng BPM, chữ và nút như me
 	assert.match(src, /Math\.max\(30, Math\.min\(240,/);
 	assert.match(src, /setBpm\(80\)/);
 	const htmlCu = vm.runInNewContext(src.match(/root\.innerHTML =\s*([\s\S]*?);\n/)[1], {});
-	// chữ giống hệt (bản mới điền sẵn tên tốc độ và đèn phách mà bản cũ điền khi chạy)
-	assert.equal(chu(veMayDemNhip()).replace(tenTocDo(80), ''), chu(htmlCu));
+	// chữ giống hệt (bản mới điền sẵn tên tốc độ và đèn phách mà bản cũ điền khi chạy), trừ phần thêm ở rà soát 12/2026 (C3):
+	// nút ±5 và đồng hồ thời gian đã chạy
+	const moi = veMayDemNhip()
+		.replace(/<button type="button" class="oz-btn" data-act="(minus|plus)5"[^>]*>[^<]*<\/button>/g, '')
+		.replace(/<span class="oz-stats oz-mdn-gio"[^>]*>[^<]*<\/span>/, '');
+	assert.equal((veMayDemNhip().length - moi.length) > 0, true);
+	assert.equal(chu(moi).replace(tenTocDo(80), ''), chu(htmlCu));
 	const thuoc = (h, ten) => [...h.matchAll(new RegExp(` ${ten}="([^"]*)"`, 'g'))].map((m) => m[1]);
-	for (const t of ['data-act', 'aria-label', 'data-k', 'min', 'max', 'value']) assert.deepEqual(thuoc(veMayDemNhip(), t), thuoc(htmlCu, t), t);
+	for (const t of ['data-act', 'aria-label', 'data-k', 'min', 'max', 'value']) assert.deepEqual(thuoc(moi, t), thuoc(htmlCu, t), t);
 	assert.match(src, /OZProgress\.record\("minutes", mins\)/);
 });
 
@@ -142,6 +148,7 @@ function oMayDemNhip() {
 		'[data-act="toggle"]': el({ textContent: 'Bắt đầu', dataset: { act: 'toggle' } }),
 		'[data-k="beats"]': el({ value: '3' }),
 		'[data-k="accent"]': el({ checked: true }),
+		'.oz-mdn-gio': el({ textContent: '0:00' }),
 	};
 	const goc = el({ dataset: {}, querySelector: (q) => p[q] });
 	const bam = (nut) => goc.nghe.click({ target: { closest: () => nut } });

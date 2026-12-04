@@ -2382,6 +2382,18 @@ html.oz-stand-open .main-pane {
 	text-align: center;
 	font-variant-numeric: tabular-nums;
 }
+/* hàng −5 − số + +5 vừa một dòng ở 360 px (số có tối đa 3 chữ số); chữ "nhịp mỗi phút" xuống dòng riêng khi hẹp */
+.oz-mdn-bpm {
+	column-gap: 0.4rem;
+}
+.oz-mdn-bpm .oz-bpm {
+	min-width: 3ch;
+}
+/* đồng hồ thời gian đã chạy: chữ số đều bề rộng, không xô nút bên cạnh khi số đổi */
+.oz-mdn-gio {
+	font-variant-numeric: tabular-nums;
+	min-width: 4ch;
+}
 .oz-may-dem-nhip label {
 	display: inline-flex;
 	align-items: center;

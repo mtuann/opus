@@ -145,9 +145,9 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 				const r = await phim.boundingBox();
 				await phim.click({ position: { x: r.width / 2, y: r.height - 8 } });
 			}
-			assert.equal(await el.locator('.oz-chep-nhap').textContent(), 'Đã nhập 4/4: Đô – Rê – Mi – Đô');
+			assert.equal(await el.locator('.oz-chep-nhap').textContent(), 'Đã nhập 4/4: Đô4 – Rê4 – Mi4 – Đô4');
 			await el.locator('[data-act="kiem"]').click();
-			assert.match(await el.locator('.oz-feedback').textContent(), /^(Hoàn toàn chính xác! |Đúng \d\/4 nốt\. )✓ Đô/);
+			assert.match(await el.locator('.oz-feedback').textContent(), /^(Hoàn toàn chính xác! |Đúng \d\/4 nốt\. )✓ Đô4/);
 			assert.equal(await el.locator('.oz-chep-hinh svg.oz-ss').count(), 1);
 			assert.equal((await kho(p)).store.skills.dictation.n, 1);
 			assert.deepEqual(loi, []);

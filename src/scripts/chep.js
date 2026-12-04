@@ -5,7 +5,7 @@
 // số câu chép đúng hoàn toàn trong ngày (days[ngày].melodies).
 // veChep dựng sẵn ô lúc build, mount thêm phần bấm được.
 import { choiNot, chuanBi, layNgCanh } from './am-thanh.js';
-import { ganBanPhim } from './ban-phim.js';
+import { cuonToiPhimTo, ganBanPhim, nhacKeoNgang } from './ban-phim.js';
 import { soSanhChep } from './hinh-so-sanh.js';
 import { nghe, veTrangThaiMidi } from './midi.js';
 import { ghiNgay, kyNang } from './tien-do.js';
@@ -20,6 +20,8 @@ export const CAP = {
 const GAM = [0, 2, 4, 5, 7, 9, 11, 12];
 const TEN = ['Đô', 'Đô♯', 'Rê', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'Si♭', 'Si'];
 export const ten = (m) => TEN[((m % 12) + 12) % 12];
+/** Tên kèm quãng tám (Đô4 là Đô giữa, MIDI 60): Đô4 và Đô5 là hai phím khác nhau, nên phản hồi phải nói rõ. */
+export const tenQt = (m) => `${ten(m)}${Math.floor(m / 12) - 1}`;
 export const THAP = 55;
 export const CAO = 77;
 const DAU = 'Bấm “Câu mới”. Giai điệu luôn bắt đầu bằng Đô (Đô4); bạn nhập tất cả các nốt, kể cả nốt đầu.';
@@ -40,13 +42,13 @@ export function taoCau(cap, r = Math.random) {
 	return ra;
 }
 
-/** Kết quả kiểm tra: { dung (số nốt đúng), dat (đúng hết), chu ("✓ Đô · ✗ Mi (bạn nhập Fa) …") }. */
+/** Kết quả kiểm tra: { dung (số nốt đúng), dat (đúng hết), chu ("✓ Đô4 · ✗ Mi4 (bạn nhập Fa4) …"; tên kèm quãng tám) }. */
 export function cham(cau, nhap) {
 	let dung = 0;
 	const dau = cau.map((m, i) => {
 		const ok = nhap[i] === m;
 		if (ok) dung++;
-		return `${ok ? '✓' : '✗'} ${ten(m)}${ok ? '' : ` (bạn nhập ${ten(nhap[i])})`}`;
+		return `${ok ? '✓' : '✗'} ${tenQt(m)}${ok ? '' : ` (bạn nhập ${tenQt(nhap[i])})`}`;
 	});
 	const dat = dung === cau.length;
 	return { dung, dat, chu: `${dat ? 'Hoàn toàn chính xác! ' : `Đúng ${dung}/${cau.length} nốt. `}${dau.join(' · ')}` };
@@ -60,7 +62,6 @@ export const veChep = () =>
 	`<button type="button" class="oz-btn oz-btn--primary" data-act="moi">Câu mới</button>` +
 	`<button type="button" class="oz-btn" data-act="nghe">Nghe lại</button>` +
 	`<button type="button" class="oz-btn" data-act="chu-am">Nghe chủ âm Đô</button></div>` +
-	veTrangThaiMidi() +
 	`<p class="oz-stats oz-chep-nhap" aria-live="polite"></p>` +
 	`<div class="oz-phim-cuon">${veBanPhim({ thap: THAP, cao: CAO }).svg}</div>` +
 	`<p class="oz-stats oz-phim-ten" aria-live="polite">Bấm vào phím để nhập nốt.</p>` +
@@ -68,6 +69,8 @@ export const veChep = () =>
 	`<button type="button" class="oz-btn oz-btn--primary" data-act="kiem">Kiểm tra</button></div>` +
 	`<p class="oz-feedback" aria-live="polite">${DAU}</p><div class="oz-chep-hinh"></div>` +
 	`<p class="oz-stats oz-chep-so"></p>` +
+	// ô kết nối đàn MIDI ở cuối: đặt giữa hàng nút và bàn phím thì nó đẩy bàn phím xuống (cao khoảng 160 px ở 360 px)
+	veTrangThaiMidi() +
 	`<noscript data-sinh><p>Chép giai điệu cần JavaScript: bật JavaScript trong trình duyệt để dùng.</p></noscript></div>`;
 
 export function mount(goc) {
@@ -82,14 +85,19 @@ export function mount(goc) {
 	let daKiem = false;
 	const luot = { dat: 0, n: 0 };
 	const hienNhap = () => {
-		oNhap.textContent = cau ? `Đã nhập ${nhap.length}/${cau.length}: ${nhap.length ? nhap.map(ten).join(' – ') : '(chưa có)'}` : '';
+		oNhap.textContent = cau ? `Đã nhập ${nhap.length}/${cau.length}: ${nhap.length ? nhap.map(tenQt).join(' – ') : '(chưa có)'}` : '';
 	};
 	const them = (m) => {
 		if (!cau || daKiem || nhap.length >= cau.length) return;
 		nhap.push(m);
 		hienNhap();
 	};
-	ganBanPhim(goc.querySelector('svg.oz-phim'), { thongBao: goc.querySelector('.oz-phim-ten'), khiBam: them, midi: false });
+	const svg = goc.querySelector('svg.oz-phim');
+	const khung = goc.querySelector('.oz-phim-cuon');
+	ganBanPhim(svg, { thongBao: goc.querySelector('.oz-phim-ten'), khiBam: them, midi: false });
+	// bàn phím rộng hơn khung (điện thoại): đưa quãng tám Đô4–Đô5 (mọi nốt của câu nhạc) vào tầm nhìn, và nhắc kéo ngang
+	cuonToiPhimTo(khung, svg, [60, 72]);
+	nhacKeoNgang(khung, goc.querySelector('.oz-phim-ten'));
 	nghe((su) => su.loai === 'on' && goc.isConnected && them(su.m));
 	const phat = async () => {
 		if (!cau) return;

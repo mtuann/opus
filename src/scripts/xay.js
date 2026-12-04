@@ -6,7 +6,7 @@
 // Khác bản cũ: bàn phím dựng sẵn lúc build bằng SVG của site (veBanPhim, ganBanPhim của src/scripts/ban-phim.js: chuột,
 // chạm, mũi tên và Enter); phím đã chọn được tô và đọc "đã chọn" cho máy đọc màn hình (aria-pressed).
 import { choiNot, chuanBi, layNgCanh } from './am-thanh.js';
-import { ganBanPhim } from './ban-phim.js';
+import { cuonToiPhimTo, ganBanPhim, nhacKeoNgang } from './ban-phim.js';
 import { nghe } from './midi.js';
 import { GAM, HOP_AM, gam, hopAm, midi, tenChuCua, tenViet, tenVietCua } from './nhac-ly.js';
 import { ghiNgay } from './tien-do.js';
@@ -48,6 +48,12 @@ export function kiemTra(cau, chon) {
 /** Tên các nốt của đáp án: "Đô – Mi – Sol". */
 export const tenDapAn = (cau) => cau.nots.map(tenViet).join(' – ');
 
+/** Các phím (số MIDI) của quãng tám bắt đầu từ nốt gốc của câu hỏi, trong khung bàn phím: chỗ cần nằm trong tầm nhìn. */
+export function quangTamTu(cau) {
+	const dau = midi(cau.nots[0]);
+	return Array.from({ length: 12 }, (_, i) => dau + i).filter((m) => m >= THAP && m <= CAO);
+}
+
 /** Đưa nốt từ đàn MIDI về khung bàn phím trên màn hình. */
 export function veKhung(m) {
 	let x = m;
@@ -80,6 +86,7 @@ export function mount(goc) {
 	const phanHoi = goc.querySelector('.oz-feedback');
 	const so = goc.querySelector('.oz-xay-so');
 	const svg = goc.querySelector('svg.oz-phim');
+	const khung = goc.querySelector('.oz-phim-cuon');
 	const chon = new Set();
 	const luot = { dung: 0, tong: 0 };
 	let cau = null;
@@ -109,6 +116,8 @@ export function mount(goc) {
 		oCau.innerHTML = `Bấm các nốt của: <strong>${cau.ten}</strong>`;
 		chon.clear();
 		to();
+		// bàn phím rộng hơn khung (điện thoại): đưa quãng tám từ nốt gốc vào tầm nhìn (không lộ đáp án: cả quãng tám)
+		cuonToiPhimTo(khung, svg, quangTamTu(cau));
 		bao('');
 		lanDau = true;
 	};
@@ -160,5 +169,6 @@ export function mount(goc) {
 	chonBo.addEventListener('change', moi);
 	itDau.addEventListener('change', moi);
 	moi();
+	nhacKeoNgang(khung, goc.querySelector('.oz-phim-ten'));
 	goc.dataset.san = '1';
 }
