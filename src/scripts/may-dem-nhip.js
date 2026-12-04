@@ -6,11 +6,12 @@
 // (lookahead scheduling): một bộ hẹn giờ 25 ms chỉ đánh thức để hẹn các tiếng trong 0,12 giây tới, lúc phát do AudioContext
 // quyết, nên bộ hẹn giờ trễ vài chục ms cũng không lệch nhịp. Chỉ phát khi người dùng bấm "Bắt đầu"; mỗi lúc chỉ một máy chạy.
 // Dừng khi rời trang (pagehide; bản cũ dừng khi chuyển trang trong site), không dừng khi ẩn tab, như bản cũ.
-// Thêm sau (rà soát 12/2026, C3): nhớ tốc độ, số phách và nhấn phách đầu ở store.metronome (opus-zero:v1; trường mới, site
+// Thêm sau (rà soát 12/2026, C3): giữ màn hình sáng khi chạy (giu-sang.js); nhớ tốc độ, số phách và nhấn phách đầu ở store.metronome (opus-zero:v1; trường mới, site
 // cũ không có), nút ±5, đồng hồ mm:ss thời gian đã chạy.
 // veMayDemNhip dựng sẵn ô lúc build (src/plugins/thanh-phan.mjs), mount thêm phần bấm được.
 import { layNgCanh, tiengGo } from './am-thanh.js';
 import { datKho, ghiNgay, layKho } from './tien-do.js';
+import { giuSang } from './giu-sang.js';
 
 /** Tên tốc độ theo BPM (MARKS cũ): từ mốc trở lên. */
 export const TOC_DO = [
@@ -167,6 +168,7 @@ export function mount(goc) {
 		const phut = Math.floor((Date.now() - batDau) / 60000);
 		if (phut > 0) ghiNgay('minutes', phut);
 		if (dangChay === dung) dangChay = null;
+		giuSang('may-dem-nhip', false);
 	}
 	function batDauChay() {
 		const c = layNgCanh(); // tạo trong lúc người dùng bấm, như trình duyệt đòi
@@ -180,6 +182,8 @@ export function mount(goc) {
 		gio.textContent = dongHo(0);
 		henTiep();
 		nut.textContent = 'Dừng';
+		// giữ màn hình sáng khi đang chạy (rà soát 12/2026, C3, dùng module của C12)
+		giuSang('may-dem-nhip', true);
 		requestAnimationFrame(khung);
 	}
 

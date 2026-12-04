@@ -190,10 +190,25 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			// chạy: đồng hồ đếm lên (trình duyệt không có AudioContext thì máy không chạy: bỏ phần này)
 			if (await p.evaluate(() => !!(window.AudioContext || window.webkitAudioContext))) {
 				assert.equal(await p.locator('.oz-mdn-gio').textContent(), '0:00');
+				// Wake Lock giả: máy đếm nhịp giữ màn hình sáng khi chạy, nhả khi dừng (C3, module giu-sang.js của C12)
+				await p.evaluate(() => {
+					window.__ozKhoa = { xin: 0, nha: 0 };
+					const wl = {
+						request: async () => {
+							window.__ozKhoa.xin++;
+							const l = new EventTarget();
+							l.release = async () => void window.__ozKhoa.nha++;
+							return l;
+						},
+					};
+					Object.defineProperty(navigator, 'wakeLock', { value: wl, configurable: true });
+				});
 				await p.locator('.oz-may-dem-nhip [data-act="toggle"]').tap();
+				await p.waitForFunction(() => window.__ozKhoa.xin === 1, null, { timeout: 5000 });
 				await p.waitForFunction(() => document.querySelector('.oz-mdn-gio').textContent === '0:01', null, { timeout: 8000 });
 				await p.locator('.oz-may-dem-nhip [data-act="toggle"]').tap();
 				assert.equal(await p.locator('.oz-may-dem-nhip [data-act="toggle"]').textContent(), 'Bắt đầu');
+				await p.waitForFunction(() => window.__ozKhoa.nha === 1, null, { timeout: 5000 });
 			}
 			// hàng nút −5 … +5 không tràn ngang ở 360 px
 			assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'trang tràn ngang');
