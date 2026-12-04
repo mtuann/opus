@@ -391,25 +391,39 @@ html.oz-stand-open .main-pane {
 
 /* ---------- Khối nghe ---------- */
 /* Giữ chỗ cho khối nghe chưa khởi tạo (khối rỗng tới khi nghe.js dựng). Có bản thu gợi ý (data-rec) thì khối cao hơn:
-   thêm dòng bản thu, nút nghe, ô bật mốc tham khảo. Số đo ở D1.8 (Für Elise, Goldberg). */
+   dòng bản thu, nút nghe, ô bật mốc tham khảo; không có thì phần dán link mở sẵn. Đo lại 12/2026 sau bố cục mới (U10 của
+   plans/ben-vung/ra-soat-2026-12.md; Für Elise, Goldberg, Grieg; Mendelssohn, Boléro không có bản thu). */
 .oz-listen:empty {
-	min-height: 16.7rem;
+	min-height: 22.9rem;
 	border-radius: 10px;
 	background: var(--oz-card);
 }
 .oz-listen[data-rec]:empty {
-	min-height: 24.6rem;
+	min-height: 21.8rem;
 }
 @media (max-width: 40rem) {
 	.oz-listen:empty {
-		min-height: 25rem;
+		min-height: 35.9rem;
 	}
 	.oz-listen[data-rec]:empty {
-		min-height: 39.6rem;
+		min-height: 33.8rem;
 	}
 }
 .oz-listen.oz-tool .oz-stats {
 	margin: 0.2rem 0;
+}
+/* Trình phát và lời báo ngay dưới nút nghe; phần dán link, chọn file, xuất mốc thu gọn (rà soát 12/2026, U10) */
+.sl-markdown-content .oz-nghe-phat > * {
+	margin-top: 0;
+}
+.sl-markdown-content .oz-nghe-them {
+	margin-top: 0.6rem;
+}
+.oz-nghe-them > summary {
+	cursor: pointer;
+	font-size: var(--sl-text-sm);
+	font-weight: 700;
+	color: var(--sl-color-text-accent);
 }
 .oz-video {
 	position: relative;
