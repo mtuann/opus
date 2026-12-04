@@ -36,7 +36,7 @@ lan:
     ma_bam: null
     nguoi:
       luot_1: 'Claude Opus 5.5 (lượt 1, mo/rs-14-thuat-ngu, 04/12/2026: trang không đổi chữ; bảng đổi theo dữ liệu: 9 bản ghi sửa ghi chú hay lời dịch, 4 thuật ngữ mới (whole note, quarter note, pentatonic scale, secondary dominant); chữ là dữ liệu, kiểm ở hồ sơ từng bản ghi; doi_chu thêm 10 mục, sửa 3 dòng của khối hàng mới mo/thuat-ngu)'
-      luot_2: null
+      luot_2: "Không có nhận định mới ở trang; nhận định của từng thuật ngữ qua lượt 2 ở hồ sơ bản ghi (Claude Sonnet, agent con, 04/12/2026: 13 câu, 13 đúng)"
       review: null
       kiem_mau: null
 ghi_chu: "Trang Từ điển (tầng lõi). Các hàng của bảng (150 mục cũ, 154 sau D3-L5) dựng từ src/data/thuat-ngu.yml bằng chỉ thị ::tu-dien (agent khác đang làm); mọi nhận định về nghĩa, ghi chú của hàng nằm ở hồ sơ từng bản ghi kiem-dinh/du-lieu/thuat-ngu/<id>.yml, không lặp ở đây. Tên nhóm (Tốc độ, Piano, Nhạc lý (Anh – Việt)…) và cột Nghĩa là lựa chọn của site. Hồ sơ trang này chỉ có chữ ngoài bảng: mô tả, đoạn mở đầu, đoạn mô tả thẻ ghi nhớ (câu ve-site: kiểm trên src/scripts/the-nho.js, bản chuyển từ ../opus-zero/docs/assets/js/flashcards.js, và trên tu-dien.md). Mục doi_chu liệt kê mọi ô bảng đổi chữ do D3-L5 sửa src/data/thuat-ngu.yml (cu = ô cũ của tu-dien.md, moi = ô mới sinh từ dữ liệu; cu null = hàng mới; moi null = ô bỏ trống). Chữ cần người giao sửa ở tu-dien.md: không có; tu-dien.md chưa đổi bảng sang chỉ thị nên khi gộp phải dựng lại từ dữ liệu, không giữ bảng cũ. Id thẻ ghi nhớ là chữ ô đầu (thuat_ngu): D3-L5 không đổi chữ nào ở cột đó, nên tiến độ ôn thẻ đã lưu vẫn khớp."
@@ -837,8 +837,8 @@ doi_chu:
   - cu: null
     moi:
       - "pentatonic scale"
-      - "Gam ngũ cung: gam năm nốt, các quãng 2 trưởng – 2 trưởng – 3 thứ – 2 trưởng – 3 thứ"
-      - "Như năm phím đen của piano; ngũ cung trưởng là gam trưởng bỏ bậc 4 và bậc 7"
+      - "Gam ngũ cung: gam năm nốt trong một quãng tám"
+      - "Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7, như Đô – Rê – Mi – Sol – La hay năm phím đen của piano"
     ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng mới pentatonic scale. Hồ sơ du-lieu/thuat-ngu/pentatonic-scale."
   - cu: null
     moi:

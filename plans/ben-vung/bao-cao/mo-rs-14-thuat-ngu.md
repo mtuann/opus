@@ -25,7 +25,7 @@ Mỗi cặp: đếm trang trong `src/content/docs/` (grep, không phân biệt h
 |---|---|---|---|
 | `whole-note` | whole note | Nốt tròn: bằng hai nốt trắng | |
 | `quarter-note` | quarter note | Nốt đen: bằng nửa nốt trắng, hai nốt móc đơn | |
-| `pentatonic-scale` | pentatonic scale | Gam ngũ cung: gam năm nốt, các quãng 2 trưởng – 2 trưởng – 3 thứ – 2 trưởng – 3 thứ | Như năm phím đen của piano; ngũ cung trưởng là gam trưởng bỏ bậc 4 và bậc 7 |
+| `pentatonic-scale` | pentatonic scale | Gam ngũ cung: gam năm nốt trong một quãng tám | Ngũ cung trưởng: gam trưởng bỏ bậc 4 và bậc 7, như Đô – Rê – Mi – Sol – La hay năm phím đen của piano |
 | `secondary-dominant` | secondary dominant | Át phụ: hợp âm át của một bậc khác bậc I, chủ âm hóa bậc ấy | Ký hiệu V/V (át của bậc V), V/ii…; tiếng Anh còn gọi applied dominant |
 
 "Liên ba" không thành mục riêng: ghi ở Ghi chú của triplet (tìm kiếm thấy). Secondary dominant trước đây chưa thêm vì không mở được nguồn (`plans/ben-vung/ke-hoach-mo-rong.md` mục 5.3); nay có Glossary của OMT và OMT 1.0 "Applied chords". Bốn mục kia của 5.3 (harmonic rhythm, cent, double notes, half pedal) ngoài phạm vi L5, chưa làm.
