@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { cacPhan, chiTrangDoi as chiTrangDoiCi, fileDoi, laNoiDung, phanLoai, viecDeploy } from '../tools/chon-phan-ci.mjs';
-import { KHOI, chiTrangDoi, trangDaDoi, trangMau } from '../tools/trang-mau.mjs';
+import { KHOI, TOI_DA_TRANG_DOI, TOI_DA_TRANG_NHE, chiTrangDoi, chiaTrangDoi, moTaTrangDoi, trangDaDoi, trangMau, trangMoiKhoa, trangNhe } from '../tools/trang-mau.mjs';
 
 test('phân loại file: nhóm nội dung', () => {
 	for (const f of [
@@ -185,4 +185,75 @@ test('trang đã đổi: tính cả trang đổi tên hay chuyển chỗ', (t) =
 	assert.deepEqual(trangDaDoi(goc, { OPUS_NEN: main }), ['moi/a/']);
 	assert.deepEqual(trangDaDoi(goc, { OPUS_NEN: 'HEAD' }), []);
 	assert.deepEqual(trangDaDoi(goc, { OPUS_NEN: 'khong-co' }), []);
+});
+
+/** Repo tạm có kiem-dinh/khoa.json: main khóa `cu`, nhánh khóa thêm `moi` (tên trang như khoa.json: "x/y", "index"). */
+function repoKhoa(cu, moi, doiTrang = {}) {
+	const khoa = (ts) => JSON.stringify({ trang: Object.fromEntries(ts.map((t) => [t, 'sha256:x'])), ban_ghi: {} });
+	const goc = fs.mkdtempSync(path.join(os.tmpdir(), 'opus-ci-'));
+	const git = (...a) => execFileSync('git', ['-C', goc, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { stdio: 'ignore' });
+	const ghi = (f, s) => {
+		fs.mkdirSync(path.dirname(path.join(goc, f)), { recursive: true });
+		fs.writeFileSync(path.join(goc, f), s);
+	};
+	git('init', '-q', '-b', 'main');
+	for (const t of [...cu, ...moi]) ghi(`src/content/docs/${t}.md`, t);
+	ghi('kiem-dinh/khoa.json', khoa(cu));
+	git('add', '-A');
+	git('commit', '-q', '-m', 'main');
+	git('checkout', '-q', '-b', 'moi/x');
+	ghi('kiem-dinh/khoa.json', khoa([...cu, ...moi]));
+	for (const [f, s] of Object.entries(doiTrang)) ghi(f, s);
+	git('add', '-A');
+	git('commit', '-q', '-m', 'khóa');
+	return goc;
+}
+
+test('M1: trang mới khóa trong khoa.json tính là trang đã đổi, dù file trang không đổi', (t) => {
+	const goc = repoKhoa(['index', 'a'], ['piano/tac-pham/haydn', 'nhac-ly/index'], { 'src/content/docs/b.md': 'b' });
+	t.after(() => fs.rmSync(goc, { recursive: true, force: true }));
+	assert.deepEqual(trangMoiKhoa(goc, {}), ['nhac-ly/', 'piano/tac-pham/haydn/']);
+	// file đổi trước, rồi trang mới khóa; không trùng
+	assert.deepEqual(trangDaDoi(goc, {}), ['b/', 'nhac-ly/', 'piano/tac-pham/haydn/']);
+	// mốc là commit nhánh (như deploy.yml sau một lần đăng đạt): không còn trang mới
+	assert.deepEqual(trangMoiKhoa(goc, { OPUS_NEN: 'HEAD' }), []);
+	assert.deepEqual(trangMoiKhoa(goc, { OPUS_NEN: 'khong-co' }), []);
+	// mốc chưa có khoa.json: mọi trang đã khóa đều mới
+	fs.rmSync(path.join(goc, 'kiem-dinh/khoa.json'));
+	execFileSync('git', ['-C', goc, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', 'commit', '-q', '-am', 'bỏ'], { stdio: 'ignore' });
+	fs.writeFileSync(path.join(goc, 'kiem-dinh/khoa.json'), JSON.stringify({ trang: { a: 'x', index: 'y' } }));
+	assert.deepEqual(trangMoiKhoa(goc, { OPUS_NEN: 'HEAD' }), ['a/', '']);
+});
+
+test('M1: trang đã đổi vượt trần chạy bộ nhẹ, quá nữa thì bị bỏ và in ra', (t) => {
+	const n = TOI_DA_TRANG_DOI + TOI_DA_TRANG_NHE + 3;
+	const ten = Array.from({ length: n }, (_, i) => `p/t${String(i).padStart(3, '0')}`);
+	const goc = repoKhoa(['index'], ten);
+	t.after(() => fs.rmSync(goc, { recursive: true, force: true }));
+	const dist = path.join(goc, 'dist');
+	const ghi = (f, s) => {
+		fs.mkdirSync(path.dirname(path.join(dist, f)), { recursive: true });
+		fs.writeFileSync(path.join(dist, f), s);
+	};
+	ghi('index.html', '<p>trang chủ</p>');
+	ghi('404.html', '<p>404</p>');
+	ghi('khoi/abc/index.html', `<div ${KHOI['khuông nhạc']}"></div>`);
+	// trang đã khóa nhưng bản build không có (không xảy ra ở bản thật): không tính
+	for (const t2 of ten.slice(1)) ghi(`${t2}/index.html`, '<p>x</p>');
+	const trang = ten.slice(1).map((x) => x + '/');
+	const { mau, nhe, bo } = chiaTrangDoi(dist, goc, {});
+	assert.deepEqual(mau, trang.slice(0, TOI_DA_TRANG_DOI));
+	assert.deepEqual(nhe, trang.slice(TOI_DA_TRANG_DOI, TOI_DA_TRANG_DOI + TOI_DA_TRANG_NHE));
+	assert.deepEqual(bo, trang.slice(TOI_DA_TRANG_DOI + TOI_DA_TRANG_NHE));
+	assert.equal(bo.length, 2);
+	assert.deepEqual(trangMau(dist, goc, { OPUS_CHI_TRANG_DOI: '1' }), ['', '404.html', ...mau, 'khoi/abc/']);
+	assert.deepEqual(trangNhe(dist, goc, { OPUS_CHI_TRANG_DOI: '1' }), ['', '404.html', ...mau, 'khoi/abc/', ...nhe]);
+	const mt = moTaTrangDoi({ mau, nhe, bo }, true);
+	for (const x of bo) assert.match(mt, new RegExp(`^  ${x}$`, 'm'));
+	assert.match(mt, /^::warning::2 trang đã đổi không qua phép thử trình duyệt nào: /m);
+	assert.doesNotMatch(moTaTrangDoi({ mau, nhe, bo }, false), /::warning::/);
+	assert.doesNotMatch(moTaTrangDoi({ mau, nhe: [], bo: [] }, true), /::warning::|Bỏ/);
+	// dòng lệnh in như deploy.yml
+	const ra = execFileSync(process.execPath, [path.join(import.meta.dirname, '../tools/trang-mau.mjs'), dist], { encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: '', OPUS_NEN: '' } });
+	assert.ok(ra.startsWith('Trang đã đổi có trong bản build: '));
 });

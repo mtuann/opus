@@ -65,16 +65,46 @@ const tieuDeTruoc = (el) => {
 	return t && (t.matches('h2') || t.matches('.sl-heading-wrapper.level-h2')) ? t : null;
 };
 
+/**
+ * Trang chủ: đưa mục này (tiêu đề và ô) lên trước mục các lối vào ("Bạn đang ở đâu?"), như homeOrder() cũ; `len` false
+ * thì trả về chỗ cũ (dữ liệu đã bị xóa). Chỗ cũ đánh dấu bằng một nút chú thích.
+ */
+function duaLen(root, len) {
+	const tieuDe = tieuDeTruoc(root) ?? root._ozTieuDe;
+	if (!tieuDe) return;
+	root._ozTieuDe = tieuDe;
+	if (!len) {
+		if (root._ozCho?.parentNode) root._ozCho.before(tieuDe, root);
+		return;
+	}
+	const loiVao = document.querySelector('.oz-loi-vao');
+	const tieuDeLoiVao = loiVao && tieuDeTruoc(loiVao);
+	if (!tieuDeLoiVao || !(root.compareDocumentPosition(tieuDeLoiVao) & Node.DOCUMENT_POSITION_PRECEDING)) return;
+	if (!root._ozCho) {
+		root._ozCho = document.createComment('oz-goi-y');
+		root.after(root._ozCho);
+	}
+	tieuDeLoiVao.before(tieuDe, root);
+}
+
 export function mount(root) {
 	if (root.dataset.ready) return;
 	root.dataset.ready = '1';
 	const data = JSON.parse(root.dataset.goiY);
+	root.querySelectorAll('button[data-a="moi"]').forEach((b) => (b.disabled = false));
+	// phần dựng sẵn (người chưa lưu gì), để trả lại khi dữ liệu bị xóa rồi quay lại trang
+	const dungSan = root.innerHTML;
 	const ve = () => {
 		const html = dungGoiY(data, docTienDo(), homNay());
-		if (!html) return false;
-		root.innerHTML = html;
-		root.classList.add('oz-goi-y--rieng');
-		return true;
+		if (html) {
+			root.innerHTML = html;
+			root.classList.add('oz-goi-y--rieng');
+		} else if (root.classList.contains('oz-goi-y--rieng')) {
+			root.innerHTML = dungSan;
+			root.classList.remove('oz-goi-y--rieng');
+		}
+		duaLen(root, !!html);
+		return !!html;
 	};
 	root.addEventListener('click', (e) => {
 		const b = e.target.closest('button[data-a="moi"]');
@@ -85,13 +115,7 @@ export function mount(root) {
 		root.setAttribute('tabindex', '-1');
 		root.focus({ preventScroll: true });
 	});
-	root.querySelectorAll('button[data-a="moi"]').forEach((b) => (b.disabled = false));
 	// quay lại trang bằng nút Back (bfcache) sau khi tập ở trang khác: đọc lại
 	addEventListener('pageshow', (e) => e.persisted && ve());
-	if (!ve()) return;
-	// Trang chủ: đưa mục này (tiêu đề và ô) lên trước mục các lối vào ("Bạn đang ở đâu?"), như homeOrder() cũ
-	const tieuDe = tieuDeTruoc(root);
-	const loiVao = document.querySelector('.oz-loi-vao');
-	const tieuDeLoiVao = loiVao && tieuDeTruoc(loiVao);
-	if (tieuDe && tieuDeLoiVao && root.compareDocumentPosition(tieuDeLoiVao) & Node.DOCUMENT_POSITION_PRECEDING) tieuDeLoiVao.before(tieuDe, root);
+	ve();
 }

@@ -223,7 +223,8 @@ test('chấm và lưu như progress.js cũ: kỹ năng style chỉ tính lần t
 	w.OZProgress.skill('style', true);
 	w.OZProgress.record('styles', 1);
 	w.OZProgress.skill('texture', false);
-	assert.deepEqual(data, JSON.parse(kho2.get('opus-zero:v1')));
+	// site mới ghi thêm trường phiên bản `v` (M3), site cũ không có: so phần còn lại
+	assert.deepEqual({ ...data, v: undefined }, { ...JSON.parse(kho2.get('opus-zero:v1')), v: undefined });
 });
 
 test('thứ tự các đoạn: mỗi vòng đủ mười đoạn, hết vòng thì trộn lại', () => {

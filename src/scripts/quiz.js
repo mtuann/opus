@@ -2,20 +2,24 @@
 // sẵn bằng HTML lúc build (src/plugins/thanh-phan.mjs); ở đây biến chúng thành nút bấm, trộn thứ tự lựa chọn, báo đúng
 // sai, và ghi bài là "đã học" khi làm hết (cùng chỗ lưu với site cũ: store.lessons, theo đường dẫn trang). Ở bài nhạc lý
 // (data-bai-ke), dòng kết dẫn tới bài nhạc lý kế tiếp, chung với trang chủ, kế hoạch tập và mục lục (bai-ke.js).
-import { baiDaXong, baiKe, soCuaBai } from './bai-ke.js';
+import { BAI_NHAC_LY, baiDaXong, baiKe, soCuaBai } from './bai-ke.js';
 import { esc, lienKet } from './lien-ket.js';
 import { ghiNgay, homNay, layKho, datKho } from './tien-do.js';
 
 /**
  * Câu dẫn tới bài nhạc lý kế (hàm thuần, để kiểm thử): `ke` là { goc, co } của data-bai-ke, `lessons` store.lessons,
- * `xepLop` store.placement. Đã xong mọi bài thì câu chúc mừng; không phải bài nhạc lý (không có `ke`) thì chuỗi rỗng.
+ * `xepLop` store.placement, `hienTai` id của bài đang xem. Đã xong mọi bài thì câu chúc mừng; không phải bài nhạc lý (không
+ * có `ke`) thì chuỗi rỗng. Bài kế đứng trước bài đang xem (theo thứ tự gợi ý) thì ghi "Bài còn dở", để không đọc như
+ * nhảy lùi.
  */
-export function cauBaiKe(ke, lessons, xepLop) {
+export function cauBaiKe(ke, lessons, xepLop, hienTai) {
 	if (!ke || typeof ke.goc !== 'string') return '';
 	const b = baiKe(baiDaXong(lessons), xepLop);
 	if (!b) return ' Bạn đã làm xong câu hỏi của mọi bài nhạc lý.';
 	const [id, ten] = b;
-	return ` Bài tiếp theo: ${lienKet(ke.goc + id + '/', `bài ${soCuaBai(id)}: ${esc(ten)}`, Array.isArray(ke.co) && ke.co.includes(id))}.`;
+	const viTri = (k) => BAI_NHAC_LY.findIndex(([x]) => x === k);
+	const conDo = hienTai && viTri(hienTai) > viTri(id);
+	return ` ${conDo ? 'Bài còn dở' : 'Bài tiếp theo'}: ${lienKet(ke.goc + id + '/', `bài ${soCuaBai(id)}: ${esc(ten)}`, Array.isArray(ke.co) && ke.co.includes(id))}.`;
 }
 
 /** Khóa bài theo đường dẫn, luôn có / ở cuối (như site cũ). */
@@ -43,7 +47,7 @@ export function mount(root) {
 	const capNhatDau = () => {
 		const bai = layKho('lessons', {});
 		const xong = bai[khoa] ?? bai[khoaCu];
-		dau.innerHTML = `<strong>Kiểm tra nhanh</strong> <span class="oz-stats">${qs.length} câu${xong ? ', đã hoàn thành ngày ' + xong : ''}</span>`;
+		dau.innerHTML = `<strong>Kiểm tra nhanh</strong> <span class="oz-stats">${qs.length} câu${xong ? ', đã hoàn thành ngày ' + esc(xong) : ''}</span>`;
 	};
 	let daXong = 0;
 	let dungNgay = 0;
@@ -102,7 +106,7 @@ export function mount(root) {
 		ketQua.innerHTML =
 			`Hoàn thành! Đúng ngay lần đầu ${dungNgay}/${qs.length} câu.` +
 			(dungNgay === qs.length ? ' Bạn đã sẵn sàng cho bài tiếp theo.' : ' Nên đọc lại các phần còn sai trước khi sang bài mới.') +
-			cauBaiKe(root.dataset.baiKe ? JSON.parse(root.dataset.baiKe) : null, bai, layKho('placement', null));
+			cauBaiKe(root.dataset.baiKe ? JSON.parse(root.dataset.baiKe) : null, bai, layKho('placement', null), /nhac-ly\/([^/]+)\/$/.exec(khoa)?.[1]);
 		ghiNgay('quizzes', 1);
 		capNhatDau();
 	}

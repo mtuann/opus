@@ -179,7 +179,8 @@ test('lưu như site cũ: store.blind, store.blindLog, kỹ năng style, days[ng
 	P.setStore('blindLog', log);
 	P.record('styles', 1);
 	const cuData = JSON.parse(kho2.get('opus-zero:v1'));
-	assert.deepEqual(data, cuData);
+	// site mới ghi thêm trường phiên bản `v` (M3), site cũ không có: so phần còn lại
+	assert.deepEqual({ ...data, v: undefined }, { ...cuData, v: undefined });
 });
 
 test('bản build: trang Nghe mù có đủ hai công cụ, không còn ô "chưa chuyển"', (t) => {

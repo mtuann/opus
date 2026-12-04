@@ -102,6 +102,60 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 		}
 	});
 
+	// rà soát 12/2026, C12, C13: phần trang bị che là inert (Tab không ra khỏi khung), thoát thì tiêu điểm về nút "Giá nhạc";
+	// giữ màn hình sáng qua giu-sang.js (Wake Lock giả: đếm lần xin, lần nhả; xin lại khi trang hiện lại)
+	test(`${ten}: giá nhạc bằng bàn phím: Tab ở trong khung, Esc thoát và trả tiêu điểm; giữ màn hình sáng rồi nhả`, { skip: !KHUONG.length && khongCo('khuông nhạc') }, async () => {
+		const trinhDuyet = await loai.launch();
+		try {
+			const ctx = await nguCanh(trinhDuyet, ten, { w: 1280, h: 800 });
+			const p = await ctx.newPage();
+			await p.addInitScript(() => {
+				window.__ozKhoa = { xin: 0, nha: 0 };
+				const wl = {
+					request: async () => {
+						window.__ozKhoa.xin++;
+						const l = new EventTarget();
+						l.released = false;
+						l.release = async () => {
+							if (!l.released) window.__ozKhoa.nha++;
+							l.released = true;
+						};
+						return l;
+					},
+				};
+				Object.defineProperty(navigator, 'wakeLock', { value: wl, configurable: true });
+			});
+			await p.goto((await goc()) + KHUONG[0], { waitUntil: 'load' });
+			const khung = p.locator('figure.oz-abc').first();
+			await khung.scrollIntoViewIfNeeded();
+			await p.waitForFunction(() => document.querySelector('.abc-notation')?.dataset.rendered, null, { timeout: 20000 });
+			const nut = khung.locator('[data-k="stand"]');
+			await nut.focus();
+			await p.keyboard.press('Enter');
+			await p.waitForFunction(() => document.documentElement.classList.contains('oz-stand-open'));
+			await p.waitForFunction(() => window.__ozKhoa.xin === 1, null, { timeout: 5000 });
+			assert.equal(await p.evaluate(() => document.querySelector('.oz-abc.oz-stand')?.getAttribute('aria-modal')), 'true');
+			assert.ok(await p.evaluate(() => document.querySelector('header')?.closest('[inert]') && !document.querySelector('.oz-abc.oz-stand').closest('[inert]')), 'phần ngoài khung không inert');
+			// Tab, Shift+Tab nhiều lần: tiêu điểm luôn trong khung giá nhạc (hay ra ngoài trang, như thanh địa chỉ)
+			for (const phim of [...Array(12).fill('Tab'), ...Array(14).fill('Shift+Tab')]) {
+				await p.keyboard.press(phim);
+				const ngoai = await p.evaluate(() => {
+					const a = document.activeElement;
+					return a && a !== document.body && !a.closest('.oz-abc.oz-stand') ? a.outerHTML.slice(0, 80) : '';
+				});
+				assert.equal(ngoai, '', `tiêu điểm ra ngoài khung sau ${phim}`);
+			}
+			await p.keyboard.press('Escape');
+			await p.waitForFunction(() => !document.documentElement.classList.contains('oz-stand-open'));
+			assert.equal(await p.evaluate(() => document.activeElement?.dataset.k), 'stand', 'thoát thì tiêu điểm về nút Giá nhạc');
+			assert.equal(await p.evaluate(() => document.querySelectorAll('[inert]').length), 0, 'còn chỗ inert sau khi thoát');
+			assert.equal(await p.evaluate(() => window.__ozKhoa.nha), 1, 'thoát thì nhả khóa màn hình');
+			await ctx.close();
+		} finally {
+			await trinhDuyet.close();
+		}
+	});
+
 	// mọi trang mẫu có khuông nhạc (review D1.7: chỉ một trang thì WebKit lệch ở trang khác mà kiểm thử không thấy)
 	test(`${ten}: mở thẳng link #mục thì đích đứng đúng chỗ, ở 360 và 1280 px`, { skip: !KHUONG.length && khongCo('khuông nhạc') }, async () => {
 		const trinhDuyet = await loai.launch();

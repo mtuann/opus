@@ -4,7 +4,10 @@
 // cho từng dòng của bảng (ref: số giây trong bản thu gợi ý, null nếu chưa có); người học bật/tắt để tự so sánh.
 // Mốc lưu trong trình duyệt (src/scripts/tien-do.js), riêng cho từng bản thu, và xuất được ra Markdown.
 // Khác bản cũ: là module (mount), lưu qua tien-do.js, tìm bảng sau khối tiêu đề của Starlight, đọc được mốc lưu ở site cũ.
-// Ngoài mấy chỗ đó, mã, tên hàm và cách viết giữ như listen.js (khoảng 35 dòng khác) để dễ đối chiếu với bản cũ.
+// Ngoài mấy chỗ đó, mã, tên hàm và cách viết giữ như listen.js để dễ đối chiếu với bản cũ. Rà soát 12/2026 (U10, M7)
+// đổi thêm: bố cục (bản thu gợi ý và trình phát ở đầu, phần dán link, file, xuất mốc thu gọn), cuộn trình phát vào màn
+// hình khi nạp, "Ghi mốc" tắt tới khi bản thu phát, tiêu điểm về nút mới sau khi ghi hay xóa mốc, mốc giữ trong bộ nhớ.
+// Phép thử trên trình duyệt: tests/trinh-duyet/kiem-nghe.mjs.
 import { datKho, layKho } from "./tien-do.js";
 let apiPromise = null;
 
@@ -149,8 +152,10 @@ export function mount(root) {
   const store = function () { return layKho("listen", {}); };
   /* Site cũ ở /opus-zero/ lưu mốc theo đường dẫn cũ: vẫn đọc được (cùng tên miền nên dữ liệu còn đó) */
   const keyCu = key.replace(/^\/opus\//, "/opus-zero/");
-  const mine = function () { return store()[key] || store()[keyCu] || { url: "", marks: {} }; };
-  const save = function (v) { const all = store(); all[key] = v; datKho("listen", all); };
+  /* Mốc giữ trong bộ nhớ (rà soát 12/2026, M7): chỉ đọc kho một lần, ghi kho khi đổi; vòng 400 ms không đọc lại kho */
+  let nho = null;
+  const mine = function () { return nho || (nho = store()[key] || store()[keyCu] || { url: "", marks: {} }); };
+  const save = function (v) { nho = v; const all = store(); all[key] = v; datKho("listen", all); };
   const def = readRec(root);
   const khac = def ? readKhac(root) : [];
   const ref = def ? def.ref : [];
@@ -168,30 +173,56 @@ export function mount(root) {
   }
   let showRef = hasRef && refPref();
 
+  /* Bố cục (rà soát 12/2026, U10): bản thu gợi ý và nút nghe lên đầu, trình phát và lời báo ngay dưới; link, file trên
+     máy, xuất mốc thu gọn trong <details>. Không có bản thu phát được trên trang thì phần ấy mở sẵn. */
+  const coPhat = !!def && !def.linkOnly;
+  const nhap = '<div class="oz-row"><input type="url" class="oz-input" placeholder="Link YouTube hoặc link file .mp3, .ogg" aria-label="Link bản thu: YouTube hoặc file âm thanh">' +
+    '<button class="oz-btn' + (def ? "" : " oz-btn--primary") + '" data-act="load">Tải bản thu</button>' +
+    '<button class="oz-btn" data-act="file">Chọn file trên máy</button>' +
+    '<input type="file" accept="audio/*" hidden aria-label="Chọn file âm thanh trên máy"></div>' +
+    '<div class="oz-row"><button class="oz-btn" data-act="export">Xuất mốc ra Markdown</button></div>';
+  const them = '<details class="oz-nghe-them"' + (coPhat ? "" : " open") + "><summary>" +
+    (coPhat ? "Nghe bản thu khác: dán link, chọn file trên máy, xuất mốc" : "Dán link, chọn file trên máy, xuất mốc") + "</summary>" +
+    (coPhat ? '<p class="oz-stats">Dán link YouTube hoặc link tới một file âm thanh (.mp3, .ogg…), hoặc chọn một file trên máy bạn. Mốc của mỗi bản thu được lưu riêng.</p>' : "") +
+    nhap + "</details>";
+  const phat = '<div class="oz-nghe-phat"><div class="oz-video" hidden><div class="oz-yt"></div></div>' +
+    '<audio class="oz-audio" controls preload="none" hidden></audio>' +
+    '<select class="oz-input oz-part" hidden aria-label="Chọn phần của bản thu"></select>' +
+    '<div class="oz-feedback" aria-live="polite"></div></div>';
+  const huongDan = '<p class="oz-stats">Bấm phát ▶, rồi bấm <strong>Ghi mốc</strong> trong bảng bên dưới mỗi khi nghe thấy sự kiện tương ứng (nút bật khi bản thu đã phát). Mốc được lưu trên máy bạn, riêng cho từng bản thu; bấm vào mốc để tua đến đó.</p>';
   root.innerHTML =
-    '<p class="oz-stats">Nghe một bản thu: dán link YouTube hoặc link tới một file âm thanh (.mp3, .ogg…), hoặc chọn một file trên máy bạn. Rồi bấm <strong>Ghi mốc</strong> trong bảng bên dưới mỗi khi nghe thấy sự kiện tương ứng. Mốc được lưu trên máy bạn, riêng cho từng bản thu; bấm vào mốc để tua đến đó.</p>' +
-    (def ? '<p class="oz-stats oz-rec">Bản thu gợi ý: ' + credit(def) + ". " +
-      (def.linkOnly ? openLinks(def.parts) + " Trang này chỉ dẫn link, không phát bản thu này; mốc tham khảo tính theo file ở link.</p>" :
-        '<button class="oz-btn" data-act="default">Nghe bản này</button></p>') : "") +
+    (def ? '<p class="oz-stats oz-rec">Bản thu gợi ý: ' + credit(def) + "." +
+      (def.linkOnly ? " " + openLinks(def.parts) + " Trang này chỉ dẫn link, không phát bản thu này; mốc tham khảo tính theo file ở link.</p>" :
+        '</p><div class="oz-row"><button class="oz-btn oz-btn--primary" data-act="default">Nghe bản này</button></div>') :
+      '<p class="oz-stats">Trang này chưa có bản thu gợi ý. Tìm một bản thu của tác phẩm trên YouTube rồi dán link vào ô dưới đây, dán link tới một file âm thanh (.mp3, .ogg…), hoặc chọn một file trên máy bạn.</p>') +
+    (coPhat ? phat : them + phat) +
     khac.map(function (r, i) { return '<p class="oz-stats oz-rec oz-rec-khac">Bản thu khác: ' + credit(r) + '. <button class="oz-btn" data-act="khac" data-i="' + i + '" aria-label="Nghe bản thu của ' + esc(r.by || "nghệ sĩ khác") + (r.note ? ", " + esc(r.note) : "") + '">Nghe bản này</button></p>'; }).join("") +
     (hasRef ? '<div class="oz-ref-row"><label class="oz-ref-toggle"><input type="checkbox" class="oz-ref-on"> Hiện mốc tham khảo trong bảng</label>' +
       '<p class="oz-stats oz-ref-sum" aria-live="polite"></p></div>' : "") +
-    '<div class="oz-row"><input type="url" class="oz-input" placeholder="Link YouTube hoặc link file .mp3, .ogg" aria-label="Link bản thu: YouTube hoặc file âm thanh">' +
-    '<button class="oz-btn oz-btn--primary" data-act="load">Tải bản thu</button>' +
-    '<button class="oz-btn" data-act="file">Chọn file trên máy</button>' +
-    '<input type="file" accept="audio/*" hidden aria-label="Chọn file âm thanh trên máy">' +
-    '<button class="oz-btn" data-act="export">Xuất mốc ra Markdown</button></div>' +
-    '<div class="oz-video" hidden><div class="oz-yt"></div></div>' +
-    '<audio class="oz-audio" controls preload="none" hidden></audio>' +
-    '<select class="oz-input oz-part" hidden aria-label="Chọn phần của bản thu"></select>' +
-    '<div class="oz-feedback" aria-live="polite"></div>';
+    huongDan + (coPhat ? them : "");
   const input = root.querySelector('input[type="url"]'), fileIn = root.querySelector('input[type="file"]');
   const fb = root.querySelector(".oz-feedback"), box = root.querySelector(".oz-video"), audio = root.querySelector("audio"), sel = root.querySelector(".oz-part");
+  const vungPhat = root.querySelector(".oz-nghe-phat");
   let yt = null, player = null, objUrl = null, curSrc = "";
+  /* "Ghi mốc" chỉ bật khi bản thu đang dùng đã phát (trước đó mốc nào cũng là 0:00) */
+  let daPhat = false;
+  function batGhi(on) {
+    daPhat = on;
+    cells.forEach(function (c) { c.td.querySelectorAll(".oz-time-add").forEach(function (b) { datNutGhi(b); }); });
+  }
+  function datNutGhi(b) {
+    b.disabled = !daPhat;
+    b.title = daPhat ? "Ghi thời điểm đang nghe vào dòng này" : "Bấm phát bản thu trước";
+  }
+  /* Nạp xong: đưa trình phát và lời báo vào màn hình (nút nghe ở đầu khối, trình phát ngay dưới) */
+  function hienTrinhPhat() {
+    const em = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    vungPhat.scrollIntoView({ block: "nearest", behavior: em ? "auto" : "smooth" });
+  }
   const saved = mine().url || "";
   input.value = /^file:/.test(saved) || (def && saved === def.key) || khac.some(function (r) { return r.key === saved; }) ? "" : saved;
   const say = function (msg, cls) { fb.textContent = msg; fb.className = "oz-feedback" + (cls ? " " + cls : ""); };
-  const use = function (k) { const v = mine(); if (v.url !== k) { save(switchSource(v, k)); renderCells(); } };
+  const use = function (k) { batGhi(false); const v = mine(); if (v.url !== k) { save(switchSource(v, k)); renderCells(); } };
 
   const table = findTable(root);
   const cells = [];
@@ -203,7 +234,8 @@ export function mount(root) {
       cells.push({ i: i, td: td, tr: tr });
     });
   }
-  function renderCells() {
+  /* Dựng lại ô mốc. `focus` ({ i, lop }): sau khi ghi hay xóa mốc, đưa tiêu điểm về nút mới trong cùng ô (nút cũ đã mất) */
+  function renderCells(focus) {
     const v = mine(), marks = v.marks || {};
     const onDef = !!def && v.url === def.key;
     cells.forEach(function (c) {
@@ -214,14 +246,14 @@ export function mount(root) {
         t.addEventListener("click", function () { if (player) player.seek(marks[c.i]); else say("Tải bản thu trước (bản gợi ý, link hoặc file trên máy) để tua đến mốc."); });
         const x = document.createElement("button");
         x.className = "oz-btn oz-time-x"; x.textContent = "×"; x.title = "Xóa mốc"; x.setAttribute("aria-label", "Xóa mốc");
-        x.addEventListener("click", function () { const v = mine(); delete v.marks[c.i]; save(v); renderCells(); });
+        x.addEventListener("click", function () { const v = mine(); delete v.marks[c.i]; save(v); renderCells({ i: c.i, lop: "oz-time-add" }); });
         c.td.appendChild(t); c.td.appendChild(x);
       } else {
         const b = document.createElement("button");
-        b.className = "oz-btn oz-time-add"; b.textContent = "Ghi mốc";
+        b.className = "oz-btn oz-time-add"; b.textContent = "Ghi mốc"; datNutGhi(b);
         b.addEventListener("click", function () {
           if (!player) { say("Hãy chọn một bản thu trước: bản gợi ý, link YouTube, link file âm thanh hoặc file trên máy.", "bad"); return; }
-          const v = mine(); v.marks = v.marks || {}; v.marks[c.i] = Math.round(player.time()); save(v); renderCells();
+          const v = mine(); v.marks = v.marks || {}; v.marks[c.i] = Math.round(player.time()); save(v); renderCells({ i: c.i, lop: "oz-time" });
           say("Đã ghi mốc " + fmt(v.marks[c.i]) + ".", "ok");
         });
         c.td.appendChild(b);
@@ -260,6 +292,12 @@ export function mount(root) {
       }
     });
     refSummary(v, onDef);
+    if (focus) {
+      const c = cells.find(function (x) { return x.i === focus.i; });
+      const nut = c && (c.td.querySelector("." + focus.lop + ":not([disabled])") || c.td.querySelector("button:not([disabled])"));
+      if (nut) nut.focus();
+      else if (c) { c.td.tabIndex = -1; c.td.focus(); }
+    }
   }
   const refBox = root.querySelector(".oz-ref-on"), refSum = root.querySelector(".oz-ref-sum");
   function refSummary(v, onDef) {
@@ -303,6 +341,7 @@ export function mount(root) {
       cells.forEach(function (c) { c.tr.classList.toggle("oz-now", c.i === r); });
     }, 400);
   }
+  audio.addEventListener("playing", function () { if (!daPhat) batGhi(true); });
   function stopVideo() { box.hidden = true; sel.hidden = true; if (yt && yt.pauseVideo) { try { yt.pauseVideo(); } catch (e) { /* trình phát chưa sẵn sàng */ } } }
   function audioPlayer() {
     return { time: function () { return audio.currentTime || 0; },
@@ -359,13 +398,14 @@ export function mount(root) {
     loadApi().then(function () {
       box.hidden = false;
       const ready = function () { player = { time: function () { return yt.getCurrentTime ? yt.getCurrentTime() : 0; }, seek: function (t) { yt.seekTo(t, true); yt.playVideo(); } }; follow(); };
-      if (yt && yt.loadVideoById) { yt.loadVideoById(id); say(""); ready(); return; }
+      if (yt && yt.loadVideoById) { yt.loadVideoById(id); say(""); ready(); hienTrinhPhat(); return; }
       yt = new YT.Player(root.querySelector(".oz-yt"), {
         host: "https://www.youtube-nocookie.com",
         videoId: id, width: "100%", height: "100%",
         playerVars: { rel: 0, modestbranding: 1 },
-        events: { onReady: function () { say("Sẵn sàng. Bấm phát rồi “Ghi mốc” khi nghe thấy từng sự kiện. Dòng đang nghe sẽ được tô sáng theo các mốc đã ghi.", "ok"); ready(); } }
+        events: { onStateChange: function (e) { if (e.data === 1 && !daPhat) batGhi(true); }, onReady: function () { say("Sẵn sàng. Bấm phát rồi “Ghi mốc” khi nghe thấy từng sự kiện. Dòng đang nghe sẽ được tô sáng theo các mốc đã ghi.", "ok"); ready(); } }
       });
+      hienTrinhPhat();
     }).catch(function () { say("Không tải được trình phát YouTube. Kiểm tra kết nối mạng.", "bad"); });
   }
   function load() {
@@ -373,18 +413,20 @@ export function mount(root) {
     if (!id && !au) { say("Link chưa đúng. Hãy dán link YouTube (youtube.com/watch?v=… hoặc youtu.be/…) hoặc link trực tiếp tới một file âm thanh (.mp3, .ogg…).", "bad"); return; }
     use(raw); curSrc = raw;
     if (id) showYouTube(id);
-    else { showParts([{ mp3: au }]); say("Sẵn sàng. Bấm phát ▶ rồi “Ghi mốc” khi nghe thấy từng sự kiện.", "ok"); }
+    else { showParts([{ mp3: au }]); say("Sẵn sàng. Bấm phát ▶ rồi “Ghi mốc” khi nghe thấy từng sự kiện.", "ok"); hienTrinhPhat(); }
   }
   function loadDefault() {
     use(def.key); input.value = ""; curSrc = def.key;
     showParts(def.parts);
     say(def.parts.length > 1 ? "Đã tải bản thu gợi ý, gồm " + def.parts.length + " phần; hết phần này trình phát tự sang phần sau. Bấm phát ▶; mốc của bản này được lưu riêng." : "Đã tải bản thu gợi ý. Bấm phát ▶; mốc của bản này được lưu riêng.", "ok");
+    hienTrinhPhat();
   }
   function loadKhac(i) {
     const r = khac[i]; if (!r) return;
     use(r.key); input.value = ""; curSrc = r.key;
     showParts(r.parts);
     say("Đã tải " + (r.note || r.by || "bản thu") + ". Bấm phát ▶; mốc của bản này được lưu riêng" + (hasRef ? ", mốc tham khảo chỉ theo bản thu gợi ý" : "") + ".", "ok");
+    hienTrinhPhat();
   }
   fileIn.addEventListener("change", function () {
     const f = fileIn.files && fileIn.files[0]; if (!f) return;
@@ -396,6 +438,7 @@ export function mount(root) {
     audio.onended = null; audio.innerHTML = ""; audio.src = objUrl; audio.hidden = false; audio.load();
     player = audioPlayer(); follow();
     say("Đang dùng file “" + f.name + "” trên máy bạn; file không được gửi đi đâu. Mốc được lưu theo tên file, lần sau chọn lại đúng file này để dùng tiếp.", "ok");
+    hienTrinhPhat();
   });
   function exportMd() {
     const marks = mine().marks || {};
@@ -410,7 +453,7 @@ export function mount(root) {
     const u = mine().url || "";
     const src = /^file:/.test(u) ? "file trên máy (" + u.slice(5) + ")" : (u || "(chưa có link)");
     const md = "Bản thu: " + src + "\n\n| " + head.join(" | ") + " |\n|" + head.map(function () { return "---"; }).join("|") + "|\n" + rows.join("\n") + "\n";
-    const done = function () { say("Đã sao chép. Dán vào file .md của trang này để lưu vĩnh viễn.", "ok"); };
+    const done = function () { say("Đã sao chép bảng mốc dạng Markdown. Dán vào ghi chú của bạn để giữ lại, hay gửi cho người khác.", "ok"); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(done, function () { window.prompt("Sao chép đoạn sau:", md); });
     else window.prompt("Sao chép đoạn sau:", md);
   }

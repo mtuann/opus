@@ -64,6 +64,10 @@ test('câu hỏi cuối bài nhạc lý: data-bai-ke (thư mục, bài có trong
 	// bài kế chưa có trong bản build: "sắp có"
 	assert.match(cauBaiKe(ke, { '/opus/nhac-ly/03-truong-do/': 'x', '/opus/nhac-ly/04-nhip/': 'x' }, { start: 3 }), /^ Bài tiếp theo: <span class="oz-sap-co" data-href="\/opus\/nhac-ly\/05-dau-hoa\/"/);
 	assert.equal(cauBaiKe(null, {}, null), '');
+	// xong bài 10 khi bài 4 còn dở (bài kế đứng trước bài đang xem): "Bài còn dở", không đọc như nhảy lùi
+	const xongDen3 = { '/opus/nhac-ly/03-truong-do/': 'x', '/opus/nhac-ly/10-hop-am-ba/': 'x' };
+	assert.match(cauBaiKe(ke, xongDen3, { start: 3 }, '10-hop-am-ba'), /^ Bài còn dở: <a href="\/opus\/nhac-ly\/04-nhip\/">bài 4: /);
+	assert.match(cauBaiKe(ke, xongDen3, { start: 3 }, '03-truong-do'), /^ Bài tiếp theo: /);
 	const tatCa = Object.fromEntries(BAI_NHAC_LY.map(([k]) => [`/opus/nhac-ly/${k}/`, 'x']));
 	assert.equal(cauBaiKe(ke, tatCa, null), ' Bạn đã làm xong câu hỏi của mọi bài nhạc lý.');
 });

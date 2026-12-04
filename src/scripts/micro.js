@@ -5,6 +5,8 @@
 //   về "playback" như src/scripts/am-thanh.js đặt khi phát.
 // - Mỗi lúc chỉ một công cụ dùng micro (activeStop của tuner.js cũ): giuMicro(dung) tắt công cụ đang dùng trước.
 // - Rời trang (pagehide) thì đóng micro.
+// - Chỉ dò cao độ khi có công cụ nhận khung (ngheMicro). Công cụ chỉ cần luồng micro (thu âm) thì giuMoMicro: micro mở mà
+//   không phân tích, đỡ tốn pin (rà soát 12/2026, C12).
 // - Tắt khử vọng, lọc ồn, tự chỉnh âm lượng của trình duyệt: các bộ lọc ấy làm sai cao độ (như bản cũ).
 import { layNgCanh } from './am-thanh.js';
 
@@ -85,6 +87,18 @@ let dangMo = null;
 /** Tăng mỗi lần đóng: lần mở nào bắt đầu trước lần đóng gần nhất thì khi getUserMedia xong, đóng luồng ngay (bị hủy). */
 let lanDong = 0;
 const nghe = [];
+/** Công cụ giữ micro mở mà không cần khung cao độ (giuMoMicro). */
+const giu = new Set();
+
+/** Dò cao độ (mỗi 30 ms) chỉ khi micro mở và có công cụ nhận khung. */
+function capNhatNhip() {
+	if (phan && nghe.length) {
+		if (!hen) hen = setInterval(nhip, 30);
+	} else if (hen) {
+		clearInterval(hen);
+		hen = 0;
+	}
+}
 
 function nhip() {
 	if (!phan) return;
@@ -119,7 +133,7 @@ export function moMicro() {
 			phan.fftSize = 2048;
 			dem = new Float32Array(phan.fftSize);
 			c.createMediaStreamSource(s).connect(phan);
-			hen = setInterval(nhip, 30);
+			capNhatNhip();
 		},
 		(e) => {
 			if (lan === lanDong) dangMo = null;
@@ -146,14 +160,30 @@ export const dangMoMicro = () => !!luong;
 /** Luồng micro đang mở (MediaStream), hay null: công cụ thu âm (D7-L2) ghi luồng này bằng MediaRecorder. */
 export const luongMicro = () => luong;
 
-/** Nhận khung cao độ từ micro; trả về hàm thôi nhận (không còn ai nhận thì micro đóng). */
+/** Nhận khung cao độ từ micro; trả về hàm thôi nhận (không còn ai nhận hay giữ thì micro đóng). */
 export function ngheMicro(fn) {
 	nghe.push(fn);
+	capNhatNhip();
 	return () => {
 		const i = nghe.indexOf(fn);
 		if (i >= 0) nghe.splice(i, 1);
-		if (!nghe.length) dongMicro();
+		thoiNeuHet();
 	};
+}
+
+/** Giữ micro mở mà không dò cao độ (thu âm); trả về hàm thôi giữ (không còn ai nhận hay giữ thì micro đóng). */
+export function giuMoMicro() {
+	const k = {};
+	giu.add(k);
+	return () => {
+		giu.delete(k);
+		thoiNeuHet();
+	};
+}
+
+function thoiNeuHet() {
+	if (!nghe.length && !giu.size) dongMicro();
+	else capNhatNhip();
 }
 
 if (typeof addEventListener === 'function')

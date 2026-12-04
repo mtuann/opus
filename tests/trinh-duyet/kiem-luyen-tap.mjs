@@ -145,9 +145,9 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 				const r = await phim.boundingBox();
 				await phim.click({ position: { x: r.width / 2, y: r.height - 8 } });
 			}
-			assert.equal(await el.locator('.oz-chep-nhap').textContent(), 'Đã nhập 4/4: Đô – Rê – Mi – Đô');
+			assert.equal(await el.locator('.oz-chep-nhap').textContent(), 'Đã nhập 4/4: Đô4 – Rê4 – Mi4 – Đô4');
 			await el.locator('[data-act="kiem"]').click();
-			assert.match(await el.locator('.oz-feedback').textContent(), /^(Hoàn toàn chính xác! |Đúng \d\/4 nốt\. )✓ Đô/);
+			assert.match(await el.locator('.oz-feedback').textContent(), /^(Hoàn toàn chính xác! |Đúng \d\/4 nốt\. )✓ Đô4/);
 			assert.equal(await el.locator('.oz-chep-hinh svg.oz-ss').count(), 1);
 			assert.equal((await kho(p)).store.skills.dictation.n, 1);
 			assert.deepEqual(loi, []);
@@ -320,6 +320,19 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			const ctx = await nguCanh(trinhDuyet, ten, { w: 1280, h: 800, camUng: false, toi: false });
 			const { p, el, loi } = await moTrang(ctx, 'luyen-tap/choi-theo/', '.oz-choi-theo', { micro: true });
 			if (!(await coAm(p))) return t.skip('trình duyệt không có Web Audio');
+			// Wake Lock giả (rà soát 12/2026, C12): chơi theo giữ màn hình sáng tới khi chấm xong
+			await p.evaluate(() => {
+				window.__ozKhoa = { xin: 0, nha: 0 };
+				const wl = {
+					request: async () => {
+						window.__ozKhoa.xin++;
+						const l = new EventTarget();
+						l.release = async () => void window.__ozKhoa.nha++;
+						return l;
+					},
+				};
+				Object.defineProperty(navigator, 'wakeLock', { value: wl, configurable: true });
+			});
 			await p.waitForFunction(() => document.querySelector('.oz-choi-theo-khuong svg'), null, { timeout: 15000 });
 			await el.locator('[data-k="bai"]').selectOption('scale');
 			assert.equal(await el.locator('.oz-choi-theo-midi').isHidden(), true);
@@ -329,7 +342,9 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			await p.evaluate(() => (window.__ozTanSo = 0));
 			await el.locator('[data-act="bat-dau"]').click();
 			await p.waitForFunction(() => document.querySelector('.oz-choi-theo .oz-feedback').textContent === '1 – 2 – 3 – 4… chơi!', null, { timeout: 8000 });
+			await p.waitForFunction(() => window.__ozKhoa.xin === 1, null, { timeout: 5000 });
 			await el.locator('[data-act="dung"]').click();
+			await p.waitForFunction(() => window.__ozKhoa.nha === 1, null, { timeout: 5000 });
 			assert.match(await el.locator('.oz-feedback').textContent(), /^Đúng 0\/8 nốt \(0%\)\. Site nghe được rất ít/);
 			assert.equal(await el.locator('.oz-kq-thieu').count(), 8);
 			assert.equal(await el.locator('.oz-choi-theo-kq svg.oz-ss').count(), 1);

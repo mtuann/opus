@@ -67,7 +67,42 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			const chu = await o.innerText();
 			assert.match(chu, /Chặng của bạn: 1\. /);
 			assert.match(chu, /Buổi tập hôm nay/);
+			// ô lên trước các lối vào ngay khi bấm
+			const truocLoiVao = () => !!(document.querySelector('.oz-goi-y').compareDocumentPosition(document.querySelector('.oz-loi-vao')) & Node.DOCUMENT_POSITION_FOLLOWING);
+			if (await p.locator('.oz-loi-vao').count()) assert.equal(await p.evaluate(truocLoiVao), true, 'ô lên trước các lối vào');
+			// dữ liệu bị xóa rồi quay lại trang (bfcache): ô về phần dựng sẵn, về chỗ cũ
+			await p.evaluate(() => {
+				localStorage.removeItem('opus-zero:v1');
+				dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+			});
+			assert.match(await o.innerText(), /Mới bắt đầu\? Theo Hai tuần đầu tiên/);
+			assert.equal(await o.evaluate((el) => el.classList.contains('oz-goi-y--rieng')), false);
+			assert.ok(await o.getByRole('button', { name: 'Tôi mới bắt đầu' }).isEnabled());
+			if (await p.locator('.oz-loi-vao').count()) assert.equal(await p.evaluate(truocLoiVao), false, 'ô về sau các lối vào');
 			assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'không tràn ngang');
+			assert.deepEqual(loi, []);
+			await ctx.close();
+		} finally {
+			await b.close();
+		}
+	});
+
+	test(`${ten}: U1 và M3: ô dựng lại (bấm "Tôi mới bắt đầu") vẫn có đúng một dòng nhắc sao lưu`, { skip: boTrangChu }, async () => {
+		const b = await loai.launch();
+		try {
+			const ctx = await nguCanh(b, ten, DIEN_THOAI);
+			const p0 = await ctx.newPage();
+			await p0.goto((await goc()) + '404.html');
+			const cu = await ngay(p0, 30);
+			await p0.close();
+			// chỉ có ngày tập từ 30 ngày trước, chưa sao lưu, chưa có chặng: ô riêng có nút "Tôi mới bắt đầu" và dòng nhắc
+			const { p, loi } = await moi(ctx, { days: { [cu]: { piano: 1 } }, store: {} });
+			const o = await moGoiY(p);
+			await p.waitForFunction(() => document.querySelector('.oz-goi-y')?.dataset.nhacSaoLuu && document.querySelector('.oz-goi-y .oz-nhac-sao-luu'), null, { timeout: 20000 });
+			assert.equal(await o.locator('.oz-nhac-sao-luu').count(), 1);
+			await o.getByRole('button', { name: 'Tôi mới bắt đầu' }).tap();
+			await p.waitForFunction(() => /Chặng của bạn: 1\./.test(document.querySelector('.oz-goi-y').textContent) && document.querySelector('.oz-goi-y .oz-nhac-sao-luu'), null, { timeout: 5000 });
+			assert.equal(await o.locator('.oz-nhac-sao-luu').count(), 1, 'đúng một dòng nhắc sau khi ô dựng lại');
 			assert.deepEqual(loi, []);
 			await ctx.close();
 		} finally {
@@ -174,20 +209,29 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 			const [dinh, cao] = await dai.evaluate((el) => [el.getBoundingClientRect().bottom, innerHeight]);
 			assert.ok(Math.abs(dinh - cao) <= 1, `dải dính đáy màn hình (đáy dải ${dinh}, màn hình ${cao})`);
 			assert.equal(await o.locator('.oz-viec-chu').evaluate((el) => getComputedStyle(el).textDecorationLine), 'none', 'không gạch ngang');
+			// "Xem kết quả": ô kết quả không nằm dưới thanh trên của Starlight
+			await dai.getByRole('link', { name: 'Xem kết quả' }).tap();
+			await p.waitForFunction(() => location.hash === '#ket-qua-chang');
+			await p.waitForFunction(() => {
+				const nav = document.querySelector('header.header')?.getBoundingClientRect().bottom ?? 0;
+				const t = document.querySelector('#ket-qua-chang').getBoundingClientRect().top;
+				return t >= nav - 1 && t < innerHeight;
+			}, null, { timeout: 5000 });
 			// phần 2: trả lời hết (luôn chọn "Tôi chưa biết"), tải lại: vẫn thấy kết quả và nút Làm lại
-			const tong = await p.evaluate(() => JSON.parse(document.querySelector('.oz-placement').dataset.placement).bai.reduce((s, x) => s + x.cau.length, 0));
+			const soCau = await p.evaluate(() => JSON.parse(document.querySelector('.oz-placement').dataset.placement).bai.map((x) => x.cau.length));
+			const tong = soCau.reduce((s, x) => s + x, 0);
 			for (let i = 0; i < tong; i++) await p.locator('.oz-placement .oz-pl-than button', { hasText: 'Tôi chưa biết' }).click();
 			await p.waitForFunction(() => document.querySelector('.oz-placement .oz-pl-dau').textContent === 'Kết quả');
 			const luu = (await kho(p)).store.placement;
 			assert.equal(luu.start, 1);
-			assert.equal(luu.ket_qua.length, tong / 2);
-			assert.ok(luu.ket_qua.every((x) => x.dung === 0 && x.tong === 2));
+			assert.equal(luu.ket_qua.length, soCau.length);
+			assert.deepEqual(luu.ket_qua.map((x) => [x.dung, x.tong]), soCau.map((n) => [0, n]));
 			await p.reload({ waitUntil: 'load' });
 			await p.locator('.oz-placement').scrollIntoViewIfNeeded();
 			await p.waitForFunction(() => /^Kết quả lần trước/.test(document.querySelector('.oz-placement .oz-pl-dau')?.textContent ?? ''), null, { timeout: 20000 });
 			const pl = p.locator('.oz-placement');
 			assert.doesNotMatch(await pl.innerText(), /Câu 1\//);
-			assert.equal(await pl.locator('tbody tr').count(), tong / 2);
+			assert.equal(await pl.locator('tbody tr').count(), soCau.length);
 			assert.match(await pl.innerText(), /Gợi ý: bắt đầu từ bài 1/);
 			await pl.getByRole('button', { name: 'Làm lại' }).click();
 			assert.match(await pl.locator('.oz-pl-dau').innerText(), /^Câu 1\//);

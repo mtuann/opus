@@ -2,29 +2,108 @@
 // (../opus-zero/docs/assets/js/progress.js), để site mới đọc được dữ liệu đã lưu: cùng tên miền mtuann.github.io.
 // Đợt 7 chuyển đủ các phần còn lại (nhật ký, kế hoạch, sao lưu). Dữ liệu chỉ nằm trên máy người học.
 export const KHOA = 'opus-zero:v1';
+/** Chỗ giữ bản dữ liệu hỏng (JSON không đọc được), chép sang trước khi lần ghi sau đè mất (M3 của ra-soat-2026-12). */
+export const KHOA_HONG = 'opus-zero:v1:hong';
+/** Đã xin trình duyệt lưu bền (navigator.storage.persist) chưa: chỉ xin một lần, ở lần lưu đầu tiên. */
+export const KHOA_LUU_BEN = 'opus-zero:luu-ben';
+/**
+ * Phiên bản định dạng, ghi ở trường `v` mỗi lần ghi. Không có `v`: dữ liệu của site cũ hay của site mới trước 12/2026, cùng
+ * định dạng với phiên bản 1, nên đọc như nhau. Bản mới hơn (số lớn hơn, do trang mở sau một lần đăng ghi) thì giữ nguyên số.
+ */
+export const PHIEN_BAN = 1;
 
 export function homNay() {
 	const d = new Date();
 	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function doc() {
+const laDoiTuong = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+/** Dữ liệu hỏng mà không chép được sang KHOA_HONG: không ghi gì nữa trong lần mở trang này, để khỏi đè mất bản gốc. */
+let chanGhi = false;
+
+/**
+ * Chuỗi đã lưu thành dữ liệu (hàm thuần, để kiểm thử): { data, hong }. Rỗng thì dữ liệu mới; JSON hỏng, hay không phải
+ * { days: {…} }, thì `hong` (dữ liệu mới, bản gốc cần giữ lại trước khi ghi).
+ */
+export function docChuoi(chu) {
+	if (chu === null || chu === undefined || chu === '' || chu === 'null') return { data: { days: {} }, hong: false };
 	try {
-		const data = JSON.parse(localStorage.getItem(KHOA) || 'null');
-		if (data && typeof data === 'object' && data.days) return data;
+		const data = JSON.parse(chu);
+		if (laDoiTuong(data) && laDoiTuong(data.days)) return { data, hong: false };
 	} catch {
-		// localStorage bị chặn hay dữ liệu hỏng: coi như chưa có gì
+		// JSON hỏng: như dưới
 	}
-	return { days: {} };
+	return { data: { days: {} }, hong: true };
+}
+
+function doc() {
+	let chu;
+	try {
+		chu = localStorage.getItem(KHOA);
+	} catch {
+		// localStorage bị chặn: coi như chưa có gì (ghi cũng sẽ hỏng và được báo)
+		return { days: {} };
+	}
+	const { data, hong } = docChuoi(chu);
+	if (hong) {
+		// giữ bản hỏng đầu tiên: bản hỏng sau (nếu có) thường là hệ quả của bản đầu
+		try {
+			if (localStorage.getItem(KHOA_HONG) === null) localStorage.setItem(KHOA_HONG, chu);
+		} catch {
+			chanGhi = true;
+		}
+	}
+	return data;
+}
+
+let daBaoHong = false;
+/** Ghi hỏng (bộ nhớ đầy, trình duyệt chặn): báo một lần trong mỗi lần mở trang, bằng một dải ở cuối màn hình. */
+function baoGhiHong() {
+	if (daBaoHong || typeof document === 'undefined') return;
+	daBaoHong = true;
+	document.dispatchEvent(new CustomEvent('oz:ghi-hong'));
+	const d = document.createElement('div');
+	d.className = 'oz-ghi-hong';
+	d.setAttribute('role', 'alert');
+	d.setAttribute('data-pagefind-ignore', '');
+	const p = document.createElement('p');
+	p.textContent = chanGhi
+		? 'Dữ liệu học đã lưu trên máy này bị hỏng và không giữ lại được bản gốc, nên site tạm ngừng ghi để khỏi đè mất. Hãy giải phóng bộ nhớ trình duyệt rồi tải lại trang.'
+		: 'Không lưu được tiến độ học: bộ nhớ trình duyệt đã đầy, hay trình duyệt chặn lưu (chế độ riêng tư). Kết quả lần này có thể mất khi đóng trang.';
+	const nut = document.createElement('button');
+	nut.type = 'button';
+	nut.className = 'oz-btn';
+	nut.textContent = 'Đóng';
+	nut.addEventListener('click', () => d.remove());
+	d.append(p, nut);
+	document.body.append(d);
+}
+
+/** Xin trình duyệt giữ dữ liệu của site lâu dài (không tự xóa khi thiếu chỗ), một lần, sau lần ghi đầu tiên. */
+function xinLuuBen() {
+	try {
+		if (localStorage.getItem(KHOA_LUU_BEN) || typeof navigator === 'undefined' || !navigator.storage?.persist) return;
+		localStorage.setItem(KHOA_LUU_BEN, homNay());
+		navigator.storage.persisted().then((da) => da || navigator.storage.persist()).catch(() => {});
+	} catch {
+		// không có localStorage hay StorageManager: bỏ qua
+	}
 }
 
 function ghi(data) {
-	try {
-		localStorage.setItem(KHOA, JSON.stringify(data));
-		return true;
-	} catch {
+	if (chanGhi) {
+		baoGhiHong();
 		return false;
 	}
+	if (!(data.v >= PHIEN_BAN)) data.v = PHIEN_BAN;
+	try {
+		localStorage.setItem(KHOA, JSON.stringify(data));
+	} catch {
+		baoGhiHong();
+		return false;
+	}
+	xinLuuBen();
+	return true;
 }
 
 const bao = () => document.dispatchEvent(new CustomEvent('oz:progress'));

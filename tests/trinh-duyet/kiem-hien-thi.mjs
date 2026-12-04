@@ -1,9 +1,11 @@
 // Hiển thị trên ba trình duyệt, ba cỡ màn hình (AGENTS.md, mục Giao diện): không tràn ngang, không lỗi JavaScript hay lỗi
 // ghi ra console, không file nào tải hỏng, mọi khối khởi tạo được (khuông vẽ xong, câu hỏi có nút, khối nghe dựng xong),
-// các con của một hàng không lệch nhau; trên màn hình cảm ứng, vùng bấm từ 44 px.
+// các con của một hàng không lệch nhau; trên màn hình cảm ứng, vùng bấm từ 44 px. Bảng ở 360 px đọc được (cuối file).
+import fs from 'node:fs';
+import path from 'node:path';
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CO, TRANG, TRINH_DUYET, cuonHet, dongMayChu, goc, nguCanh, tenTrang } from './chung.mjs';
+import { CO, DIST, TRANG, TRANG_NHE, TRINH_DUYET, cuonHet, dongMayChu, goc, nguCanh, tenTrang } from './chung.mjs';
 
 after(dongMayChu);
 
@@ -79,7 +81,7 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 		try {
 			for (const co of CO) {
 				const ctx = await nguCanh(trinhDuyet, ten, co);
-				for (const trang of TRANG) {
+				for (const trang of TRANG_NHE) {
 					await t.test(`${co.ten}: ${tenTrang(trang)}`, async () => {
 						const p = await ctx.newPage();
 						const loi = [];
@@ -105,6 +107,84 @@ for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
 								.map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join('.')}`),
 						);
 						assert.deepEqual(oTrong, [], 'ô trống ở thanh trên');
+						await p.close();
+					});
+				}
+				await ctx.close();
+			}
+		} finally {
+			await trinhDuyet.close();
+		}
+	});
+}
+
+/**
+ * Bảng ở 360 px (U5 của plans/ben-vung/ra-soat-2026-12.md; src/plugins/bang-hep.mjs): không ô nào hẹp mà mỗi từ một
+ * dòng (ô từ 3 từ, rộng dưới 120 px, số dòng bằng số từ); bảng thẻ (oz-bang-the) không cuộn ngang, mọi ô nằm trong khung,
+ * ô có chữ thì có nhãn tên cột. Ở 1280 px bảng thẻ vẫn là bảng. Trang: các trang U5 đã đo (có trong bản build) và trang mẫu
+ * có bảng.
+ */
+const TRANG_BANG = [
+	...new Set([
+		...['nhac-ly/10-hop-am-ba/', 'piano/tac-pham/fur-elise/', 'piano/hai-tuan-dau/', 'piano/tac-pham-theo-cap/', 'nghe-nhac/beethoven-5/'].filter((t) =>
+			fs.existsSync(path.join(DIST, t, 'index.html')),
+		),
+		...TRANG.filter((t) => !t.endsWith('.html') && fs.readFileSync(path.join(DIST, t, 'index.html'), 'utf8').includes('<table')),
+	]),
+];
+/** Hai bảng U5 nêu tên: phải thành thẻ ở 360 px. */
+const BANG_U5 = { 'nhac-ly/10-hop-am-ba/': 'Cấu tạo (từ dưới lên)', 'piano/tac-pham/fur-elise/': 'Vì sao khó' };
+
+const doBang = () =>
+	[...document.querySelectorAll('.sl-markdown-content table')]
+		.filter((b) => b.getClientRects().length)
+		.map((b) => {
+			const ten = b.querySelector('tr')?.textContent.trim().replace(/\s+/g, ' ').slice(0, 40);
+			const tuMotDong = [...b.querySelectorAll('td, th')]
+				.filter((c) => {
+					const w = c.getBoundingClientRect().width;
+					if (w < 2 || w >= 120) return false; // < 2: hàng tiêu đề ẩn của bảng thẻ
+					const tu = c.textContent.trim().split(/\s+/).filter(Boolean);
+					if (tu.length < 3) return false;
+					const r = document.createRange();
+					r.selectNodeContents(c);
+					return new Set([...r.getClientRects()].filter((x) => x.width).map((x) => Math.round(x.top))).size >= tu.length;
+				})
+				.map((c) => c.textContent.trim().slice(0, 30));
+			const the = b.classList.contains('oz-bang-the');
+			const br = b.getBoundingClientRect();
+			const raNgoai = the ? [...b.querySelectorAll('tbody :is(td, th)')].filter((c) => c.getBoundingClientRect().right > br.right + 1).length : 0;
+			const thieuNhan = the
+				? [...b.querySelectorAll('tbody td')].filter((c) => c.textContent.trim() && !getComputedStyle(c, '::before').content.includes(c.dataset.nhan ?? '\u0000')).length
+				: 0;
+			return { ten, the, tuMotDong, cuon: the ? b.scrollWidth - b.clientWidth : 0, raNgoai, thieuNhan, oBang: getComputedStyle(b.querySelector('td') ?? b).display };
+		});
+
+for (const [ten, loai] of Object.entries(TRINH_DUYET)) {
+	test(`${ten}: bảng ở 360 px đọc được, ở 1280 px vẫn là bảng`, { skip: !TRANG_BANG.length && 'bản build không có trang có bảng' }, async (t) => {
+		const trinhDuyet = await loai.launch();
+		try {
+			for (const co of [CO[0], CO[2]]) {
+				const ctx = await nguCanh(trinhDuyet, ten, co);
+				for (const trang of TRANG_BANG) {
+					await t.test(`${co.ten}: ${tenTrang(trang)}`, async () => {
+						const p = await ctx.newPage();
+						await p.goto((await goc()) + trang, { waitUntil: 'load' });
+						await p.evaluate(() => document.fonts.ready);
+						const ds = await p.evaluate(doBang);
+						if (co.w > 480) {
+							for (const b of ds.filter((b) => b.the)) assert.equal(b.oBang, 'table-cell', `bảng thẻ "${b.ten}" ở ${co.ten} phải là bảng`);
+						} else {
+							for (const b of ds) {
+								assert.deepEqual(b.tuMotDong, [], `bảng "${b.ten}": ô mỗi từ một dòng`);
+								if (!b.the) continue;
+								assert.equal(b.oBang, 'block', `bảng thẻ "${b.ten}" ở 360 px phải xếp thành thẻ`);
+								assert.ok(b.cuon <= 1, `bảng thẻ "${b.ten}" cuộn ngang ${b.cuon} px`);
+								assert.equal(b.raNgoai, 0, `bảng thẻ "${b.ten}": ô ra ngoài khung`);
+								assert.equal(b.thieuNhan, 0, `bảng thẻ "${b.ten}": ô thiếu nhãn tên cột`);
+							}
+							if (BANG_U5[trang]) assert.ok(ds.some((b) => b.the && b.ten.includes(BANG_U5[trang])), `${trang}: bảng có cột "${BANG_U5[trang]}" phải thành thẻ`);
+						}
 						await p.close();
 					});
 				}

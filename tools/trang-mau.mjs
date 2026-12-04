@@ -4,10 +4,13 @@
 // ("nhac-ly/10-hop-am-ba/,piano/gam/"). OPUS_CHI_TRANG_DOI=1 (CI, nhánh chỉ đổi nội dung: tools/chon-phan-ci.mjs) thì bỏ
 // phần trang mẫu theo loại khối: chỉ trang chủ, trang 404, trang đã đổi, một trang cố định (KHOI_CO_DINH, để Lighthouse
 // luôn đo đủ ba trang dù nhánh không đổi trang nào) và OPUS_TRANG.
+// Trang đã đổi (M1, rà soát 12/2026): trang có file đổi so với mốc cộng trang mới khóa trong kiem-dinh/khoa.json (lên bản
+// thật mà file trang không đổi). Quá TOI_DA_TRANG_DOI thì phần vượt chỉ chạy bộ nhẹ (kiem-hien-thi, kiem-tro-nang: trangNhe),
+// tối đa TOI_DA_TRANG_NHE; còn lại in ra là bị bỏ: node tools/trang-mau.mjs [dist].
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const GOC = fileURLToPath(new URL('../', import.meta.url));
 
@@ -111,31 +114,87 @@ function tatCa(dist) {
 		.sort();
 }
 
+/** Trang trong src/content/docs/ (không ".md") thành trang mẫu: "index" thành "", "x/index" thành "x/", "x/y" thành "x/y/". */
+const thanhTrang = (t) => (t === 'index' ? '' : t.replace(/(^|\/)index$/, '') + '/').replace(/^\/$/, '');
+
 /**
- * Trang (trong src/content/docs/) nhánh đang làm đã thêm, sửa hay đổi tên/chuyển chỗ so với main; rỗng nếu đang ở main hay
- * không đọc được git. OPUS_NEN (commit): so với commit ấy thay cho main (deploy.yml: mốc là lần deploy đạt gần nhất).
+ * Mốc để so: OPUS_NEN (commit; deploy.yml: lần deploy đạt gần nhất), không thì merge-base của HEAD với main (hay
+ * origin/main). null khi không có mốc hay git hỏng. `git` chạy trong repo `goc`.
  */
-export function trangDaDoi(goc = GOC, env = process.env) {
-	const git = (...ts) => execFileSync('git', ['-C', goc, ...ts], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+function mocSoSanh(git, env) {
+	const nen = ['main', 'origin/main'].find((b) => {
+		try {
+			return git('rev-parse', '--verify', '--quiet', `${b}^{commit}`);
+		} catch {
+			return false;
+		}
+	});
 	try {
-		const nen = ['main', 'origin/main'].find((b) => {
-			try {
-				return git('rev-parse', '--verify', '--quiet', `${b}^{commit}`);
-			} catch {
-				return false;
-			}
-		});
-		const moc = env.OPUS_NEN ? git('rev-parse', '--verify', '--quiet', `${env.OPUS_NEN}^{commit}`) : nen && git('merge-base', 'HEAD', nen);
-		if (!moc) return [];
-		const doi = git('diff', '--name-only', '--diff-filter=AMR', moc, '--', 'src/content/docs');
-		return doi
-			.split('\n')
-			.map((f) => /^src\/content\/docs\/(.+)\.md$/.exec(f)?.[1])
-			.filter(Boolean)
-			.map((t) => (t === 'index' ? '' : t.replace(/(^|\/)index$/, '') + '/').replace(/^\/$/, ''));
+		return (env.OPUS_NEN ? git('rev-parse', '--verify', '--quiet', `${env.OPUS_NEN}^{commit}`) : nen && git('merge-base', 'HEAD', nen)) || null;
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * Trang mới khóa: khóa trong `trang` của kiem-dinh/khoa.json ở HEAD (cây làm việc) mà ở mốc chưa có (M1, rà soát 12/2026).
+ * Trang lần đầu lên bản thật nhờ khóa thì file trang có thể không đổi, nên git diff của src/content/docs không thấy.
+ * Ở mốc chưa có khoa.json thì mọi trang đã khóa đều mới. Trả trang dạng trang mẫu ("", "nhac-ly/x/"), theo thứ tự chữ cái.
+ */
+export function trangMoiKhoa(goc = GOC, env = process.env) {
+	const git = (...ts) => execFileSync('git', ['-C', goc, ...ts], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+	const moc = mocSoSanh(git, env);
+	if (!moc) return [];
+	const docKhoa = (s) => Object.keys(JSON.parse(s).trang ?? {});
+	let nay, cu;
+	try {
+		nay = docKhoa(fs.readFileSync(path.join(goc, 'kiem-dinh/khoa.json'), 'utf8'));
 	} catch {
 		return [];
 	}
+	try {
+		cu = new Set(docKhoa(git('show', `${moc}:kiem-dinh/khoa.json`)));
+	} catch {
+		cu = new Set(); // mốc chưa có khoa.json (hay file hỏng ở mốc): mọi trang đã khóa đều mới
+	}
+	return nay.filter((t) => !cu.has(t)).sort().map(thanhTrang);
+}
+
+/**
+ * Trang nhánh đang làm (hay lần deploy, với OPUS_NEN) đã đổi so với mốc: trang trong src/content/docs/ được thêm, sửa hay
+ * đổi tên/chuyển chỗ, rồi trang mới khóa (trangMoiKhoa), không trùng. Rỗng nếu đang ở main (không OPUS_NEN) hay không đọc
+ * được git.
+ */
+export function trangDaDoi(goc = GOC, env = process.env) {
+	const git = (...ts) => execFileSync('git', ['-C', goc, ...ts], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+	const moc = mocSoSanh(git, env);
+	if (!moc) return [];
+	let doi;
+	try {
+		doi = git('diff', '--name-only', '--diff-filter=AMR', moc, '--', 'src/content/docs')
+			.split('\n')
+			.map((f) => /^src\/content\/docs\/(.+)\.md$/.exec(f)?.[1])
+			.filter(Boolean)
+			.map(thanhTrang);
+	} catch {
+		return [];
+	}
+	return [...new Set([...doi, ...trangMoiKhoa(goc, env)])];
+}
+
+/**
+ * Trần của bộ nhẹ (kiem-hien-thi, kiem-tro-nang) cho trang đã đổi vượt TOI_DA_TRANG_DOI: mỗi trang chừng 10 s trên
+ * Chromium (ba cỡ màn hình và hai lần axe), 40 trang thêm chừng 7 phút vào job 30 phút của deploy.yml.
+ */
+export const TOI_DA_TRANG_NHE = 40;
+
+/**
+ * Chia trang đã đổi có trong bản build `dist`: `mau` (tối đa TOI_DA_TRANG_DOI, vào mọi phép thử trình duyệt và Lighthouse),
+ * `nhe` (phần vượt trần, tối đa TOI_DA_TRANG_NHE: chỉ bộ nhẹ), `bo` (còn lại: không phép thử trình duyệt nào; in ra để biết).
+ */
+export function chiaTrangDoi(dist, goc = GOC, env = process.env) {
+	const co = trangDaDoi(goc, env).filter((t) => fs.existsSync(fileCua(dist, t)));
+	return { mau: co.slice(0, TOI_DA_TRANG_DOI), nhe: co.slice(TOI_DA_TRANG_DOI, TOI_DA_TRANG_DOI + TOI_DA_TRANG_NHE), bo: co.slice(TOI_DA_TRANG_DOI + TOI_DA_TRANG_NHE) };
 }
 
 /** Loại khối mà chế độ chỉ trang đã đổi vẫn lấy một trang: trang có khuông nhạc (khối nặng nhất cho Lighthouse). */
@@ -150,7 +209,7 @@ export function trangMau(dist, goc = GOC, env = process.env) {
 	const co = tatCa(dist);
 	const html = new Map(co.map((t) => [t, fs.readFileSync(fileCua(dist, t), 'utf8')]));
 	const ra = ['', ...(fs.existsSync(path.join(dist, '404.html')) ? ['404.html'] : [])];
-	ra.push(...trangDaDoi(goc, env).filter((t) => html.has(t)).slice(0, TOI_DA_TRANG_DOI));
+	ra.push(...chiaTrangDoi(dist, goc, env).mau);
 	for (const dau of chiTrangDoi(env) ? KHOI_CO_DINH.map((k) => KHOI[k]) : Object.values(KHOI)) {
 		const t = co.find((x) => x && html.get(x).includes(dau));
 		if (t !== undefined) ra.push(t);
@@ -161,4 +220,31 @@ export function trangMau(dist, goc = GOC, env = process.env) {
 		ra.push(t2);
 	}
 	return [...new Set(ra)];
+}
+
+/**
+ * Trang cho bộ nhẹ (kiem-hien-thi, kiem-tro-nang): trang mẫu cộng phần trang đã đổi vượt TOI_DA_TRANG_DOI (tối đa
+ * TOI_DA_TRANG_NHE).
+ */
+export function trangNhe(dist, goc = GOC, env = process.env) {
+	return [...new Set([...trangMau(dist, goc, env), ...chiaTrangDoi(dist, goc, env).nhe])];
+}
+
+/** Dòng in ra về trang đã đổi: bao nhiêu trang ở từng bộ, trang nào bị bỏ. `gh` (GitHub Actions): trang bị bỏ thành ::warning::. */
+export function moTaTrangDoi({ mau, nhe, bo }, gh = false) {
+	const dong = [`Trang đã đổi có trong bản build: ${mau.length + nhe.length + bo.length} (mọi phép thử: ${mau.length}; chỉ bộ nhẹ kiem-hien-thi, kiem-tro-nang: ${nhe.length}; bỏ: ${bo.length})`];
+	const ds = (ts) => ts.map((t) => `  ${t || '(trang chủ)'}`);
+	if (mau.length) dong.push('Mọi phép thử:', ...ds(mau));
+	if (nhe.length) dong.push('Chỉ bộ nhẹ:', ...ds(nhe));
+	if (bo.length) {
+		dong.push(`Bỏ, không phép thử trình duyệt nào (vượt ${TOI_DA_TRANG_DOI} + ${TOI_DA_TRANG_NHE} trang):`, ...ds(bo));
+		if (gh) dong.push(`::warning::${bo.length} trang đã đổi không qua phép thử trình duyệt nào: ${bo.map((t) => t || '(trang chủ)').join(', ')}`);
+	}
+	return dong.join('\n');
+}
+
+// node tools/trang-mau.mjs [dist]: in trang đã đổi chia theo bộ (deploy.yml in trước kiểm thử trình duyệt)
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+	const dist = path.resolve(process.argv[2] ?? path.join(GOC, 'dist'));
+	console.log(moTaTrangDoi(chiaTrangDoi(dist), !!process.env.GITHUB_ACTIONS));
 }

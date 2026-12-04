@@ -2,6 +2,8 @@
 // tốc độ (%), lặp lại, nghe từng tay, tiếng gõ nhịp; khuông tự xuống dòng trên màn hình hẹp; chế độ "giá nhạc" phóng
 // to khuông và giữ màn hình sáng khi tập. Tiêu đề và chỗ giữ chiều cao đã dựng lúc build (src/plugins/thanh-phan.mjs).
 // abcjs 6.7.1 (MIT) nằm trong public/vendor/, tải khi khuông đầu tiên tới gần màn hình.
+import { giuSang } from './giu-sang.js';
+
 const BASE = import.meta.env.BASE_URL;
 const HEP = 620; // khung hẹp hơn mức này (px) thì để abcjs tự ngắt dòng cho nốt đủ to
 let tai = null;
@@ -158,17 +160,20 @@ function veLai(el) {
 }
 
 // ---------- Chế độ giá nhạc ----------
-let khoaManHinh = null;
-function giuSang(bat) {
-	if (bat && navigator.wakeLock?.request) {
-		navigator.wakeLock
-			.request('screen')
-			.then((l) => (khoaManHinh = l))
-			.catch(() => {});
-	} else if (!bat && khoaManHinh) {
-		khoaManHinh.release().catch(() => {});
-		khoaManHinh = null;
-	}
+// Khung giá nhạc phủ cả màn hình (position: fixed) nên phần còn lại của trang bị che: đặt inert cho mọi nhánh không chứa
+// khung (anh em của khung và của từng tổ tiên tới body), để Tab và máy đọc màn hình không đi vào nội dung bị che (rà soát
+// 12/2026, C13). Chỉ bỏ inert ở chỗ chính mình đặt. Thoát thì trả tiêu điểm về nút "Giá nhạc".
+let biInert = [];
+function chanNgoai(khung, bat) {
+	for (const x of biInert) x.inert = false;
+	biInert = [];
+	if (!bat) return;
+	for (let n = khung; n && n !== document.body && n.parentElement; n = n.parentElement)
+		for (const a of n.parentElement.children)
+			if (a !== n && !a.inert && !['SCRIPT', 'STYLE', 'TEMPLATE'].includes(a.tagName)) {
+				a.inert = true;
+				biInert.push(a);
+			}
 }
 function giaNhac(el, bat) {
 	const st = el._oz;
@@ -179,25 +184,26 @@ function giaNhac(el, bat) {
 	st.giaNhac = bat;
 	st.khung.classList.toggle('oz-stand', bat);
 	document.documentElement.classList.toggle('oz-stand-open', !!document.querySelector('.oz-abc.oz-stand'));
+	chanNgoai(st.khung, bat);
+	if (bat) {
+		st.khung.setAttribute('role', 'dialog');
+		st.khung.setAttribute('aria-modal', 'true');
+		st.khung.setAttribute('aria-label', 'Giá nhạc');
+	} else for (const a of ['role', 'aria-modal', 'aria-label']) st.khung.removeAttribute(a);
 	const b = st.khung.querySelector('[data-k="stand"]');
 	if (b) {
 		b.setAttribute('aria-pressed', String(bat));
 		b.textContent = bat ? 'Thoát giá nhạc' : 'Giá nhạc';
 	}
 	veLai(el);
-	giuSang(bat);
-	if (bat) {
-		st.khung.scrollTop = 0;
-		b?.focus();
-	}
+	giuSang('gia-nhac', bat);
+	if (bat) st.khung.scrollTop = 0;
+	b?.focus();
 }
 document.addEventListener('keydown', (e) => {
 	if (e.key !== 'Escape') return;
 	const el = document.querySelector('.oz-abc.oz-stand .abc-notation');
 	if (el?._oz) giaNhac(el, false);
-});
-document.addEventListener('visibilitychange', () => {
-	if (document.visibilityState === 'visible' && document.querySelector('.oz-abc.oz-stand')) giuSang(true);
 });
 
 function congCu(el) {

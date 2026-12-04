@@ -6,7 +6,7 @@
 // trong bàn phím (như bản cũ).
 // veTraPhim dựng sẵn ô lúc build, ở lựa chọn đầu (gam Đô trưởng), mount thêm phần bấm được.
 import { chuanBi, choiNot, layNgCanh } from './am-thanh.js';
-import { ganBanPhim } from './ban-phim.js';
+import { cuonToiPhimTo, ganBanPhim, nhacKeoNgang } from './ban-phim.js';
 import { GAM, HOP_AM, gam, hopAm, midi, midiCua, tenChu, tenChuCua, tenViet, tenVietCua } from './nhac-ly.js';
 import { veBanPhim } from './ve.js';
 
@@ -57,6 +57,7 @@ export function mount(goc) {
 	const chonGoc = goc.querySelector('[data-k="goc"]');
 	const chonLoai = goc.querySelector('[data-k="loai"]');
 	const ten = goc.querySelector('.oz-tra-phim-ten');
+	const khung = goc.querySelector('.oz-phim-cuon');
 	// nhãn của hình không kèm danh sách phím được tô (đổi theo lựa chọn; dòng tên ở trên đọc các nốt)
 	svg.setAttribute('aria-label', `Bàn phím piano từ Đô3 đến Đô6; các phím được tô là các nốt đang chọn`);
 	const { nhay } = ganBanPhim(svg, { thongBao: goc.querySelector('.oz-phim-ten') });
@@ -69,6 +70,8 @@ export function mount(goc) {
 			k.setAttribute('aria-label', k.dataset.ten + (to ? ', được tô' : ''));
 		}
 		ten.innerHTML = dongTen(hien);
+		// bàn phím rộng hơn khung (điện thoại): đưa các phím vừa tô vào tầm nhìn
+		cuonToiPhimTo(khung, svg);
 	};
 	chonGoc.addEventListener('change', capNhat);
 	chonLoai.addEventListener('change', capNhat);
@@ -96,5 +99,6 @@ export function mount(goc) {
 	});
 	// trình duyệt giữ lựa chọn cũ khi tải lại trang: dựng theo lựa chọn đang hiện
 	capNhat();
+	nhacKeoNgang(khung, goc.querySelector('.oz-phim-ten'));
 	goc.dataset.san = '1';
 }
