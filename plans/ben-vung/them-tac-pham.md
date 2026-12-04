@@ -17,6 +17,41 @@ Như `../opus-zero/plans/v16/khao-sat-g6.md`. Mỗi ứng viên cần đủ:
 | Cấp độ | Bằng chứng: chương trình thi (kỳ nào), trang Henle của đúng tác phẩm |
 | Chỗ đứng | Chặng nào, thời kỳ nào, lấp khoảng trống gì |
 
+### Bài giáp ranh chặng 6–7 và nhãn Grade (P10)
+
+Ghi ngày 04/12/2026 (phần 22 của `plans/ben-vung/ra-soat-2026-12.md`, mục P10). Chặng suy từ Grade như `plans/ben-vung/lo-trinh-them-tac-pham.md` mục 2: chặng 6 là Grade 7–8, chặng 7 là sau Grade 8. Quy tắc dưới đây cho bài mới từ phần 22; bản ghi đã có giữ nguyên (quyết định 3.1 ngày 09/11/2026), chỗ lệch ghi ở cuối mục để soát khi chủ repo đồng ý.
+
+| Bằng chứng (đề cương đúng kỳ, hay trang Henle của đúng tác phẩm) | `grade` | `chang` |
+|---|---|---|
+| Có trong danh sách Grade 8 của ABRSM hay Trinity (kỳ đang dùng hay kỳ gần nhất), kể cả khi cũng có trong danh sách diploma | `Grade 8` (thêm `Grade 7–8` khi kỳ khác xếp Grade 7) | 6 |
+| Không có ở Grade nào; có trong danh sách diploma bậc đầu: ABRSM **ARSM** (hay nhãn "ABRSM: ARSM" in trên trang Henle), Trinity ATCL, RCM ARCT, AMEB AMusA, LCM DipLCM | `Sau Grade 8` | 7 |
+| Có trong danh sách diploma bậc cao hơn: ABRSM LRSM, FRSM; Trinity LTCL; AMEB LMusA | `Sau Grade 8` (bài khó của chặng 7; nếu là bài đầu của một mạch ở chặng 7 thì cân nhắc bài ARSM trước) | 7 |
+| Không có ở Grade hay danh sách diploma nào đã đọc; chỉ có RCM Level 10, Henle, pianosyllabus.com hay hội đồng khác, và người khảo sát ước là khó hơn bài Grade 8 cùng tác giả, cùng loại | `Grade 8 trở lên` (thông tin "Độ khó" ghi "ước lượng") | 7 |
+| Như dòng trên nhưng ước ngang bài Grade 8 | `Grade 8` (ghi "ước lượng") | 6 |
+
+- "Sau Grade 8" là nhãn có bằng chứng diploma; "Grade 8 trở lên" là nhãn ước lượng. Bài chỉ có ước lượng thì không xếp chặng 7 nếu không có ít nhất hai dấu hiệu độc lập (ví dụ RCM Level 10 cộng Henle từ mức 7, hay một hội đồng diploma ngoài ABRSM, RCM ghi trên pianosyllabus.com).
+- Henle một mình không quyết chặng: mức Henle của các bài đang có chồng lên nhau (Henle mức 5 ở cả *Clair de lune*, chặng 6, và Prelude Op. 3 số 2 của Rachmaninoff, chặng 7; mức 6 ở cả *Alla turca*, chặng 6, và Impromptu Sol♭, chặng 7). Henle dùng để xếp thứ tự trong chặng và làm dấu hiệu thứ hai.
+- Bài chỉ một chương hay một số của tập: bằng chứng phải là của đúng chương, đúng số; danh sách cho "một chương bất kỳ" (như ARSM với *Suite bergamasque*) không đủ đưa một chương lên chặng 7 khi chương ấy có ở danh sách Grade.
+- Trọn sonata hay trọn tập mà danh sách ghi *complete*: theo danh sách ấy (như *Pathétique*: chương 2 ABRSM Grade 8, chặng 6; trọn sonata ARSM *complete*, chặng 7).
+- RCM Level 10 ngang khoảng Grade 8 (N: theo cách site đã quy ở `plans/ben-vung/ke-hoach-mo-rong.md`, RCM Level 8 ngang Grade 5–6): Level 10 một mình không đủ xếp chặng 7.
+
+Các bản ghi đã có (đọc `src/data/tac-pham.yml` ngày 04/12/2026; dòng "Độ khó" của `thong_tin`):
+
+| Bản ghi | `grade` | Bằng chứng ghi trong bản ghi | Theo quy tắc trên |
+|---|---|---|---|
+| `chopin-ballade-1` | Sau Grade 8 | Henle 8, nhãn LRSM | khớp |
+| `chaminade-automne` | Sau Grade 8 | RCM ARCT; AMEB AMusA, DipLCM (pianosyllabus) | khớp |
+| `bach-prelude-fugue-sol-thu` | Sau Grade 8 | ARSM (6/2024); Henle nhãn ARSM | khớp |
+| `schubert-impromptu-sol-giang` | Grade 8 trở lên | ARSM; Henle 6 | lệch nhãn: có bằng chứng diploma nên là "Sau Grade 8"; chặng 7 khớp |
+| `chopin-fantaisie-impromptu` | Grade 8 trở lên | RCM ARCT; Henle 7 | lệch nhãn như trên; chặng 7 khớp |
+| `liszt-liebestraum` | Grade 8 trở lên | RCM ARCT; Henle 7 | lệch nhãn như trên; chặng 7 khớp |
+| `rachmaninoff-prelude-do-thang-thu` | Grade 8 trở lên | ước lượng: RCM Level 10, AMEB *Certificate of Performance*, ANZCA A.Dip.A. (pianosyllabus); Henle 5 | khớp (hai dấu hiệu ngoài ABRSM, RCM) |
+| `debussy-clair-de-lune` | Grade 8 | Trinity Grade 8; ARSM cho "một chương bất kỳ"; RCM Level 10; Henle 5 | khớp (chặng 6) |
+| `mozart-alla-turca`, `chaminade-pierrette` | Grade 8 | ABRSM Grade 8 | khớp |
+| `clara-schumann-scherzo-2` | Grade 8 | ước lượng, ngang hai bài ABRSM Grade 7, 8 của bà | khớp (chặng 6) |
+
+Ba nhãn lệch (Schubert, *Fantaisie-Impromptu*, *Liebestraum*) không đổi chặng; chỉ sửa khi chủ repo đồng ý soát `grade` (P10, quyết định 3.1), trong lần mở bản ghi của phần 15.
+
 Bạn duyệt danh sách. Chỉ ứng viên đã duyệt mới sang bước 2.
 
 ## 2. Tạo khung
