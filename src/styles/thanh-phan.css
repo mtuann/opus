@@ -746,6 +746,85 @@ html.oz-stand-open .main-pane {
 .sl-markdown-content th[style*='--oz-cot'] {
 	min-width: var(--oz-cot);
 }
+/* Cột ngắn (ô nhịp, tên hợp âm): không xuống dòng */
+.sl-markdown-content .oz-o-ngan {
+	white-space: nowrap;
+}
+/* Bảng còn cuộn ngang được: bóng ở mép còn nội dung bị che. Hai lớp nền màu trang cuộn theo nội dung (local) che bóng
+   (scroll) khi đã tới mép, nên bảng vừa khung thì không có bóng. Lớp che phải cùng màu nền nơi đặt bảng (--oz-nen-bang):
+   hộp tác phẩm, khung công cụ có nền thẻ; hộp ghi chú (nền theo loại) thì bỏ bóng. */
+.sl-markdown-content :is(.oz-piece, .oz-tool) {
+	--oz-nen-bang: var(--oz-card);
+}
+.sl-markdown-content table:not(:where(.not-content *, .starlight-aside *)) {
+	background:
+		linear-gradient(to right, var(--oz-nen-bang, var(--sl-color-bg)) 40%, transparent) left / 2rem 100% no-repeat local,
+		linear-gradient(to left, var(--oz-nen-bang, var(--sl-color-bg)) 40%, transparent) right / 2rem 100% no-repeat local,
+		radial-gradient(farthest-side at 0 50%, var(--sl-color-gray-3), transparent) left / 1rem 100% no-repeat scroll,
+		radial-gradient(farthest-side at 100% 50%, var(--sl-color-gray-3), transparent) right / 1rem 100% no-repeat scroll;
+}
+/* Bảng chữ (lớp oz-bang-the) ở màn hình hẹp: mỗi hàng một thẻ, tên cột (data-nhan) thành nhãn nhỏ trên chữ của ô.
+   Hàng tiêu đề ẩn khỏi mắt nhưng máy đọc màn hình vẫn đọc (vai trò ARIA giữ ngữ nghĩa bảng), nên nhãn không đọc lại. */
+@media (max-width: 30rem) {
+	/* Khoảng giữa hai cột hẹp lại (Starlight: 1rem mỗi bên) để bảng 3 cột vừa khung hơn */
+	.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+		padding-inline: 0.5rem;
+	}
+	.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
+		padding-inline-start: 0;
+	}
+	.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+		padding-inline-end: 0;
+	}
+	.sl-markdown-content table.oz-bang-the {
+		display: block;
+		overflow: visible;
+		background: none;
+	}
+	.sl-markdown-content .oz-bang-the thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	/* Starlight cách các phần tử liền nhau trong bài 1rem: ô và hàng thành khối thì cũng bị cách, nên bỏ */
+	.sl-markdown-content .oz-bang-the :is(tbody, tfoot, tr) {
+		display: block;
+		margin-top: 0;
+	}
+	.sl-markdown-content .oz-bang-the tr {
+		padding-block: 0.5rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+	}
+	.sl-markdown-content .oz-bang-the tr:first-child {
+		border-top: 1px solid var(--sl-color-gray-5);
+	}
+	.sl-markdown-content .oz-bang-the :is(td, th) {
+		display: block;
+		margin-top: 0;
+		padding: 0.15rem 0;
+		border-bottom: 0;
+		white-space: normal;
+	}
+	.sl-markdown-content .oz-bang-the :is(td, th):first-child {
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	/* Nhãn đứng đầu dòng chữ của ô (không chiếm dòng riêng, cho thẻ đỡ dài) */
+	.sl-markdown-content .oz-bang-the [data-nhan]::before {
+		content: attr(data-nhan) ': ';
+		content: attr(data-nhan) ': ' / '';
+		font-size: var(--sl-text-sm);
+		font-weight: 400;
+		color: var(--sl-color-gray-2);
+	}
+	/* Ô trống: bỏ cả nhãn */
+	.sl-markdown-content .oz-bang-the [data-nhan]:empty {
+		display: none;
+	}
+}
 
 /* ---------- Danh sách việc "- [ ]" (src/plugins/danh-sach-viec.mjs, src/scripts/viec.js) ---------- */
 /* Cột ô và cột chữ: ô 1,25rem giữa một nhãn 44 px (vùng bấm, AGENTS.md); nhãn tràn lên xuống 0,5rem để dòng đầu không
