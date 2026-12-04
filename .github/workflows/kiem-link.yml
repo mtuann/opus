@@ -26,6 +26,21 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Soundfont của abcjs (M11, rà soát 12/2026): mọi khuông nhạc phát tiếng bằng mp3 lấy từ máy ngoài (địa chỉ mặc định
+      # trong public/vendor/abcjs-basic-min.js, MAY_NGOAI của src/ung-dung/ung-dung.mjs). Ghi vài file mẫu vào
+      # lychee/soundfont.md để lychee kiểm cùng các link khác: piano (mọi khuông), ba âm sắc của src/scripts/nhan-dien.js
+      # (%%MIDI program 6, 12, 48) và tiếng gõ nhịp (percussion, nốt 76 và 77: E5, F5; trong() của src/scripts/abc.js). Hỏng thì
+      # vào issue "Báo cáo link hỏng". Nâng abcjs mà địa chỉ mặc định đổi chỗ thì bước này hỏng: sửa cả MAY_NGOAI.
+      - name: File mẫu soundfont của abcjs
+        run: |
+          goc=$(grep -o 'https://[^"]*midi-js-soundfonts/abcjs/' public/vendor/abcjs-basic-min.js | head -1 || true)
+          if [ -z "$goc" ]; then echo "::error::không tìm thấy địa chỉ soundfont mặc định trong public/vendor/abcjs-basic-min.js"; exit 1; fi
+          mkdir -p lychee
+          for f in acoustic_grand_piano-mp3/C4 harpsichord-mp3/C4 marimba-mp3/C4 string_ensemble_1-mp3/C4 percussion-mp3/E5 percussion-mp3/F5; do
+            echo "- <${goc}${f}.mp3>"
+          done > lychee/soundfont.md
+          cat lychee/soundfont.md
+
       - name: Kiểm tra link ra ngoài
         id: lychee
         uses: lycheeverse/lychee-action@v2
@@ -33,7 +48,7 @@ jobs:
           # Chỉ kiểm link http(s). Link nội bộ đã được tests/link.test.mjs kiểm trên bản build ở mỗi lần push.
           # Ba nhóm file: trang (src/content/docs), dữ liệu (src/data: nguồn trong chữ, bản thu trong ban_thu của
           # tac-pham.yml) và module có link ra ngoài (src/scripts/nghe-mu.js: mười bản thu của Nghe mù trên Wikimedia
-          # Commons). Phần đối chiếu bản thu với Commons (độ dài, giấy phép) ở job ban-thu bên dưới.
+          # Commons), cộng file mẫu soundfont của abcjs (bước trước). Phần đối chiếu bản thu với Commons (độ dài, giấy phép) ở job ban-thu bên dưới.
           # 403 và 429: nhiều trang báo và trang thương mại chặn robot hoặc giới hạn tần suất; chấp nhận để tránh báo lỗi
           # giả, link hỏng thật thường trả về 404.
           # Bỏ qua: abrsm.org (chặn robot: máy của GitHub nhận 307 lặp lại), trang chủ Oxford Music Online (chuyển hướng
@@ -61,6 +76,7 @@ jobs:
             "src/content/docs/**/*.md"
             "src/data/*.yml"
             "src/scripts/nghe-mu.js"
+            "lychee/soundfont.md"
           output: ./lychee/out.md
           fail: false
 

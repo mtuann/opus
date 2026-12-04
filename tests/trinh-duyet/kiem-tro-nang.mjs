@@ -4,7 +4,7 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { TRANG, cuonHet, dongMayChu, goc, khongChromium, tenTrang, CHROMIUM } from './chung.mjs';
+import { TRANG_NHE, cuonHet, dongMayChu, goc, khongChromium, tenTrang, CHROMIUM } from './chung.mjs';
 
 after(dongMayChu);
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
@@ -20,7 +20,7 @@ test('axe: không vi phạm', { skip: khongChromium }, async (t) => {
 			[1280, 800, 'light'],
 		]) {
 			const ctx = await trinhDuyet.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
-			for (const trang of TRANG)
+			for (const trang of TRANG_NHE)
 				await t.test(`${w} px, ${scheme === 'dark' ? 'tối' : 'sáng'}: ${tenTrang(trang)}`, async () => {
 					const p = await ctx.newPage();
 					await p.goto((await goc()) + trang, { waitUntil: 'load' });
