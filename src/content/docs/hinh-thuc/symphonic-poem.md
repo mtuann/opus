@@ -49,11 +49,11 @@ Nghe một mạch và đánh dấu: mỗi lần cảnh đổi, âm nhạc đổi
 
 ## Nghe để luyện
 
-| Tác phẩm | Điều cần tìm | Hướng dẫn |
-|---|---|---|
-| Smetana, *Moldau* | 7 cảnh sông nước (bảng trên) | |
-| Liszt, *Les Préludes* | Một chủ đề biến hình qua các đoạn | |
-| R. Strauss, *Till Eulenspiegel* | Hai chủ đề của Till (láu cá) | |
+| Tác phẩm | Điều cần tìm |
+|---|---|
+| Smetana, *Moldau* | 7 cảnh sông nước (bảng trên) |
+| Liszt, *Les Préludes* | Một chủ đề biến hình qua các đoạn |
+| R. Strauss, *Till Eulenspiegel* | Hai chủ đề của Till (láu cá) |
 
 ## Nguồn
 

@@ -48,12 +48,12 @@ Xem thêm cách nhận diện ở [So sánh các thời kỳ](/opus/nhan-dien/so
 2. Gluck, *Orfeo ed Euridice*, *Dance of the Blessed Spirits*.
 3. [Haydn, Giao hưởng số 94, chương 2](/opus/nghe-nhac/haydn-94/).
 4. Haydn, Tứ tấu đàn dây Op. 76 số 3 *"Hoàng đế"*, chương 2.
-5. Mozart, *Eine kleine Nachtmusik*, K. 525.
+5. [Mozart, *Eine kleine Nachtmusik*, K. 525](/opus/nghe-nhac/mozart-eine-kleine/).
 6. [Mozart, Giao hưởng số 40, chương 1](/opus/nghe-nhac/mozart-40/).
-7. Mozart, Concerto piano số 21, K. 467, chương 2.
+7. [Mozart, Concerto piano số 21, K. 467](/opus/nghe-nhac/mozart-concerto-21/), chương 2.
 8. [Mozart, aria Nữ hoàng bóng đêm](/opus/nghe-nhac/mozart-nu-hoang-bong-dem/).
 9. [Mozart, *Requiem*](/opus/nghe-nhac/mozart-requiem/).
-10. Beethoven, Sonata piano *Pathétique*, Op. 13.
+10. [Beethoven, Sonata piano *Pathétique*, Op. 13](/opus/nghe-nhac/beethoven-pathetique/).
 
 **Cách nghe:** đếm ô nhịp theo nhóm 4. Bạn sẽ thấy câu nhạc Cổ điển thường chia đôi khá đều, và cảm giác "hỏi – đáp" ở cuối mỗi cặp câu.
 

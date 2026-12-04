@@ -9,7 +9,7 @@ Overture ("mở màn") khởi đầu là **khúc nhạc dàn nhạc mở đầu*
 
 Thời Baroque có hai kiểu overture cho opera:
 
-- **Overture Pháp** (Lully): chậm – nhanh – chậm; phần chậm mở đầu có tiết tấu chấm (dotted), phần nhanh theo lối bắt chước. Nghe trong các tổ khúc dàn nhạc của Bach và trong oratorio của Handel, như *Messiah*.
+- **Overture Pháp** (Lully): chậm – nhanh – chậm; phần chậm mở đầu có tiết tấu chấm (dotted), phần nhanh theo lối bắt chước. Nghe trong các tổ khúc dàn nhạc của Bach và trong oratorio của Handel, như *Messiah* (có [hướng dẫn nghe đoạn *Hallelujah*](/opus/nghe-nhac/handel-hallelujah/)).
 - **Overture Ý** (nhanh – chậm – nhanh): là **mẫu cho những bản giao hưởng đầu tiên**, vốn có ba chương; về sau giao hưởng thường có bốn chương.
 
 ::hinh{ten="form-overture"}
@@ -37,11 +37,11 @@ Nghe overture là nghe **kể chuyện bằng dàn nhạc**: mỗi lần một c
 
 ## Nghe để luyện
 
-| Tác phẩm | Điều cần tìm | Hướng dẫn |
-|---|---|---|
-| [Tchaikovsky, *1812 Overture*](/opus/nghe-nhac/tchaikovsky-1812/) | Hai quốc ca đối đầu | Hướng dẫn nghe |
-| Mendelssohn, *Hebrides* | Hình ảnh sóng biển | |
-| Mozart, *Don Giovanni*: Overture | Overture của một opera: chơi trước khi opera bắt đầu | |
+| Tác phẩm | Điều cần tìm |
+|---|---|
+| [Tchaikovsky, *1812 Overture*](/opus/nghe-nhac/tchaikovsky-1812/) | Hai quốc ca đối đầu |
+| Mendelssohn, *Hebrides* | Hình ảnh sóng biển |
+| Mozart, *Don Giovanni*: Overture | Overture của một opera: chơi trước khi opera bắt đầu |
 
 ## Nguồn
 

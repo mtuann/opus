@@ -44,7 +44,7 @@ Các bè giọng hát đan xen và bắt chước nhau; quãng ba và hợp âm 
 
 **Tên tuổi:** Claudio Monteverdi, Henry Purcell, Antonio Vivaldi, Johann Sebastian Bach, George Frideric Handel.
 
-**Nghe thử:** Vivaldi *Bốn Mùa*; Bach *Brandenburg Concerto số 3*; Handel *Messiah* (đoạn *Hallelujah*); Bach *Toccata và Fugue cung Rê thứ*.
+**Nghe thử:** Vivaldi [*Bốn Mùa*](/opus/nghe-nhac/vivaldi-mua-xuan/); Bach *Brandenburg Concerto số 3*; Handel *Messiah* (đoạn [*Hallelujah*](/opus/nghe-nhac/handel-hallelujah/)); Bach *Toccata và Fugue cung Rê thứ*.
 
 ## Cổ điển (~1750–1820)
 
@@ -52,7 +52,7 @@ Các bè giọng hát đan xen và bắt chước nhau; quãng ba và hợp âm 
 
 **Tên tuổi:** Joseph Haydn, Wolfgang Amadeus Mozart, Ludwig van Beethoven (giai đoạn đầu và giữa).
 
-**Nghe thử:** Haydn Giao hưởng số 94 *Surprise*; Mozart *Eine kleine Nachtmusik*, Giao hưởng số 40, opera *Cây sáo thần*; Beethoven Sonata piano *Pathétique*.
+**Nghe thử:** Haydn [Giao hưởng số 94 *Surprise*](/opus/nghe-nhac/haydn-94/); Mozart [*Eine kleine Nachtmusik*](/opus/nghe-nhac/mozart-eine-kleine/), [Giao hưởng số 40](/opus/nghe-nhac/mozart-40/), opera *Cây sáo thần*; Beethoven Sonata piano [*Pathétique*](/opus/nghe-nhac/beethoven-pathetique/).
 
 ## Lãng mạn (~1820–1900)
 
@@ -60,7 +60,7 @@ Các bè giọng hát đan xen và bắt chước nhau; quãng ba và hợp âm 
 
 **Tên tuổi:** Franz Schubert, Frédéric Chopin, Robert và Clara Schumann, Franz Liszt, Richard Wagner, Giuseppe Verdi, Johannes Brahms, Pyotr Ilyich Tchaikovsky, Antonín Dvořák, Gustav Mahler.
 
-**Nghe thử:** Schubert *Ständchen*; Chopin *Ballade số 1*; Tchaikovsky *Hồ thiên nga*; Dvořák Giao hưởng số 9 *Từ Thế giới mới*; Brahms Giao hưởng số 4.
+**Nghe thử:** Schubert *Ständchen*; Chopin [*Ballade số 1*](/opus/piano/tac-pham/chopin-ballade-1/); Tchaikovsky [*Hồ thiên nga*](/opus/nghe-nhac/tchaikovsky-ho-thien-nga/); Dvořák Giao hưởng số 9 *Từ Thế giới mới* ([chương Largo](/opus/nghe-nhac/dvorak-9-largo/)); Brahms [Giao hưởng số 4](/opus/nghe-nhac/brahms-4/).
 
 ## Thế kỷ 20 (~1900–2000)
 
@@ -68,7 +68,7 @@ Không còn một phong cách chung. **Chủ nghĩa ấn tượng** (Debussy) g�
 
 **Tên tuổi:** Claude Debussy, Maurice Ravel, Igor Stravinsky, Arnold Schoenberg, Béla Bartók, Sergei Prokofiev, Dmitri Shostakovich, Olivier Messiaen, Aaron Copland. Steve Reich và Philip Glass, hai tên tuổi của chủ nghĩa tối giản, sinh ở thế kỷ 20 nhưng site xếp vào thời Đương đại.
 
-**Nghe thử:** Debussy *Prélude à l'après-midi d'un faune*; Ravel *Boléro*; Stravinsky *Le Sacre du printemps*; Shostakovich Giao hưởng số 5; Reich *Music for 18 Musicians*.
+**Nghe thử:** Debussy *Prélude à l'après-midi d'un faune*; Ravel [*Boléro*](/opus/nghe-nhac/ravel-bolero/); Stravinsky [*Le Sacre du printemps*](/opus/nghe-nhac/stravinsky-sacre/); Shostakovich [Giao hưởng số 5](/opus/nghe-nhac/shostakovich-5/); Reich *Music for 18 Musicians*.
 
 ## Đương đại (2000–nay)
 

@@ -5,8 +5,6 @@ description: "Nhạc truyền thống Việt Nam có những thang âm, nhạc c
 
 Nhạc truyền thống Việt Nam có những thang âm, nhạc cụ và cách nghe riêng, khác nhạc cổ điển phương Tây. Trang này đặt hai truyền thống cạnh nhau để mỗi bên soi sáng bên kia. Nên đọc sau [bài 16: Điệu thức và gam ngũ cung](/opus/nhac-ly/16-dieu-thuc-ngu-cung/).
 
-*Cập nhật lần cuối: 11/2026.*
-
 ## Hai cách nghĩ về âm nhạc
 
 | Khía cạnh | Nhạc cổ điển phương Tây | Nhạc truyền thống Việt Nam (đờn ca tài tử, ca trù, nhã nhạc…) |
@@ -51,7 +49,7 @@ Thang này cùng các nốt với gam ngũ cung (xem [bài 16](/opus/nhac-ly/16-
 
 ## Các di sản âm nhạc được UNESCO ghi danh
 
-Tính đến cuối năm 2025, Việt Nam có 17 di sản văn hóa phi vật thể được UNESCO ghi danh; phần lớn gắn với âm nhạc và diễn xướng:
+Tính đến tháng 12/2026, Việt Nam có 18 di sản văn hóa phi vật thể được UNESCO ghi danh; phần lớn gắn với âm nhạc và diễn xướng:
 
 | Di sản | Năm | Nghe để thấy |
 |---|---|---|
@@ -65,6 +63,7 @@ Tính đến cuối năm 2025, Việt Nam có 17 di sản văn hóa phi vật th
 | **Thực hành tín ngưỡng thờ Mẫu Tam phủ** | 2016 | Nghi lễ hầu đồng (nhập đồng), có âm nhạc, múa và trang phục đi kèm |
 | **Nghệ thuật Bài chòi** Trung Bộ | 2017 | Trò chơi bài chòi dịp Tết và biểu diễn của các nghệ nhân hiệu, kết hợp âm nhạc, thơ, diễn xuất |
 | **Thực hành Then** của người Tày, Nùng, Thái | 2019 | Thầy Then hát và gảy **đàn tính** trong nghi lễ |
+| **Mo Mường** | 2026 (cần bảo vệ khẩn cấp) | Thầy mo đọc, hát những áng mo bằng tiếng Mường, truyền miệng qua nhiều thế hệ; tang lễ là nghi lễ tiêu biểu |
 
 Ngoài ra, tháng 4/2025, **bộ sưu tập tư liệu của nhạc sĩ Hoàng Vân** được UNESCO ghi vào **Danh mục Ký ức thế giới**. Âm nhạc của ông là một ví dụ về sự kết hợp giữa kỹ thuật sáng tác cổ điển châu Âu và chất liệu dân tộc.
 
@@ -76,7 +75,7 @@ Vài nét của chèo: **trống chèo** vang lên gọi bà con tới sân đì
 
 Nghệ sĩ tiêu biểu: **NSND Thanh Ngoan** (Nhà hát Chèo Việt Nam), gắn bó hơn 40 năm với chèo và từng giữ vai trò Giám đốc nhà hát.
 
-Lưu ý: khác với quan họ hay ca trù, **chèo chưa được UNESCO ghi danh** (tính đến cuối năm 2025); ngày 20/10/2021, Thủ tướng đồng ý để Bộ Văn hóa, Thể thao và Du lịch lập hồ sơ nghệ thuật chèo đệ trình UNESCO.
+Lưu ý: khác với quan họ hay ca trù, **chèo chưa được UNESCO ghi danh** (tính đến tháng 12/2026; hồ sơ đang chờ xét); ngày 20/10/2021, Thủ tướng đồng ý để Bộ Văn hóa, Thể thao và Du lịch lập hồ sơ nghệ thuật chèo đệ trình UNESCO.
 
 Gợi ý xem: tìm *"chèo Quan Âm Thị Kính"*, *"trích đoạn chèo"* trên YouTube; ưu tiên các bản diễn của Nhà hát Chèo Việt Nam.
 
@@ -88,7 +87,7 @@ Tuồng mang tính biểu tượng, ước lệ cao: bối cảnh, trang phục,
 
 Một nét riêng của tuồng là **trống chầu**: người cầm trống chầu dẫn dắt khán giả và đóng vai giám khảo, đánh vào mặt trống để khen, đánh vào cạnh trống để chê, và dùng tiếng trống để thưởng hay phạt kép hát.
 
-Tuồng đến nay vẫn **chưa được UNESCO ghi danh**.
+Tuồng vẫn **chưa được UNESCO ghi danh** (tính đến tháng 12/2026).
 
 Gợi ý xem: tìm *"hát bội"*, *"tuồng Đào Tấn"*, *"trống chầu"* trên YouTube.
 
@@ -100,7 +99,7 @@ Một điệu hát nổi bật của cải lương là **vọng cổ**. Bản **
 
 Nghệ sĩ cải lương có thể nghe: **Minh Vương**, **Lệ Thủy**. Soạn giả **Viễn Châu** được ghi nhận có công khai mở thể loại **tân cổ giao duyên**, kết hợp tân nhạc với làn điệu vọng cổ.
 
-Khác với đờn ca tài tử (được UNESCO ghi danh năm 2013), **cải lương và vọng cổ đến nay vẫn chưa được UNESCO ghi danh**.
+Khác với đờn ca tài tử (được UNESCO ghi danh năm 2013), **cải lương và vọng cổ vẫn chưa được UNESCO ghi danh** (tính đến tháng 12/2026).
 
 Gợi ý nghe: tìm *"Dạ cổ hoài lang"*, *"vọng cổ 6 câu"*, *"tân cổ giao duyên"* trên YouTube; ưu tiên bản thu của các nghệ sĩ gạo cội.
 
@@ -120,7 +119,8 @@ Tìm trên YouTube hoặc ứng dụng nghe nhạc theo các từ khóa: *"Nhã 
 
 - [17 di sản được UNESCO ghi danh](https://baolaocai.vn/17-di-san-duoc-unesco-ghi-danh-nen-van-hoa-phong-phu-do-so-cua-dan-toc-post888746.html) (Báo Lào Cai, 12/2025)
 - [Ấn tượng di sản Việt Nam 2025](https://nhandan.vn/ocop/an-tuong-di-san-viet-nam-2025-post934547.html) (Nhân Dân): bộ sưu tập của nhạc sĩ Hoàng Vân
-- [Danh sách di sản của Việt Nam trên trang UNESCO](https://ich.unesco.org/en/state/viet-nam-VN)
+- [Danh sách di sản của Việt Nam trên trang UNESCO](https://ich.unesco.org/en/state/viet-nam-VN): 18 di sản, Mo Mường (2026, danh sách cần bảo vệ khẩn cấp); hồ sơ chèo đang chờ xét
+- [UNESCO chính thức ghi danh Mo Mường vào danh sách di sản cần bảo vệ khẩn cấp](https://en.vietnamplus.vn/unesco-officially-inscribes-mo-muong-on-list-of-intangible-cultural-heritage-in-need-of-urgent-safeguarding-post356367.vnp) (VietnamPlus, 1/12/2026): kỳ họp 21 ở Hạ Môn, di sản thứ 18 của Việt Nam
 - [Cục Di sản văn hóa: xây dựng hồ sơ đề cử UNESCO](https://dsvh.gov.vn/mo-rong-viec-xay-dung-ho-so-de-cu-vao-cac-danh-sach-di-san-van-hoa-phi-vat-the-cua-unesco-3403) (hồ sơ chèo, 2021)
 - [Viện Âm nhạc: Tuồng cổ — di sản cần gìn giữ](https://vienamnhac.vn/bai-viet/nhac-co/tuong-co---di-san-van-hoa-can-gin-giu) (vẽ mặt, nói lối, trống chầu)
 - [Bài ca vua vọng cổ: *Dạ cổ hoài lang*](http://vanchuongphuongnam.vn/bai-ca-vua-vong-co.html)

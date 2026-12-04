@@ -41,12 +41,12 @@ Ngoài giao hưởng, scherzo còn đứng riêng: *Scherzo* trong nhạc sân k
 
 ## Nghe để luyện
 
-| Tác phẩm | Điều cần tìm | Hướng dẫn |
-|---|---|---|
-| [Beethoven, Giao hưởng số 5, chương 3–4](/opus/nghe-nhac/beethoven-5/) | Cầu nối scherzo → finale | Hướng dẫn nghe |
-| Beethoven, Giao hưởng số 9, chương 2 | Scherzo ở vị trí chương 2, trước chương chậm | |
-| Mendelssohn, *Giấc mộng đêm hè*: Scherzo | Scherzo trong nhạc sân khấu Op. 61 | |
-| Chopin, Scherzo số 2 cung Si♭ thứ | Scherzo cho piano độc tấu | |
+| Tác phẩm | Điều cần tìm |
+|---|---|
+| [Beethoven, Giao hưởng số 5, chương 3–4](/opus/nghe-nhac/beethoven-5/) | Cầu nối scherzo → finale |
+| Beethoven, Giao hưởng số 9, chương 2 | Scherzo ở vị trí chương 2, trước chương chậm |
+| Mendelssohn, *Giấc mộng đêm hè*: Scherzo | Scherzo trong nhạc sân khấu Op. 61 |
+| Chopin, Scherzo số 2 cung Si♭ thứ | Scherzo cho piano độc tấu |
 
 ## Nguồn
 

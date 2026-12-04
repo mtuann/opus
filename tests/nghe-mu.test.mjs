@@ -89,19 +89,23 @@ test('mười bản thu: đủ trường, thời kỳ và biên chế có thật
 		assert.deepEqual(b.nguon.map((n) => n.type), ['audio/mpeg', 'audio/ogg'], b.id);
 		for (const n of b.nguon) assert.match(n.src, /^https:\/\/(upload|commons)\.wikimedia\.org\//, b.id);
 	}
-	// thế kỷ 20 chưa có bản thu (ghi chú trên trang)
-	assert.ok(!BAN_THU.some((b) => b.thoi_ky === 'modern'));
+	// rà soát 12/2026 (G9): đủ năm thời kỳ, có bản thu thế kỷ 20
+	assert.deepEqual([...new Set(BAN_THU.map((b) => b.thoi_ky))].sort(), Object.keys(THOI_KY_NM).sort());
+	assert.ok(BAN_THU.filter((b) => b.thoi_ky === 'modern').length >= 2);
 });
 
-test('bản thu, thời kỳ, biên chế như recognition.js cũ (khác: người biểu diễn hai bản Mozart ghi theo trang tệp)', { skip: !coCu && 'không có ../opus-zero/' }, () => {
+// Rà soát 12/2026 (G9): t2, t3, t5, t8 thay bằng bản khác (chú thích đầu nghe-mu.js).
+const THAY = ['t2', 't3', 't5', 't8'];
+
+test('bản thu, thời kỳ, biên chế như recognition.js cũ (khác: người biểu diễn hai bản Mozart ghi theo trang tệp; bốn bản thay ở rà soát 12/2026)', { skip: !coCu && 'không có ../opus-zero/' }, () => {
 	const { PERIODS, ENSEMBLES, TRACKS } = cu();
 	assert.deepEqual(THOI_KY_NM, PERIODS);
 	assert.deepEqual(BIEN_CHE, ENSEMBLES);
 	assert.deepEqual(
-		BAN_THU.map((b) => ({ id: b.id, title: b.ten, period: b.thoi_ky, ok: b.dung, ensemble: b.bien_che, clue: b.dau_hieu, page: b.trang, sources: b.nguon })),
-		TRACKS.map((t) => ({ id: t.id, title: t.title, period: t.period, ok: t.ok, ensemble: t.ensemble, clue: t.clue, page: t.page, sources: t.sources })),
+		BAN_THU.filter((b) => !THAY.includes(b.id)).map((b) => ({ id: b.id, title: b.ten, period: b.thoi_ky, ok: b.dung, ensemble: b.bien_che, clue: b.dau_hieu, page: b.trang, sources: b.nguon })),
+		TRACKS.filter((t) => !THAY.includes(t.id)).map((t) => ({ id: t.id, title: t.title, period: t.period, ok: t.ok, ensemble: t.ensemble, clue: t.clue, page: t.page, sources: t.sources })),
 	);
-	const khacNguoi = BAN_THU.filter((b, i) => b.bieu_dien !== TRACKS[i].performer).map((b) => b.id);
+	const khacNguoi = BAN_THU.filter((b, i) => !THAY.includes(b.id) && b.bieu_dien !== TRACKS[i].performer).map((b) => b.id);
 	assert.ok(khacNguoi.every((id) => ['t6', 't7'].includes(id)), khacNguoi.join(', '));
 });
 

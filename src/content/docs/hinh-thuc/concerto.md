@@ -35,13 +35,13 @@ Thời Lãng mạn, nhà soạn nhạc thay đổi dần khuôn mẫu: Mendelsso
 
 ## Nghe thêm
 
-| Tác phẩm | Điều cần nghe | Hướng dẫn |
-|---|---|---|
-| Vivaldi *Bốn Mùa* | Ritornello, âm nhạc miêu tả | [Mùa xuân](/opus/nghe-nhac/vivaldi-mua-xuan/) |
-| Bach *Brandenburg Concerto* số 5, chương 1 | Harpsichord, vốn chỉ đệm, bỗng có một đoạn độc tấu dài như cadenza | |
-| Mendelssohn Concerto violin | Cadenza đặt trước tái hiện; các chương nối liền | [Hướng dẫn](/opus/nghe-nhac/mendelssohn-violin/) |
-| Rachmaninoff Concerto piano số 2 | Mở đầu bằng loạt hợp âm piano ngân như tiếng chuông, dài 8 ô nhịp | [Hướng dẫn](/opus/nghe-nhac/rachmaninoff-2/) |
-| Rodrigo *Concierto de Aranjuez*, chương 2 | Guitar và kèn cor anglais đối đáp | |
+| Tác phẩm | Điều cần nghe |
+|---|---|
+| Vivaldi *Bốn Mùa* (hướng dẫn nghe: [*Mùa xuân*](/opus/nghe-nhac/vivaldi-mua-xuan/)) | Ritornello, âm nhạc miêu tả |
+| Bach *Brandenburg Concerto* số 5, chương 1 | Harpsichord, vốn chỉ đệm, bỗng có một đoạn độc tấu dài như cadenza |
+| [Mendelssohn Concerto violin](/opus/nghe-nhac/mendelssohn-violin/) | Cadenza đặt trước tái hiện; các chương nối liền |
+| [Rachmaninoff Concerto piano số 2](/opus/nghe-nhac/rachmaninoff-2/) | Mở đầu bằng loạt hợp âm piano ngân như tiếng chuông, dài 8 ô nhịp |
+| Rodrigo *Concierto de Aranjuez*, chương 2 | Guitar và kèn cor anglais đối đáp |
 
 ```quiz
 ? Trong concerto Baroque, ritornello do ai chơi?

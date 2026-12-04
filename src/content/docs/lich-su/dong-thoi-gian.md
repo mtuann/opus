@@ -17,10 +17,10 @@ Hãy để ý những điều thú vị mà dòng thời gian cho thấy: Bach v
 | 1607 | Monteverdi *L'Orfeo*, một trong những vở opera đầu tiên còn được diễn |
 | ~1700 | Bartolomeo Cristofori chế tạo cây đàn piano đầu tiên ở Florence |
 | 1722 | Bach hoàn thành *Bình quân luật* quyển 1 |
-| 1742 | Handel *Messiah* công diễn lần đầu ở Dublin |
+| 1742 | Handel [*Messiah*](/opus/nghe-nhac/handel-hallelujah/) công diễn lần đầu ở Dublin |
 | 1762 | Gluck *Orfeo ed Euridice* công diễn ở Vienna, mở đầu cải cách opera |
 | 1786 | Mozart *Đám cưới Figaro* công diễn ở Vienna |
-| 1808 | Beethoven Giao hưởng số 5 và số 6 công diễn trong cùng một buổi hòa nhạc ở Vienna |
+| 1808 | Beethoven [Giao hưởng số 5](/opus/nghe-nhac/beethoven-5/) và số 6 công diễn trong cùng một buổi hòa nhạc ở Vienna |
 | 1824 | Beethoven Giao hưởng số 9 công diễn |
 | 1829 | Mendelssohn dàn dựng lại *Thương khó theo Thánh Matthew*, khơi dậy sự quan tâm đến Bach |
 | 1853 | Verdi *La traviata* công diễn ở Venice |
@@ -28,7 +28,7 @@ Hãy để ý những điều thú vị mà dòng thời gian cho thấy: Bach v
 | 1876 | Khai trương nhà hát Bayreuth của Wagner với trọn bộ *Der Ring des Nibelungen* |
 | 1877 | Edison chế tạo máy hát (phonograph): ghi âm thanh lên trụ phủ giấy thiếc rồi phát lại |
 | 1911 | Nhà hát Lớn Hà Nội hoàn thành |
-| 1913 | Stravinsky *Le Sacre du printemps* gây náo loạn ở Paris |
+| 1913 | Stravinsky [*Le Sacre du printemps*](/opus/nghe-nhac/stravinsky-sacre/) gây náo loạn ở Paris |
 | 1927 | Cuộc thi Piano Quốc tế Chopin lần đầu tiên ở Warsaw |
 | 1956 | Thành lập Trường Âm nhạc Việt Nam (nay là Học viện Âm nhạc Quốc gia) và Trường Quốc gia Âm nhạc Sài Gòn (nay là Nhạc viện TP.HCM) |
 | 1980 | Đặng Thái Sơn đoạt giải Nhất cuộc thi Chopin |

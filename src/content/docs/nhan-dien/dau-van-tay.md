@@ -11,10 +11,10 @@ Khi đã nhận ra thời kỳ, bước tiếp theo là đoán **tác giả**. M
 : Violin độc tấu điêu luyện; ritornello rõ ràng; nhạc miêu tả (chim, bão). *Kiểm chứng:* [*Bốn Mùa*](/opus/nghe-nhac/vivaldi-mua-xuan/).
 
 **J. S. Bach**
-: **Phức điệu**: nhiều bè độc lập cùng chuyển động, nhất là trong fugue; viết nhiều cho organ và harpsichord, những nhạc cụ hợp với đối âm. *Kiểm chứng:* Brandenburg Concerto, [Fugue BWV 847](/opus/hinh-thuc/fugue/).
+: **Phức điệu**: nhiều bè độc lập cùng chuyển động, nhất là trong fugue; viết nhiều cho organ và harpsichord, những nhạc cụ hợp với đối âm. *Kiểm chứng:* Brandenburg Concerto, [Fugue BWV 847](/opus/hinh-thuc/fugue/) (bài học: [Prelude và fugue Đô thứ BWV 847](/opus/piano/tac-pham/bach-prelude-fugue-do-thu/)).
 
 **Handel**
-: Nhiều hợp xướng (oratorio) và dùng cùng phong cách với opera của ông; trong hợp xướng, kết cấu chuyển giữa **chủ điệu** và **phức điệu**. *Kiểm chứng:* *Messiah*, *Hallelujah*.
+: Nhiều hợp xướng (oratorio) và dùng cùng phong cách với opera của ông; trong hợp xướng, kết cấu chuyển giữa **chủ điệu** và **phức điệu**. *Kiểm chứng:* *Messiah*, [*Hallelujah*](/opus/nghe-nhac/handel-hallelujah/).
 
 ## Cổ điển
 
@@ -22,7 +22,7 @@ Khi đã nhận ra thời kỳ, bước tiếp theo là đoán **tác giả**. M
 : **Hóm hỉnh**: bất ngờ (như hợp âm to đột ngột trong "Surprise"), kết giả; xây cấu trúc lớn từ những môtip ngắn, đơn giản; hay dùng chất dân gian. *Kiểm chứng:* [Giao hưởng số 94](/opus/nghe-nhac/haydn-94/).
 
 **Mozart**
-: Cảm giác về hình thức và sự cân đối; bề ngoài rạng rỡ, vui nhưng có mạch u sầu bên dưới; nhạc opera nới rộng nghệ thuật của ca sĩ; đệm Alberti, như đầu Sonata K. 545. *Kiểm chứng:* [Giao hưởng số 40](/opus/nghe-nhac/mozart-40/), Sonata K. 545.
+: Cảm giác về hình thức và sự cân đối; bề ngoài rạng rỡ, vui nhưng có mạch u sầu bên dưới; nhạc opera nới rộng nghệ thuật của ca sĩ; đệm Alberti, như đầu Sonata K. 545. *Kiểm chứng:* [Giao hưởng số 40](/opus/nghe-nhac/mozart-40/), [Sonata K. 545](/opus/piano/tac-pham/mozart-k545/).
 
 **Beethoven**
 : **Phát triển một ý nhạc nhỏ** qua nhiều biến đổi (xem [bài 30](/opus/nhac-ly/30-phat-trien-motip/)), như phân mảnh chủ đề trong Giao hưởng số 5; dùng nhiều **sforzando**; coda mở rộng thành cao trào; các tác phẩm giai đoạn giữa thường được gọi là "anh hùng", thể hiện đấu tranh. *Kiểm chứng:* [Giao hưởng số 5](/opus/nghe-nhac/beethoven-5/).
@@ -36,7 +36,7 @@ Khi đã nhận ra thời kỳ, bước tiếp theo là đoán **tác giả**. M
 : **Chủ yếu viết cho piano** (mọi tác phẩm đều có piano); **rubato** là một phần lối chơi của ông; điệu nhảy Ba Lan (mazurka, polonaise) và nocturne. *Kiểm chứng:* [Nocturne Op. 9 số 2](/opus/piano/tac-pham/chopin-nocturne-op9-2/).
 
 **Liszt**
-: **Kỹ thuật piano phô diễn**; **chuyển đổi chủ đề**: dùng lại một chủ đề ở nhiều phần với tính cách khác nhau để thống nhất tác phẩm; mở đầu thể loại thơ giao hưởng. *Kiểm chứng:* *Liebestraum* số 3.
+: **Kỹ thuật piano phô diễn**; **chuyển đổi chủ đề**: dùng lại một chủ đề ở nhiều phần với tính cách khác nhau để thống nhất tác phẩm; mở đầu thể loại thơ giao hưởng. *Kiểm chứng:* [*Liebestraum* số 3](/opus/nghe-nhac/liszt-liebestraum/).
 
 **Wagner**
 : **Âm nhạc liền mạch**: "giai điệu bất tận" thay cho sự tách bạch giữa aria và recitative; hòa âm nửa cung dày đặc; dàn nhạc có vai trò và sức mạnh lớn hơn; leitmotif. *Kiểm chứng:* *Tristan und Isolde*, Khúc dạo đầu.

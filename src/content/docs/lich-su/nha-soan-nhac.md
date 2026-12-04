@@ -32,7 +32,7 @@ Linh mục và nghệ sĩ violin người Venice, dạy nhạc nhiều năm tạ
 
 Nghệ sĩ organ bậc thầy, từ năm 1723 làm cantor (giám đốc âm nhạc) ở Leipzig suốt 27 năm cuối đời. Bach là bậc thầy tuyệt đối của **phức điệu** và fugue. Sinh thời ông nổi tiếng nhất với tài chơi organ, và rất ít tác phẩm của ông được in khi ông còn sống; làn sóng "tái khám phá" Bach thường được tính từ năm 1829, khi Mendelssohn dàn dựng lại *Thương khó theo Thánh Matthew*.
 
-**Nghe trước:** [Prelude cung Đô trưởng](/opus/piano/tac-pham/bach-prelude-do/); [Tổ khúc cello số 1](/opus/nghe-nhac/bach-cello-1/); *Brandenburg Concerto số 3*; *Thương khó theo Thánh Matthew*.
+**Nghe trước:** [Prelude cung Đô trưởng](/opus/piano/tac-pham/bach-prelude-do/); [Tổ khúc cello số 1](/opus/nghe-nhac/bach-cello-1/); [*Air* trong Tổ khúc dàn nhạc số 3](/opus/nghe-nhac/bach-air/); *Brandenburg Concerto số 3*; *Thương khó theo Thánh Matthew*.
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#johann-sebastian-bach-16851750).
 
@@ -40,7 +40,7 @@ Nghệ sĩ organ bậc thầy, từ năm 1723 làm cantor (giám đốc âm nh�
 
 Sinh ở Đức cùng năm với Bach, nhưng làm nên sự nghiệp ở London với opera Ý và sau đó là oratorio tiếng Anh.
 
-**Nghe trước:** *Messiah*; *Water Music*; *Music for the Royal Fireworks*.
+**Nghe trước:** *Messiah* ([*Hallelujah*](/opus/nghe-nhac/handel-hallelujah/)); *Water Music*; *Music for the Royal Fireworks*.
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#george-frideric-handel-16851759).
 
@@ -58,7 +58,7 @@ Phục vụ gia đình quý tộc Esterházy gần 30 năm, Haydn được gọi
 
 Thần đồng biểu diễn khắp châu Âu từ năm 6 tuổi, Mozart sống chỉ 35 năm nhưng để lại khoảng 600 tác phẩm ở mọi thể loại. Các tác phẩm được đánh số theo danh mục Köchel (K.).
 
-**Nghe trước:** [Giao hưởng số 40](/opus/nghe-nhac/mozart-40/); *Eine kleine Nachtmusik* K. 525; Concerto piano số 21 K. 467; opera *Cây sáo thần* ([aria Nữ hoàng bóng đêm](/opus/nghe-nhac/mozart-nu-hoang-bong-dem/)).
+**Nghe trước:** [Giao hưởng số 40](/opus/nghe-nhac/mozart-40/); [*Eine kleine Nachtmusik* K. 525](/opus/nghe-nhac/mozart-eine-kleine/); [Concerto piano số 21 K. 467](/opus/nghe-nhac/mozart-concerto-21/); opera *Cây sáo thần* ([aria Nữ hoàng bóng đêm](/opus/nghe-nhac/mozart-nu-hoang-bong-dem/)).
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#wolfgang-amadeus-mozart-17561791).
 
@@ -66,7 +66,7 @@ Thần đồng biểu diễn khắp châu Âu từ năm 6 tuổi, Mozart sống 
 
 Học ở Vienna (có thời gian học với Haydn), Beethoven bắt đầu bị mất thính lực từ khoảng năm 1796; bệnh nặng dần, và từ khoảng năm 1818 khách phải viết câu hỏi vào sổ để ông đọc, rồi ông trả lời bằng lời. Ông là cây cầu từ Cổ điển sang Lãng mạn, đưa giao hưởng và sonata lên quy mô và chiều sâu chưa từng có.
 
-**Nghe trước:** [Giao hưởng số 5](/opus/nghe-nhac/beethoven-5/); Sonata piano *Ánh trăng*; Giao hưởng số 9; [Tứ tấu đàn dây Op. 132](/opus/nghe-nhac/beethoven-op132/).
+**Nghe trước:** [Giao hưởng số 5](/opus/nghe-nhac/beethoven-5/); Sonata piano [*Ánh trăng*](/opus/nghe-nhac/beethoven-moonlight/); Giao hưởng số 9; [Tứ tấu đàn dây Op. 132](/opus/nghe-nhac/beethoven-op132/).
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#ludwig-van-beethoven-17701827).
 
@@ -92,7 +92,7 @@ Thần đồng âm nhạc: viết Bát tấu đàn dây năm 16 tuổi và khúc
 
 Sinh ở Ba Lan, từ năm 1831 sống và làm việc ở Paris. Gần như mọi tác phẩm của Chopin đều cho piano, và ông được xếp vào hàng những "nhà thơ âm thanh" (tone poet) lớn nhất.
 
-**Nghe trước:** [Nocturne Op. 9 số 2](/opus/piano/tac-pham/chopin-nocturne-op9-2/); Ballade số 1; Étude Op. 10 số 3.
+**Nghe trước:** [Nocturne Op. 9 số 2](/opus/piano/tac-pham/chopin-nocturne-op9-2/); [Ballade số 1](/opus/piano/tac-pham/chopin-ballade-1/); [Étude Op. 10 số 3](/opus/nghe-nhac/chopin-etude/).
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#frederic-chopin-18101849).
 
@@ -100,7 +100,7 @@ Sinh ở Ba Lan, từ năm 1831 sống và làm việc ở Paris. Gần như m�
 
 Nhà soạn nhạc, nhà phê bình âm nhạc (ông sáng lập tạp chí âm nhạc *Neue Zeitschrift für Musik* và viết bài ca ngợi Chopin, Brahms), chồng của nghệ sĩ piano [Clara Schumann](/opus/lich-su/nu-nha-soan-nhac/). Âm nhạc piano và ca khúc của ông giàu tưởng tượng, gắn với văn học. Những năm cuối đời ông bị bệnh tâm thần nặng.
 
-**Nghe trước:** *Kinderszenen* Op. 15 (có *Träumerei*); *Dichterliebe* Op. 48; Concerto piano cung La thứ.
+**Nghe trước:** [*Kinderszenen* Op. 15](/opus/nghe-nhac/schumann-kinderszenen/) (có [*Träumerei*](/opus/piano/tac-pham/schumann-traumerei/)); *Dichterliebe* Op. 48; Concerto piano cung La thứ.
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#robert-schumann-18101856).
 
@@ -108,7 +108,7 @@ Nhà soạn nhạc, nhà phê bình âm nhạc (ông sáng lập tạp chí âm 
 
 Một trong những nghệ sĩ piano điêu luyện nhất thế kỷ 19, người tạo ra buổi độc tấu piano (recital) theo kiểu hiện đại và thể loại thơ giao hưởng.
 
-**Nghe trước:** *Liebestraum* số 3; *Hungarian Rhapsody* số 2; Sonata cung Si thứ.
+**Nghe trước:** [*Liebestraum* số 3](/opus/nghe-nhac/liszt-liebestraum/); *Hungarian Rhapsody* số 2; Sonata cung Si thứ.
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#franz-liszt-18111886).
 
@@ -142,7 +142,7 @@ Nhà soạn nhạc Pháp, mất năm 36 tuổi chỉ vài tháng sau khi vở op
 
 Nhà soạn nhạc Nga nổi tiếng với giai điệu dễ nhớ, tác giả của ba vở ballet nổi tiếng bậc nhất thế giới. Dấu vân tay của ông: giai điệu đẹp đến nao lòng, dàn nhạc phối khí rực rỡ nhiều màu sắc, và cảm xúc nồng nhiệt, hướng thẳng vào trái tim.
 
-**Nghe trước:** [*Hồ thiên nga*](/opus/nghe-nhac/tchaikovsky-ho-thien-nga/); Concerto piano số 1; Giao hưởng số 6 *Bi tráng*.
+**Nghe trước:** [*Hồ thiên nga*](/opus/nghe-nhac/tchaikovsky-ho-thien-nga/); Concerto piano số 1; Giao hưởng số 6 *Pathétique*.
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#pyotr-ilyich-tchaikovsky-18401893).
 
@@ -156,7 +156,7 @@ Nhà soạn nhạc Séc đưa chất dân ca vào nhạc giao hưởng. Ông s�
 
 Nhà soạn nhạc Na Uy, đưa dân ca và phong cảnh Bắc Âu vào nhạc cổ điển; nổi tiếng với các tiểu phẩm ngắn (10 tập *Lyric Pieces* cho piano). Dấu vân tay của ông: những tiểu phẩm giàu chất thơ, gắn với dân ca và phong cảnh Na Uy; ông tránh các hình thức lớn như opera hay giao hưởng.
 
-**Nghe trước:** *Peer Gynt*: *Buổi sáng*, *Trong cung điện vua núi*; Concerto piano cung La thứ; *Holberg Suite*.
+**Nghe trước:** *Peer Gynt*: [*Buổi sáng*](/opus/nghe-nhac/grieg-buoi-sang/), *Trong cung điện vua núi*; [Concerto piano cung La thứ](/opus/nghe-nhac/grieg-concerto/); *Holberg Suite*.
 
 **Nhạc cho piano:** xem [Nhà soạn nhạc cho piano](/opus/piano/nha-soan-nhac/#edvard-grieg-18431907).
 

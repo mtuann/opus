@@ -23,7 +23,7 @@ description: "Rondo là hình thức có một đoạn chính (A) quay lại nhi
 
 ## Nghe thêm
 
-- Mozart, chương 3 Sonata piano K. 331, *Rondo alla Turca*: mô phỏng âm nhạc quân đội Ottoman (Janissary), một ví dụ nổi tiếng của thể loại *alla turca*.
+- Mozart, chương 3 Sonata piano K. 331, [*Rondo alla Turca*](/opus/piano/tac-pham/mozart-alla-turca/) (có [hướng dẫn nghe cả sonata](/opus/nghe-nhac/mozart-k331/)): mô phỏng âm nhạc quân đội Ottoman (Janissary), một ví dụ nổi tiếng của thể loại *alla turca*.
 - Chương cuối của nhiều concerto thời Cổ điển, như concerto của Mozart: thường là rondo hoặc sonata – rondo.
 - [Vivaldi *Mùa xuân*](/opus/nghe-nhac/vivaldi-mua-xuan/): hình thức ritornello của concerto Baroque cũng dựa trên ý tưởng "một đoạn quay lại nhiều lần" (ritornello xen với các đoạn độc tấu), xem [Concerto và ritornello](/opus/hinh-thuc/concerto/).
 

@@ -52,7 +52,7 @@ Họ đàn **violin** là xương sống của dàn nhạc Baroque. **Harpsichor
 6. [Bach, Tổ khúc cello số 1](/opus/nghe-nhac/bach-cello-1/).
 7. Bach, *Brandenburg Concerto* số 5.
 8. Bach, *Thương khó theo Thánh Matthew*, hợp xướng mở đầu.
-9. Handel, *Messiah*, *Hallelujah*.
+9. [Handel, *Messiah*, *Hallelujah*](/opus/nghe-nhac/handel-hallelujah/).
 10. Rameau, *Les Indes galantes*, *Les Sauvages*.
 
 **Cách nghe:** để ý bè trầm. Nó gần như không bao giờ dừng lại. Ở các bản thu "phong cách lịch sử" (xem [Đọc tên tác phẩm và bản thu](/opus/nghe-nhac/doc-ten-tac-pham/)), hãy nghe tiếng harpsichord lách tách phía sau.

@@ -12,6 +12,15 @@ lan:
       luot_2: Claude Opus 5.5 (lượt 2 nhánh gom D6-L7, 06/11/2026, ba phần; bổ sung sau review do Claude Sonnet 5.5 làm)
       review: Claude Opus 5.5 (review D6-L7-gom)
       kiem_mau: "Claude Opus 5.5, kiểm thay chủ repo theo lời giao 06/11/2026 (chủ repo không tự kiểm): 8 nhận định mẫu của D6-L7, 8 đúng (doc-ten-tac-pham n10: thêm nguồn COD op. posth. vì trang Dolmetsch không hiện mục ấy), 0 sai (bao-cao/d6-l7-gom/kiem-mau-ket-qua.yml)"
+  - so: 2
+    ngay: null
+    nhanh: mo/rs-16-nghe
+    ma_bam: null
+    nguoi:
+      luot_1: null
+      luot_2: null
+      review: null
+      kiem_mau: null
 ghi_chu: 'Trang gợi ý nghe, không có bản ghi, không có khối abc. Cách tách: mỗi dòng bảng (hay mỗi tâm trạng, nhạc cụ) một nhận định loại ten cho tên tác phẩm, số hiệu, nhạc cụ, giọng (nguồn IMSLP qua API, các tác phẩm còn bản quyền qua MusicBrainz hay Lưu trữ Bartók); cột "Vì sao" và các tâm trạng là lời gợi ý nghe (khuyen-tap), trừ chỗ nói điều kiểm được (Dvořák: đã viết lại, n10). Sửa: n10 (khuyen-tap, đổi chữ), n15, n25, n27. Câu trang khác dẫn tới (tiêu đề "Nghe gì tiếp?", mục "## Theo tâm trạng", gợi ý theo sở thích) giữ nguyên. Không có thuật ngữ mới đáng ghi.'
 nguon:
   - id: imslp-nghe
@@ -47,13 +56,11 @@ nhan_dinh:
     luot_2_nguon: [ "https://imslp.org/wiki/The_Four_Seasons_(Vivaldi,_Antonio)", "https://imslp.org/wiki/Brandenburg_Concerto_No.3_in_G_major,_BWV_1048_(Bach,_Johann_Sebastian)", "https://imslp.org/wiki/Brandenburg_Concerto_No.5_in_D_major,_BWV_1050_(Bach,_Johann_Sebastian)", "https://imslp.org/wiki/Concerto_for_2_Violins_in_A_minor,_RV_522_(Vivaldi,_Antonio)" ]
     luot_2_ghi_chu: "IMSLP: Le quattro stagioni (Vivaldi); Brandenburg Concerto No.3, BWV 1048 và No.5, BWV 1050 (Bach); Concerto for 2 Violins in A minor, RV 522 (L'estro armonico Op.3 No.8)."
   - id: n3
-    cau: 'Bach Prelude cung Đô trưởng → các prelude khác trong Bình quân luật; Bach Goldberg Variations (Aria).'
+    cau: 'Bach Prelude cung Đô trưởng → các prelude khác trong Bình quân luật; Bach Biến tấu Goldberg (Aria).'
     loai: ten
     nguon: [ imslp-nghe ]
-    ket_qua: dung
-    luot_2: dung
-    luot_2_nguon: [ "https://imslp.org/wiki/Das_wohltemperierte_Klavier_I,_BWV_846-869_(Bach,_Johann_Sebastian)", "https://imslp.org/wiki/Goldberg-Variationen,_BWV_988_(Bach,_Johann_Sebastian)" ]
-    luot_2_ghi_chu: "IMSLP: Bình quân luật tập I, BWV 846–869 (24 prelude và fugue, mở đầu bằng Prelude Đô trưởng BWV 846); Goldberg-Variationen BWV 988 gồm Aria và 30 biến tấu."
+    ket_qua: da-sua
+    ghi_chu: 'Phần 16 (04/12/2026): G11: "Goldberg Variations" đổi thành "Biến tấu Goldberg", tên của bản ghi bach-goldberg (đã khóa) và tiêu đề hướng dẫn nghe; nghĩa không đổi.'
   - id: n4
     cau: 'Mozart Eine kleine Nachtmusik → Mozart Divertimento K. 136; Haydn Tứ tấu "Hoàng đế".'
     loai: ten
@@ -140,14 +147,11 @@ nhan_dinh:
     luot_2: dung
     luot_2_ghi_chu: "Khuyên tập: các lý do gợi ý hợp với tác phẩm tương ứng, không có hại."
   - id: n14
-    cau: 'Theo tâm trạng (cần tập trung): Bach Goldberg Variations, bản Glenn Gould năm 1981.'
+    cau: 'Theo tâm trạng (cần tập trung): Bach Biến tấu Goldberg, bản Glenn Gould năm 1981.'
     loai: nam
     nguon: [ mb-gould ]
-    ket_qua: dung
-    ghi_chu: 'MusicBrainz: Gould thu Goldberg năm 1955 và 1981 (bản 1981 phát hành 1982).'
-    luot_2: dung
-    luot_2_nguon: [ "https://musicbrainz.org/release-group/7c8f2d45-d764-347a-9ab9-0aa771a3447d", "https://musicbrainz.org/release/73a2eb0b-95b1-46ca-995b-9a673db148f2" ]
-    luot_2_ghi_chu: "MusicBrainz: nhóm phát hành 'The Goldberg Variations', Glenn Gould, ghi chú '1981 recording', phát hành 1982, CBS Records Masterworks D 37779. Năm 1981 là năm thu, đúng."
+    ket_qua: da-sua
+    ghi_chu: 'MusicBrainz: Gould thu Goldberg năm 1955 và 1981 (bản 1981 phát hành 1982). Phần 16 (04/12/2026): G11: chỉ đổi tên như n3.'
   - id: n15
     cau: 'Theo tâm trạng: Bach các Partita cho đàn phím; Pärt Für Alina.'
     loai: ten
@@ -261,14 +265,24 @@ nhan_dinh:
     luot_2_nguon: [ "https://imslp.org/wiki/Symphony_No.38_in_D_major,_K.504_(Mozart,_Wolfgang_Amadeus)", "https://imslp.org/wiki/Symphony_No.39_in_E-flat_major,_K.543_(Mozart,_Wolfgang_Amadeus)", "https://imslp.org/wiki/Symphony_No.5,_Op.67_(Beethoven,_Ludwig_van)", "https://imslp.org/wiki/Symphony_No.7,_Op.92_(Beethoven,_Ludwig_van)", "https://imslp.org/wiki/Symphony_No.1,_Op.68_(Brahms,_Johannes)", "https://imslp.org/wiki/Pavane,_Op.50_(Faur%C3%A9,_Gabriel)", "https://imslp.org/wiki/La_boh%C3%A8me_(Puccini,_Giacomo)", "https://imslp.org/wiki/Swan_Lake_(ballet),_Op.20_(Tchaikovsky,_Pyotr)", "https://imslp.org/wiki/The_Sleeping_Beauty_(ballet),_Op.66_(Tchaikovsky,_Pyotr)", "https://imslp.org/wiki/The_Nutcracker_(ballet),_Op.71_(Tchaikovsky,_Pyotr)" ]
     luot_2_ghi_chu: "câu đúng: Theo thời lượng: 5 phút cho một nocturne, một prelude hoặc một aria; 15 phút cho một chương giao hưởng hay concerto; 25–45 phút cho trọn một giao hưởng của Mozart, Beethoven, Brahms; 1–3 tiếng cho một vở opera hay ballet trọn vẹn.; Sai nhẹ ở một vế. 'Average Duration' trên IMSLP: Mozart Giao hưởng số 38 là 25 phút, số 39 là 28 phút, tức dưới 30 phút; Beethoven số 5 là 30, số 7 là 38; Brahms số 1 là 45. Các vế khác hợp: Fauré Pavane 5–7 phút; La bohème 2 tiếng; ballet Swan Lake 140, Sleeping Beauty 160, Nutcracker 85 phút. Vế '15 phút cho một chương' là ước lượng ở mức cao (chương đầu Brahms 1 khoảng chừng ấy; phần lớn các chương ngắn hơn), chấp nhận được như quỹ thời gian."
     review: dung
+  - id: n28
+    cau: 'Bảng "Theo tác phẩm bạn đã thích" link tới trang đã có: Mùa xuân, Mùa đông (Bốn Mùa), Prelude Đô trưởng BWV 846, Biến tấu Goldberg, Eine kleine Nachtmusik, Giao hưởng số 5 của Beethoven, Nocturne Op. 9 số 2, Träumerei, Clair de lune, Arabesque số 1 của Debussy, Gymnopédie số 1, Hồ thiên nga, chương Largo của Giao hưởng số 9 Dvořák, Spiegel im Spiegel, Le Sacre du printemps.'
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: "Phần 16 (04/12/2026): G3. Đích: nghe-nhac/vivaldi-mua-xuan, vivaldi-mua-dong, bach-goldberg, mozart-eine-kleine, beethoven-5, tchaikovsky-ho-thien-nga, dvorak-9-largo, part-spiegel, stravinsky-sacre; piano/tac-pham/bach-prelude-do, chopin-nocturne-op9-2, schumann-traumerei, debussy-clair-de-lune, debussy-arabesque-1, satie-gymnopedie. Tên khớp ten của bản ghi (Mùa xuân, chương 1; Mùa đông, chương 1; Giao hưởng số 9, Largo)."
+  - id: n29
+    cau: 'Mục "Theo tâm trạng" và "Theo nhạc cụ" link tới: Biến tấu Goldberg, Concerto piano số 2 của Rachmaninoff, Ballade số 1 của Chopin, Liebestraum số 3 (hướng dẫn nghe), Prélude Đô♯ thứ của Rachmaninoff, Concerto violin Mi thứ của Mendelssohn, Tổ khúc cello số 1 (Prelude).'
+    loai: ve-site
+    ket_qua: dung
+    ghi_chu: "Phần 16 (04/12/2026): G3. Đích: nghe-nhac/bach-goldberg, rachmaninoff-2, liszt-liebestraum, mendelssohn-violin, bach-cello-1; piano/tac-pham/chopin-ballade-1, rachmaninoff-prelude-do-thang-thu."
 khuong_nhac: []
 doi_chu:
   - cu: Giai điệu dân gian Séc, phong cảnh thiên nhiên
     moi: Cùng Dvořák, hoặc một nhà soạn nhạc Séc khác; giai điệu dễ nhớ, dàn nhạc rực rỡ
     ly_do: "n10: bỏ điều kiểm được mà sai cho Giao hưởng số 9."
   - cu: "Cần tập trung làm việc: Bach Goldberg Variations (bản Glenn Gould năm 1981 hoặc bản của các nghệ sĩ khác); Bach các Partita cho piano; Pärt Für Alina."
-    moi: "Cần tập trung làm việc: Bach Goldberg Variations (bản Glenn Gould năm 1981 hoặc bản của các nghệ sĩ khác); Bach các Partita cho đàn phím; Pärt Für Alina."
-    ly_do: "n15: Partita BWV 825–830 viết cho clavier."
+    moi: "Cần tập trung làm việc: Bach Biến tấu Goldberg (bản Glenn Gould năm 1981 hoặc bản của các nghệ sĩ khác); Bach các Partita cho đàn phím; Pärt Für Alina."
+    ly_do: "n15: Partita BWV 825–830 viết cho clavier. Rà soát 12/2026, G3 (phần 16): thêm link tới hướng dẫn nghe, bài học đã có trang; \"Goldberg Variations\" đổi theo tên của bản ghi và trang hướng dẫn nghe (\"Biến tấu Goldberg\", G11)."
   - cu: "Piano: Beethoven Sonata Ánh trăng; Chopin Ballade số 1; Liszt Liebestraum số 3; Rachmaninoff Prélude cung Đô♯ thứ. Violin: Mendelssohn Concerto cung Mi thứ; Bach Chaconne; Massenet Méditation (Thaïs); Sarasate Zigeunerweisen. Cello: Bach Tổ khúc cello số 1, Prelude; Saint-Saëns Thiên nga; Elgar Concerto cello. Guitar: Rodrigo Concierto de Aranjuez, chương 2; Tárrega Recuerdos de la Alhambra; Albéniz Asturias. Giọng hát: Xem Nhập môn opera, Schubert Erlkönig, Handel Hallelujah và Puccini Nessun dorma."
     moi: "Piano: Beethoven Sonata Ánh trăng; Chopin Ballade số 1; Liszt Liebestraum số 3; Rachmaninoff Prélude cung Đô♯ thứ. Violin: Mendelssohn Concerto cung Mi thứ; Bach Chaconne; Massenet Méditation (Thaïs); Sarasate Zigeunerweisen. Cello: Bach Tổ khúc cello số 1, Prelude; Saint-Saëns Thiên nga; Elgar Concerto cello. Guitar: Rodrigo Concierto de Aranjuez, chương 2; Tárrega Recuerdos de la Alhambra; Albéniz Asturias (nguyên bản cho piano; nghe bản chuyển soạn cho guitar). Giọng hát: Xem Nhập môn opera, Schubert Erlkönig, Handel Hallelujah và Puccini Nessun dorma."
     ly_do: "n25: IMSLP Suite española Op. 47."
@@ -284,3 +298,16 @@ doi_chu:
   - cu: 30–45 phút
     moi: 25–45 phút
     ly_do: 'n27 (lượt 2, review D6-L7-gom): IMSLP, Giao hưởng số 38 của Mozart 25 phút.'
+  - cu: Vivaldi Bốn Mùa
+    moi: Vivaldi Bốn Mùa (Mùa xuân, Mùa đông)
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): thêm link tới hướng dẫn nghe, bài học đã có trang; "Goldberg Variations" đổi theo tên của bản ghi và trang hướng dẫn nghe ("Biến tấu Goldberg", G11).'
+  - cu: Các prelude khác trong Bình quân luật; Bach Goldberg Variations (Aria)
+    moi: Các prelude khác trong Bình quân luật; Bach Biến tấu Goldberg (Aria)
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): thêm link tới hướng dẫn nghe, bài học đã có trang; "Goldberg Variations" đổi theo tên của bản ghi và trang hướng dẫn nghe ("Biến tấu Goldberg", G11).'
+  - cu: Dvořák Giao hưởng số 9
+    moi: Dvořák Giao hưởng số 9 (chương Largo)
+    ly_do: 'Rà soát 12/2026, G3 (phần 16): thêm link tới hướng dẫn nghe, bài học đã có trang; "Goldberg Variations" đổi theo tên của bản ghi và trang hướng dẫn nghe ("Biến tấu Goldberg", G11).'
+mo_khoa:
+  - ngay: 2026-12-04
+    nhanh: mo/rs-16-nghe
+    ly_do: "rà soát 12/2026, phần 16 (G3): thêm link tới hướng dẫn nghe, bài học đã có trang"
