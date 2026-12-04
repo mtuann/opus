@@ -179,13 +179,13 @@ test('tuDien: bảng của một nhóm giống hệt bảng Markdown viết tay 
 	}).html.trim();
 	assert.equal(tuDien('Tốc độ', ds), tay);
 	const la = tuDien('Lạ', ds);
-	assert.match(la, /<td>x \| y<\/td>/);
+	assert.match(la, /<td[^>]*>x \| y<\/td>/);
 	assert.match(la, /&lt;b&gt;đậm&lt;\/b&gt; <a href="\/opus\/nhac-ly\/">link<\/a> xấu/);
 	assert.throws(() => tuDien('Không có', ds), /::tu-dien: không có thuật ngữ nào thuộc nhóm "Không có".*\(có: Tốc độ; Cường độ; Lạ\)/);
 	assert.throws(() => tuDien('', ds), /::tu-dien cần nhom/);
 	// dữ liệu thật: mọi nhóm dựng được, cột đầu là "Thuật ngữ" (thẻ ghi nhớ đọc các bảng này)
 	const { thuatNgu } = duLieuCho('nhac-ly/tu-dien', { khoa: { trang: {}, ban_ghi: {} } });
-	for (const nhom of new Set(thuatNgu.map((r) => r.nhom))) assert.match(tuDien(nhom, thuatNgu), /^<table>\s*<thead>\s*<tr>\s*<th>Thuật ngữ<\/th>/, nhom);
+	for (const nhom of new Set(thuatNgu.map((r) => r.nhom))) assert.match(tuDien(nhom, thuatNgu), /^<table[^>]*>\s*<thead[^>]*>\s*<tr[^>]*>\s*<th[^>]*>Thuật ngữ<\/th>/, nhom);
 });
 
 test('tuDien ở trang đã khóa: chỉ đọc trường đã khóa của bản ghi thuật ngữ, đọc trường chưa khóa thì build hỏng', () => {

@@ -123,7 +123,7 @@ test('trang đã khóa: ::dong-thoi-gian, ::bang-nha-soan-nhac, lifespans chỉ 
 	assert.match(dung('::dong-thoi-gian{nguoi="part,bach"}', { khoa: khoa('khoang,mat,sinh,ten,thoi_ky') }), /<title>Johann Sebastian Bach \(1685–1750\), Baroque<\/title>/);
 	assert.throws(() => dung('::bang-nha-soan-nhac{nguoi="bach"}', { khoa: khoa('mat,sinh,ten,thoi_ky') }), /du-lieu\/nha-soan-nhac\/bach#khoang/);
 	// trang chưa khóa: đọc được mọi trường
-	assert.match(dung('::bang-nha-soan-nhac{nguoi="bach"}', { trang: 'lich-su/opera' }), /<td>Johann Sebastian Bach<\/td>/);
+	assert.match(dung('::bang-nha-soan-nhac{nguoi="bach"}', { trang: 'lich-su/opera' }), /<td[^>]*>Johann Sebastian Bach<\/td>/);
 	// lifespans dựng bằng duLieuCho(trang): trang khóa mà người chưa khóa thì build hỏng
 	const nguoiKhoa = duLieuCho('lich-su/nha-soan-nhac', { khoa: { trang: { 'lich-su/nha-soan-nhac': 'sha256:x' }, ban_ghi: {} } }).nguoi;
 	assert.throws(() => veVongDoi(chonNguoi(docDanhSach(NGUOI_VONG_DOI), nguoiKhoa)), /trang đã khóa lich-su\/nha-soan-nhac hiện trường chưa khóa du-lieu\/nha-soan-nhac\/strozzi#/);
@@ -132,8 +132,8 @@ test('trang đã khóa: ::dong-thoi-gian, ::bang-nha-soan-nhac, lifespans chỉ 
 test('::dong-thoi-gian, ::bang-nha-soan-nhac: bảng dùng lại danh sách của biểu đồ trước nó; thiếu nguoi, thuộc tính lạ thì build hỏng', () => {
 	const html = dung('::dong-thoi-gian{nguoi="part,bach:J. S. Bach"}\n\nchữ\n\n::bang-nha-soan-nhac');
 	assert.equal((html.match(/<rect class="oz-dtg-thanh"/g) ?? []).length, 2);
-	assert.match(html, /<td>Arvo Pärt<\/td>\s*<td>1935<\/td>\s*<td><\/td>/);
-	assert.match(html, /<td>J. S. Bach<\/td>\s*<td>1685<\/td>\s*<td>1750<\/td>\s*<td>Baroque<\/td>/);
+	assert.match(html, /<td[^>]*>Arvo Pärt<\/td>\s*<td[^>]*>1935<\/td>\s*<td[^>]*><\/td>/);
+	assert.match(html, /<td[^>]*>J. S. Bach<\/td>\s*<td[^>]*>1685<\/td>\s*<td[^>]*>1750<\/td>\s*<td[^>]*>Baroque<\/td>/);
 	assert.throws(() => dung('::bang-nha-soan-nhac'), /không có nguoi mà trước nó trong trang không có ::dong-thoi-gian/);
 	assert.throws(() => dung('::dong-thoi-gian'), /::dong-thoi-gian thiếu thuộc tính nguoi/);
 	assert.throws(() => dung('::dong-thoi-gian{nguoi="bach" tu="1650"}'), /không nhận thuộc tính tu/);
@@ -188,8 +188,8 @@ test('bản build: trang dòng thời gian có biểu đồ và bảng từ dữ
 	assert.doesNotMatch(html, /oz-chua-co/);
 	assert.equal((html.match(/<rect class="oz-dtg-thanh"/g) ?? []).length, 52);
 	assert.equal((html.match(/oz-dtg-con-song/g) ?? []).length, 5);
-	assert.match(html, /<td>Guillaume de Machaut<\/td>\s*<td>~1300<\/td>/);
-	assert.match(html, /<td>J. S. Bach<\/td>/);
+	assert.match(html, /<td[^>]*>Guillaume de Machaut<\/td>\s*<td[^>]*>~1300<\/td>/);
+	assert.match(html, /<td[^>]*>J. S. Bach<\/td>/);
 	const n = path.join(ROOT, 'dist/lich-su/nha-soan-nhac/index.html');
 	if (fs.existsSync(n)) assert.match(fs.readFileSync(n, 'utf8'), /aria-label="Biểu đồ vòng đời các nhà soạn nhạc từ năm 1650/);
 });
