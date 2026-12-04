@@ -67,10 +67,10 @@ Quy luật này **giống nhau ở mọi giọng trưởng**: I, IV, V luôn tr�
 X:1
 T:7 hợp âm của Đô trưởng
 L:1/4
-M:7/4
+M:4/4
 Q:1/4=90
 K:C
-[CEG] [DFA] [EGB] [FAc] [GBd] [Ace] [Bdf] |]
+[CEG]4 | [DFA]4 | [EGB]4 | [FAc]4 | [GBd]4 | [Ace]4 | [Bdf]4 |]
 ```
 
 ## Hợp âm trong giọng thứ
@@ -86,7 +86,7 @@ Giọng thứ xây hợp âm từ gam thứ tự nhiên, riêng bậc V và vii�
 Khám phá mọi hợp âm trên [bàn phím piano](/opus/luyen-tap/ban-phim/) và luyện nghe với [công cụ nhận biết hợp âm](/opus/luyen-tai/nghe-hop-am/#luyen-voi-cong-cu).
 
 :::tip[Trên phím đàn]
-Hợp âm ba ở thế gốc: tay phải ngón **1-3-5**, tay trái **5-3-1**. Chơi khối, rồi rải từng nốt, rồi thử các hình đệm (Alberti, valse) ở [Hợp âm, hợp âm rải và hình đệm](/opus/piano/hop-am-rai/).
+Hợp âm ba ở thể gốc: tay phải ngón **1-3-5**, tay trái **5-3-1**. Chơi khối, rồi rải từng nốt, rồi thử các hình đệm (Alberti, valse) ở [Hợp âm, hợp âm rải và hình đệm](/opus/piano/hop-am-rai/).
 :::
 
 ## Bài tập
@@ -106,7 +106,22 @@ Hợp âm ba ở thế gốc: tay phải ngón **1-3-5**, tay trái **5-3-1**. C
 [Nhận biết hợp âm](/opus/luyen-tai/nghe-hop-am/#luyen-voi-cong-cu) bộ 4 loại hợp âm ba, và [xây hợp âm](/opus/luyen-tap/xay-hop-am/).
 :::
 
+```abc
+X:4
+T:Khuông cho câu hỏi 1
+L:1/4
+M:4/4
+Q:1/4=80
+K:C
+[D^FA]4 |]
+```
+
 ```quiz
+? Hợp âm ở khuông ngay trên là loại gì?
++ Trưởng
+- Thứ
+- Giảm
+> Ba nốt Rê – Fa♯ – La: Rê – Fa♯ là quãng 3 trưởng, Fa♯ – La là quãng 3 thứ, nên đây là hợp âm trưởng (D).
 ? Hợp âm thứ được cấu tạo thế nào (từ dưới lên)?
 - 3 trưởng + 3 thứ
 + 3 thứ + 3 trưởng
@@ -117,11 +132,6 @@ Hợp âm ba ở thế gốc: tay phải ngón **1-3-5**, tay trái **5-3-1**. C
 - vi
 + vii°
 > Ví dụ trong Đô trưởng: Si – Rê – Fa.
-? Hợp âm Đô – Mi – Sol♯ là loại gì?
-- Trưởng
-+ Tăng
-- Giảm
-> Hai quãng 3 trưởng chồng lên nhau: hợp âm tăng.
 ? Vì sao giọng thứ nâng bậc 7 khi xây hợp âm bậc V?
 + Để bậc V có cảm âm và trở thành hợp âm trưởng
 - Để hợp âm bậc I trở thành trưởng

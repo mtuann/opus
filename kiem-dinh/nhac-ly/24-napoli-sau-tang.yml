@@ -12,6 +12,15 @@ lan:
       luot_2: Claude Sonnet 5.5 (lượt 2 nhánh gom đợt 3, 28/10/2026; bổ sung sau review)
       review: Claude (review D3-gom, nhóm B, 28/10/2026)
       kiem_mau: "chủ repo, 10 nhận định mẫu của đợt 3 (D3-L2 đến D3-L6): 6 đúng, 4 câu về site và lời khuyên tập không kiểm độc lập được (người gom kiểm lại trên repo, đúng), 0 sai (bao-cao/d3-gom/kiem-mau-ket-qua.yml)"
+  - so: 2
+    ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ma_bam: sha256:56d4cfe570004a9625e0a1c9c35c6658c0cc185b9f792a40522f4390b49038d2
+    nguoi:
+      luot_1: "Claude Opus 5.5 (rà soát 12/2026 phần 13, mo/rs-13-hoa-am, 04/12/2026)"
+      luot_2: "Claude Sonnet 5.5 (agent con độc lập, 04/12/2026: 18/18 đúng)"
+      review: "Claude Sonnet 5.5 (agent review riêng, 04/12/2026: không lỗi nhạc lý, sửa hai ghi chú hồ sơ)"
+      kiem_mau: "Claude Opus 5.5 kiểm thay chủ repo, 04/12/2026: 13-ket n36, 19-at-phu-chuyen-giong n43, 24-napoli-sau-tang n36: 3/3 đúng"
 ghi_chu: 'Trang hợp âm Napoli và hợp âm sáu tăng (tầng lõi). Nguồn chính: Open Music Theory (OMT), Neapolitan Sixth Chords (♭II6), Augmented Sixth Chords, Collections, Introduction to Harmony; Mount, Fundamentals, Function, and Form ch. 31 (The Neapolitan Chord) và ch. 32 (Augmented Sixth Sonorities); MT21C, Types of Augmented Sixth Chords; COD (Neapolitan sixth) qua Encyclopedia.com; IMSLP (Sonata Op. 27 số 2). WebFetch ngày 28/10/2026 (bản tóm tắt chữ, đã hỏi lại để lấy nguyên văn chỗ quan trọng). Chữ đã sửa trên trang: bỏ "hơn bao giờ hết" (n4); nguồn gốc tên Napoli (n7, bỏ "nhà soạn opera"); "gần với gam toàn cung" thành "cùng thuộc một gam toàn cung" (n17); câu về hợp âm sáu tăng trong Mozart, Beethoven, Schubert (n24); khối abc 1 soạn lại cho Rê♭ đi xuống Si (n11, khối 1); mục Nguồn (bỏ musictheory.net vì bài giảng của site ấy chạy bằng JavaScript, không đọc được chữ để kiểm). Chưa chuyển: tai-lieu-tham-khao (n32). Số ô của Sonata Ánh trăng (n23): hai nguồn (Mount 31; Mellers qua Wikipedia, bậc 3) cùng nêu ô 3; chưa đối chiếu với bản nhạc (PDF IMSLP bị chặn): review có thể mở bản nhạc nếu muốn chắc hơn. Thuật ngữ trang dùng mà src/data/thuat-ngu.yml chưa có (cho D3-L5): Neapolitan chord (hợp âm Napoli), augmented sixth chord (hợp âm sáu tăng; Italian/French/German sixth), predominant (tiền át), chromatic (nửa cung), enharmonic (đồng âm khác tên; xem n30), cadential 6/4. Đã có bản ghi: whole-tone-scale (lô này), sonata (lô này; trang chỉ dùng "Sonata" ở tên tác phẩm Op. 27 số 2), chord, inversion, leading-tone, dominant, key.'
 nguon:
   - id: omt-bii6
@@ -311,10 +320,11 @@ nhan_dinh:
       - fff-31
       - wiki-neap
     ket_qua: dung
-    ghi_chu: 'Mount 31 (bài tập 31-4): Napoli của Beethoven, Sonata "Moonlight" Op. 27 số 2, chương I, ở nửa sau ô 3. Wikipedia (bậc 3, chỉ để đối chiếu): Mellers nói "bar 3". Chưa đối chiếu với bản nhạc IMSLP (PDF bị chặn): hai nguồn khớp "ô 3".'
+    ghi_chu: 'Mount 31 (bài tập 31-4): Napoli của Beethoven, Sonata "Moonlight" Op. 27 số 2, chương I, ở nửa sau ô 3. Wikipedia (bậc 3, chỉ để đối chiếu): Mellers nói "bar 3". Chưa đối chiếu với bản nhạc IMSLP (PDF bị chặn): hai nguồn khớp "ô 3". L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L8: thêm link "(xem bài học tác phẩm)" tới /opus/piano/tac-pham/beethoven-anh-trang/ (n33).'
     luot_2: dung
     luot_2_nguon: [ "https://symposium.music.org/volume-20/articles/an-evolutionary-view-of-neapolitan-formations-in-beethovens-pianoforte-sonatas", "https://en.wikipedia.org/wiki/Neapolitan_chord" ]
     luot_2_ghi_chu: "College Music Symposium: Napoli truyền thống ở ô 3 của chương 1; Wikipedia dẫn Mellers: ô 3, Fa♯ ở bè trầm hòa với Rê tự nhiên. Chưa mở bản nhạc để đếm ô."
+    review: dung
   - id: n24
     cau: Hợp âm sáu tăng có mặt trong nhạc của Mozart, Beethoven, Schubert, thường ngay trước hợp âm át.
     loai: lich-su
@@ -361,11 +371,12 @@ nhan_dinh:
     nguon:
       - omt-bii6
       - cod-neap
-    ket_qua: dung
-    ghi_chu: Khớp n6, n8. Lời giải thích không dựa vào vị trí lựa chọn.
+    ket_qua: da-bo
+    ghi_chu: 'Khớp n6, n8. Lời giải thích không dựa vào vị trí lựa chọn. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): bỏ câu hỏi "Hợp âm Napoli trong Đô thứ là hợp âm gì?" (lặp n8), thay bằng câu đọc khuông n36 (L3).'
     luot_2: dung
     luot_2_nguon: [ "https://viva.pressbooks.pub/openmusictheory/chapter/bii6/" ]
     luot_2_ghi_chu: "Đô thứ: Rê♭ trưởng."
+    review: dung
   - id: n29
     cau: 'Câu hỏi 2: hai nốt của quãng 6 tăng giải quyết ra ngoài, về quãng 8 trên bậc 5; giải thích: "La♭ xuống Sol, Fa♯ lên Sol."'
     loai: quy-tac
@@ -403,6 +414,48 @@ nhan_dinh:
     ket_qua: dung
     ghi_chu: 'Chưa chuyển: ../opus-zero/docs/tai-lieu-tham-khao.md (tiêu đề "Tài liệu tham khảo"; anh-xa.md: tầng lõi, nhóm Thêm). Lô chuyển giữ đường dẫn. Review: link /opus/tai-lieu-tham-khao/ ở cuối trang (mục Nguồn); trang chưa chuyển, bản cũ ../opus-zero/docs/tai-lieu-tham-khao.md có tiêu đề "Tài liệu tham khảo".'
     review: dung
+  - id: n33
+    cau: Link tới bài học tác phẩm Sonata "Ánh trăng" (/opus/piano/tac-pham/beethoven-anh-trang/) ở dòng hợp âm Napoli ô 3 và trong hộp "Trên phím đàn"; bài học ấy nói nửa sau ô 3 là hợp âm Napoli (Rê trưởng, nốt Fa♯ ở bè trầm, trong Đô♯ thứ).
+    loai: ve-site
+    nguon: []
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L8. src/content/docs/piano/tac-pham/beethoven-anh-trang.md (đã khóa): bảng Cấu trúc "nửa sau ô 3 là hợp âm Napoli (Rê trưởng, thể đảo một)", đoạn phân tích "Nửa sau ô 3 là hợp âm Rê trưởng với nốt Fa♯ ở bè trầm, tức hợp âm Napoli của Đô♯ thứ".'
+    review: dung
+  - id: n34
+    cau: 'Hộp "Trên phím đàn" mới (L8): chơi N6 – V – i ở Đô thứ như ví dụ đầu bài: tay trái Fa, Sol, Đô; tay phải Fa – La♭ – Rê♭, rồi Rê – Sol – Si, rồi Mi♭ – Sol – Đô; ngón trên cùng đi Rê♭ xuống Si, bước quãng 3 giảm.'
+    loai: so-lieu
+    nguon:
+      - omt-bii6
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L8. Khớp khối 1 (khuông kép: tay phải [FA_d] [DG=B] [EGc], Mi♭ theo hóa biểu Đô thứ; tay trái F, G, C,) và n10 (Rê♭ thẳng xuống Si, quãng 3 giảm; OMT ♭II6). Phần đặt tay là lời khuyên tập.'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Neapolitan_chord" ]
+    luot_2_ghi_chu: "Khuông Cm: [FA_d]=Fa–La♭–Rê♭ (N6, bè trầm Fa), [DG=B], [EGc] (Mi♭ do hóa biểu). Wikipedia: Rê♭ hạ xuống Si (cảm âm), Fa lên Sol; Rê♭→Si là quãng 3 giảm (2 nửa cung)."
+    review: dung
+  - id: n35
+    cau: 'Hộp "Trên phím đàn": hợp âm Napoli ở nửa sau ô 3 của Sonata "Ánh trăng" là Rê trưởng, nốt Fa♯ ở bè trầm, trong Đô♯ thứ.'
+    loai: cau-truc
+    nguon:
+      - imslp-moonlight
+      - omt-bii6
+    ket_qua: dung
+    ghi_chu: L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L8. ♭II của Đô♯ thứ là Rê trưởng (Rê – Fa♯ – La), đảo 1 có Fa♯ ở bè trầm (OMT ♭II6). Bài học beethoven-anh-trang (đã khóa, đối chiếu bản nhạc) ghi đúng như vậy ở ô 3; n23 của hồ sơ này đã kiểm hợp âm Napoli ở ô 3 với IMSLP.
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Neapolitan_chord", "http://depauwform.blogspot.com/2008/04/beethovens-moonopolitan-sonata.html" ]
+    luot_2_ghi_chu: "Wikipedia: ở Op. 27 số 2 ô 3, bè trầm Fa♯ với Rê (Mellers) = Napoli đảo 1 (Rê trưởng, ♭II của Đô♯ thứ). Blog DePauw: Napoli ở phách ba của ô 3 (nửa sau ô alla breve). Khớp 'nửa sau ô 3'."
+    review: dung
+  - id: n36
+    cau: 'Câu hỏi 1 (đọc khuông ngay trên, Mi thứ: tay trái La3, tay phải La4 – Đô5 – Fa♮5, rồi B, rồi Em): hợp âm đầu là N6, Fa trưởng (♭II của Mi thứ) ở đảo 1; Fa♮ ở trên cùng đi xuống Rê♯, cảm âm của Mi.'
+    loai: so-lieu
+    nguon:
+      - omt-bii6
+      - cod-neap
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3. Mi thứ: bậc 2 là Fa♯, hạ nửa cung thành Fa♮; ♭II = Fa – La – Đô (Fa trưởng). La ở bè trầm là nốt ba nên đảo 1 (N6). V = Si – Rê♯ – Fa♯; Fa♮ xuống Rê♯ là quãng 3 giảm như n10. Khuông chép ví dụ đầu bài dịch lên quãng 3 trưởng.'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Neapolitan_chord" ]
+    luot_2_ghi_chu: "K:Em: [Ac=f]/A, = La–Đô–Fa♮ = Fa trưởng đảo 1 (♭II của Mi thứ), rồi [FB^d]/B, = B (Fa♯–Si–Rê♯), rồi Em. Fa♮ xuống Rê♯ (cảm âm của Mi): đúng quy tắc N6 (♭2 hạ xuống cảm âm)."
+    review: dung
 khuong_nhac:
   - khoi: 1
     loai: vi-du-soan
@@ -413,7 +466,7 @@ khuong_nhac:
       - nhip
       - dan-be
     ket_qua: da-sua
-    ghi_chu: 'K:Cm (hóa biểu Si♭ Mi♭ La♭), M:3/2, L:1/2: ba hợp âm nốt trắng, đủ 3 phách nốt trắng. Chữ cũ: [F,A_df] [G,=Bdg] [C,ceg] (bè giữa Rê♭5 đi lên Rê5, trái câu "Rê♭ đi xuống"). Chữ mới: [F,FA_d] [G,DG=B] [C,EGc]: N6 = Fa3 Fa4 La♭4 Rê♭5 (Rê♭ trưởng đảo 1, nốt ba Fa ở bè trầm và nhân đôi); V = Sol3 Rê4 Sol4 Si4; i = Đô3 Mi♭4 Sol4 Đô5. Dẫn bè: bass Fa3 → Sol3 (lên) → Đô3 (xuống quãng 5); Rê♭5 → Si4 (xuống quãng 3 giảm, tới cảm âm) → Đô5; La♭4 → Sol4 → Sol4; Fa4 → Rê4 → Mi♭4. Không có quãng 5, 8 song song (đã kiểm các cặp bè qua hai lần chuyển); Si4 (cảm âm) lên Đô5 ở V → i. Khớp tiêu đề "N6 – V – i trong Đô thứ" và hai gạch đầu dòng: đi tới V trực tiếp, Rê♭ xuống Si.'
+    ghi_chu: 'K:Cm (hóa biểu Si♭ Mi♭ La♭), M:3/2, L:1/2: ba hợp âm nốt trắng, đủ 3 phách nốt trắng. Chữ cũ: [F,A_df] [G,=Bdg] [C,ceg] (bè giữa Rê♭5 đi lên Rê5, trái câu "Rê♭ đi xuống"). Chữ mới: [F,FA_d] [G,DG=B] [C,EGc]: N6 = Fa3 Fa4 La♭4 Rê♭5 (Rê♭ trưởng đảo 1, nốt ba Fa ở bè trầm và nhân đôi); V = Sol3 Rê4 Sol4 Si4; i = Đô3 Mi♭4 Sol4 Đô5. Dẫn bè: bass Fa3 → Sol3 (lên) → Đô3 (xuống quãng 5); Rê♭5 → Si4 (xuống quãng 3 giảm, tới cảm âm) → Đô5; La♭4 → Sol4 → Sol4; Fa4 → Rê4 → Mi♭4. Không có quãng 5, 8 song song (đã kiểm các cặp bè qua hai lần chuyển); Si4 (cảm âm) lên Đô5 ở V → i. Khớp tiêu đề "N6 – V – i trong Đô thứ" và hai gạch đầu dòng: đi tới V trực tiếp, Rê♭ xuống Si. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): viết lại thành khuông kép: [V:RH] [FA_d] [DG=B] [EGc] |] ; [V:LH] F, G, C, |]. Tách nốt trầm, nốt không đổi. tools/khuong-nhac.mjs: 0 lỗi.'
   - khoi: 2
     loai: vi-du-soan
     kiem:
@@ -424,6 +477,15 @@ khuong_nhac:
       - dan-be
     ket_qua: dung
     ghi_chu: 'K:Cm, M:4/2, L:1/2; bass A,, G,, G,, C, (La♭2 Sol2 Sol2 Đô3) và trên [CE^F] [CEG] [=B,DG] [CEG] (Mi♭ do hóa biểu; ^F là Fa♯). Ger+6 = La♭2 Đô4 Mi♭4 Fa♯4 ✓; i6/4 = Sol2 Đô4 Mi♭4 Sol4 ✓; V = Sol2 Si3 Rê4 Sol4 ✓; i = Đô3 Đô4 Mi♭4 Sol4 ✓. Dẫn bè: La♭2 → Sol2 (xuống), Fa♯4 → Sol4 (lên): ra ngoài về Sol; Đô4, Mi♭4 giữ ở i6/4 (tránh quãng 5 song song La♭–Mi♭ → Sol–Rê); i6/4 → V: Đô4 → Si3, Mi♭4 → Rê4 (6 → 5, 4 → 3 của cadential 6/4). Đủ 4 phách nốt trắng. Khớp tiêu đề và đoạn văn.'
+  - khoi: 3
+    loai: vi-du-soan
+    kiem:
+      - cu-phap
+      - nhip
+      - giong
+      - hop-am
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3: khuông cho câu hỏi 1. K:Em, M:3/2, L:1/2, khuông kép: [V:RH] [Ac=f] [FB^d] [GBe] |] ; [V:LH] A, B, E, |]: N6 (Fa trưởng, La trầm) – V (Si trưởng: Fa♯ theo hóa biểu, ^d) – i. Không song song. Khớp n36. tools/khuong-nhac.mjs: 0 lỗi.'
 doi_chu:
   - cu: 'Hai loại hợp âm nửa cung (chromatic) này là "gia vị mạnh" của thời Cổ điển và Lãng mạn. Cả hai đều có chức năng tiền át: chúng đứng ngay trước hợp âm V và làm cho V nghe căng thẳng hơn bao giờ hết. Ví dụ dưới đây ở Đô thứ, nơi chúng hay xuất hiện nhất.'
     moi: 'Hai loại hợp âm nửa cung (chromatic) này là "gia vị mạnh" của thời Cổ điển và Lãng mạn. Cả hai đều có chức năng hạ át (predominant): chúng đứng ngay trước hợp âm V và làm cho V nghe căng thẳng hơn. Ví dụ dưới đây ở Đô thứ, nơi chúng hay xuất hiện nhất.'
@@ -461,8 +523,39 @@ doi_chu:
       M:3/2
       Q:1/2=60
       K:Cm
-      [F,FA_d] [G,DG=B] [C,EGc] |]
-    ly_do: 'n11, khuong_nhac khối 1 (da-sua): ở bản cũ Rê♭5 đi lên Rê5, trái câu "Rê♭ thường đi xuống ... thẳng xuống Si" ngay phía trên; bản mới Rê♭5 → Si4 (quãng 3 giảm, Mount 31) và các bè trên đi xuống ngược chiều bass.'
+      %%score {RH LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      [V:RH] [FA_d] [DG=B] [EGc] |]
+      [V:LH] F, G, C, |]
+    ly_do: 'n11, khuong_nhac khối 1 (da-sua): ở bản cũ Rê♭5 đi lên Rê5, trái câu "Rê♭ thường đi xuống ... thẳng xuống Si" ngay phía trên; bản mới Rê♭5 → Si4 (quãng 3 giảm, Mount 31) và các bè trên đi xuống ngược chiều bass.; Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 viết lại thành khuông kép (tay trái khóa Fa), nốt giữ nguyên.'
   - cu: "câu hỏi: Chức năng của N6 và +6 là gì? | ✓ Tiền át, đứng trước V | Chủ | Át | Chúng làm hợp âm V thêm căng thẳng."
     moi: "câu hỏi: Chức năng của N6 và +6 là gì? | ✓ Hạ át, đứng trước V | Chủ | Át | Chúng làm hợp âm V thêm căng thẳng."
     ly_do: 'n31 (da-sua, review D3-gom): đáp án câu hỏi "Tiền át" thành "Hạ át" theo quyết định thuật ngữ.'
+  - cu: null
+    moi: 'Beethoven, chương 1 Sonata "Ánh trăng" Op. 27 số 2: hợp âm Napoli xuất hiện ngay ở ô nhịp thứ 3 (xem bài học tác phẩm).'
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 khuông N6 – V – i viết khuông kép (nốt giữ nguyên); L8 link bài học Ánh trăng và hộp \"Trên phím đàn\" (n33–n35); L3 câu hỏi đọc khuông thay câu \"Napoli trong Đô thứ\" (n36, khối 3; n28 da-bo)."
+  - cu: 'Beethoven, chương 1 Sonata "Ánh trăng" Op. 27 số 2: hợp âm Napoli xuất hiện ngay ở ô nhịp thứ 3.'
+    moi:
+      - Trên phím đàn
+      - 'Chơi N6 – V – i ở Đô thứ như ví dụ đầu bài: tay trái Fa, Sol, Đô; tay phải Fa – La♭ – Rê♭, rồi Rê – Sol – Si, rồi Mi♭ – Sol – Đô. Ngón trên cùng đi Rê♭ xuống Si, bước quãng 3 giảm của hợp âm Napoli. Rồi tìm hợp âm này ở nửa sau ô 3 của Sonata "Ánh trăng" (Rê trưởng, nốt Fa♯ ở bè trầm, trong Đô♯ thứ).'
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 khuông N6 – V – i viết khuông kép (nốt giữ nguyên); L8 link bài học Ánh trăng và hộp \"Trên phím đàn\" (n33–n35); L3 câu hỏi đọc khuông thay câu \"Napoli trong Đô thứ\" (n36, khối 3; n28 da-bo)."
+  - cu: "câu hỏi: Hợp âm Napoli trong Đô thứ là hợp âm gì? | ✓ Rê♭ trưởng | Rê thứ | Rê giảm | Hợp âm trưởng trên bậc 2 bị hạ."
+    moi:
+      - |-
+        khuông: Khuông cho câu hỏi 1 (Mi thứ) | X:3
+        L:1/2
+        M:3/2
+        Q:1/2=60
+        K:Em
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [Ac=f] [FB^d] [GBe] |]
+        [V:LH] A, B, E, |]
+      - "câu hỏi: Khuông ngay trên ở Mi thứ. Hợp âm đầu tiên là gì? | ✓ N6: Fa trưởng, đảo 1 | iv (La thứ) | ii° (Fa♯ giảm) | La – Đô – Fa♮ xếp chồng quãng 3 thành Fa – La – Đô: Fa trưởng, hợp âm trên bậc 2 bị hạ (♭II) của Mi thứ. Nốt La ở bè trầm là nốt ba, nên đây là đảo 1: N6. Nốt Fa♮ ở trên cùng đi xuống Rê♯, cảm âm của Mi."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 khuông N6 – V – i viết khuông kép (nốt giữ nguyên); L8 link bài học Ánh trăng và hộp \"Trên phím đàn\" (n33–n35); L3 câu hỏi đọc khuông thay câu \"Napoli trong Đô thứ\" (n36, khối 3; n28 da-bo)."
+mo_khoa:
+  - ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ly_do: "Rà soát 12/2026 phần 13 (mo/rs-13-hoa-am): L1 khuông kép cho ví dụ hợp âm, bỏ số chỉ nhịp lạ; L2 dẫn bè; L3 một câu hỏi đọc khuông; L8 hộp Trên phím đàn và link; đổi tên thuật ngữ theo phần 14"

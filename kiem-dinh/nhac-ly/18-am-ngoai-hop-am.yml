@@ -21,6 +21,15 @@ lan:
       luot_2: "không cần (câu ve-site, thủ tục hình)"
       review: "Claude Opus 5.5 (soát hình 2C, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
       kiem_mau: "Claude Opus 5.5 (soát hình 2C, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ma_bam: sha256:02514552172d5d88e32dfe621a224474b892b4740a60d0d2d9899faea80563e8
+    nguoi:
+      luot_1: "Claude Opus 5.5 (rà soát 12/2026 phần 13, mo/rs-13-hoa-am, 04/12/2026)"
+      luot_2: "Claude Sonnet 5.5 (agent con độc lập, 04/12/2026: 18/18 đúng)"
+      review: "Claude Sonnet 5.5 (agent review riêng, 04/12/2026: không lỗi nhạc lý, sửa hai ghi chú hồ sơ)"
+      kiem_mau: "Claude Opus 5.5 kiểm thay chủ repo, 04/12/2026: 13-ket n36, 19-at-phu-chuyen-giong n43, 24-napoli-sau-tang n36: 3/3 đúng"
 ghi_chu: 'Trang âm ngoài hợp âm (tầng lõi), bốn khối abc, không có hình. Nguồn chính: OMT, Embellishing Tones (định nghĩa passing, neighbor, appoggiatura, suspension, anticipation, pedal tone); Sierra College, Equipping the Musical Ear 13.06 (ví dụ 4–3 y như khối 2); Oxford Dictionary of Music, appoggiatura; Mutopia BWV 846 (âm nền át ô 24–31, âm nền chủ ô 32–35). WebFetch ngày 28/10/2026 (bản tóm tắt chữ). Chỗ sửa trang: (1) cột "Đến bằng" của nốt đón trước thành "Không có quy định" (OMT: N/A); (2) bỏ câu nốt dựa là "chữ ký" Cổ điển và Lãng mạn; (3) đoạn "Vì sao quan trọng khi nghe nhạc?": bỏ "động cơ cảm xúc" và quan hệ với Mozart, Bach, viết lại theo OMT; (4) mục Nguồn. Chưa chắc: không có (n1, n21 là khuyen-tap, review soát nhãn). Nguồn gốc của đa số nhận định là OMT nên đã khớp "thứ bậc nguồn". Trang đích chưa chuyển: /opus/piano/tac-pham/bach-prelude-do/ (n19: giữ mục "Âm nền át" ô 24–31 và "Âm nền chủ" ô 32–35), /opus/tai-lieu-tham-khao/. Thuật ngữ trang dùng mà src/data/thuat-ngu.yml chưa có (cho D3-L5): non-chord tone / embellishing tone (âm ngoài hợp âm; OMT gọi chính là embellishing tones), passing tone (nốt lướt), neighbor tone (nốt thêu), suspension (nốt treo), anticipation (nốt đón trước), pedal point / pedal tone (âm nền), retardation (nếu dùng); đã có: appoggiatura, nhưng nghĩa trong thuat-ngu.yml ("Nốt dựa, đúng phách, lấy bớt độ dài của nốt chính"; nhom Piano; ghi chú "Nốt nhỏ không gạch") là nghĩa ký hiệu trang trí, còn bài 18 dùng nghĩa hòa âm (nốt ngoài hợp âm, đến bằng nhảy, rời bằng bước): Từ điển cần ghi cả hai nghĩa.'
 nguon:
   - id: omt-embellishing
@@ -301,17 +310,49 @@ nhan_dinh:
     nguon:
       - omt-embellishing
       - oxford-appoggiatura
-    ket_qua: dung
-    ghi_chu: 'Theo n6. Oxford: appoggiatura = "Leaning note", đúng nghĩa "dựa vào" (appoggiare, tiếng Ý, dựa/tựa).'
+    ket_qua: da-bo
+    ghi_chu: 'Theo n6. Oxford: appoggiatura = "Leaning note", đúng nghĩa "dựa vào" (appoggiare, tiếng Ý, dựa/tựa). L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): bỏ câu hỏi về nốt dựa (lặp bảng), thay bằng câu đọc khuông n32 (L3). Ý câu vẫn ở bảng (n6) và n13.'
     luot_2: dung
     luot_2_nguon: [ "https://www.britannica.com/art/appoggiatura", "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/" ]
     luot_2_ghi_chu: 'Britannica: appoggiare, "to lean".'
+    review: dung
   - id: n29
     cau: "Hình ::hinh{ten=\"am-ngoai\"} ngay dưới bảng \"Các loại chính\" vẽ sáu thẻ theo đúng sáu dòng bảng (nốt lướt, nốt thêu, nốt treo, nốt dựa, nốt đón trước, âm nền), chấm đặc là nốt hợp âm, chấm rỗng là âm ngoài hợp âm, mũi tên ngắn là bước liền, mũi tên dài là nhảy, cung nối là giữ nguyên, vạch đứt là đổi hợp âm, thanh dài là âm nền; chữ dưới mỗi thẻ chép cột \"Đến bằng\" và \"Rời bằng\"; tên nốt theo cột ví dụ (Đô–Rê–Mi, Mi–Fa–Mi, Fa giữ rồi xuống Mi, Đô đón trước rồi giữ, Sol ở bè trầm) và khuông \"Nốt dựa\" (Sol nhảy lên Rê ở phách mạnh, bước xuống Đô)."
     loai: ve-site
     nguon: []
     ket_qua: dung
     ghi_chu: "Kiểm trên bản xem (npm run build:xem, 06/11/2026) và file src/components/hinh/am-ngoai.html. Từng thẻ: nốt lướt Đô (đặc) bước lên Rê (rỗng) bước tiếp lên Mi (đặc), cùng hướng; nốt thêu Mi lên Fa (rỗng) quay lại Mi; nốt treo Fa (đặc, hợp âm trước), vạch đứt đổi hợp âm, cung nối sang Fa (rỗng), mũi tên ngắn xuống Mi; nốt dựa Sol nhảy lên Rê (rỗng, dòng chữ \"phách mạnh\"), bước xuống Đô, khớp khuông X:3 (G4 | d2 c2); nốt đón trước: \"?\" và mũi tên nét đứt (cột Đến bằng: không có quy định), Đô (rỗng) trước vạch đổi hợp âm, cung nối sang Đô (đặc), khớp khuông X:4 (c2 | c4); âm nền: thanh dài Sol ở dưới, ba hợp âm bên trên có vạch đổi giữa (cột ví dụ: Sol giữ ở bè trầm qua nhiều hợp âm). Chữ dưới thẻ đúng chữ hai cột bảng (tests/hinh-ve-lai-bang.test.mjs so tự động). Hình không thêm loại, quy tắc hay ví dụ nào ngoài bảng và khuông. Không thêm câu dẫn trong trang (chú thích hình có data-sinh). Soát hình 2C (gộp review và kiểm mẫu): người soát không phải người vẽ; đọc src/components/hinh/am-ngoai.html và SVG trong dist/nhac-ly/18-am-ngoai-hop-am/index.html (bản xem, 07/11/2026), ảnh chụp 360 và 1280 px. Lưới bậc cách đều 9 đơn vị: nốt lướt Đô–Rê–Mi lên từng bậc (hai mũi tên ngắn, cùng hướng); nốt thêu Mi–Fa–Mi lên một bậc rồi quay lại; nốt treo Fa đặc, vạch đổi hợp âm, cung nối sang Fa rỗng, mũi tên ngắn xuống một bậc tới Mi; nốt dựa Sol nhảy lên bốn bậc tới Rê rỗng (mũi tên dài, chữ \"phách mạnh\"), bước xuống một bậc tới Đô, đúng khuông X:3 (G4 | d2 c2); nốt đón trước \"?\" (không có quy định), Đô rỗng trước vạch đổi hợp âm, cung nối sang Đô đặc, đúng câu và khuông X:4; âm nền thanh dài Sol dưới cùng, ba cặp chấm khác nhau bên trên, hai vạch đổi hợp âm, không đánh dấu âm nền là nốt hợp âm hay ngoài hợp âm (bảng không nói). Chữ dưới thẻ chép đúng hai cột bảng; aria-label từng thẻ kể đúng đường nét. Hình không nói điều trang không viết."
+    review: dung
+  - id: n30
+    cau: 'Hộp "Trên phím đàn" mới (L8): tay trái giữ Đô – Sol, tay phải chơi Đô – Rê – Mi (nốt lướt) rồi Mi – Fa – Mi (nốt thêu): nghe nốt ngoài hợp âm chạm vào nền rồi đi tiếp.'
+    loai: dinh-nghia
+    nguon: [ omt-embellishing ]
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L8: lời khuyên tập trên phím. Tay trái Đô – Sol như bè dưới của khối nốt lướt ([C,G,]); hai chuỗi và tên của chúng như bảng (n9) và bài tập 2, 3 (n23, n24). Review (Claude Sonnet, 04/12/2026): câu gọi Rê là nốt lướt, Fa là nốt thêu là sự kiện cần nguồn: đổi loại sang dinh-nghia, nguồn OMT Embellishing Tones (nốt lướt nối hai nốt hợp âm cùng hướng, nốt thêu quay lại); lượt 2 đã kiểm (dung).'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Nonchord_tone" ]
+    luot_2_ghi_chu: "Phần sự kiện: Đô–Rê–Mi, Rê nằm giữa hai nốt hợp âm, đi liền bước cùng hướng = lướt; Mi–Fa–Mi, Fa bước ra rồi về cùng nốt = thêu (neighbor). Cả hai trên nền Đô–Sol là nốt ngoài hợp âm (Rê, Fa không thuộc Đô–Mi–Sol)."
+    review: dung
+  - id: n31
+    cau: 'Hộp "Trên phím đàn" mới (L8): chơi ví dụ nốt treo 4–3 ở trên: tay phải giữ Fa khi tay trái đổi từ Sol xuống Đô, nghe chỗ nghịch, rồi mới thả Fa xuống Mi.'
+    loai: khuyen-tap
+    nguon: []
+    ket_qua: khong-can-nguon
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L8: khớp khối 2 (khuông kép mới: tay phải [DFB]2 [FGc]2- | [FGc] [EGc]3, tay trái G,2 C,2- | C, C,3) và câu n12.'
+    review: dung
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Suspension_(music)" ]
+    luot_2_ghi_chu: "Khuông 2: [DFB]2 [FGc]2- | [FGc] [EGc]3 trên G, C,: Fa có ở G7 (chuẩn bị), giữ lại khi trầm đổi Sol xuống Đô (Fa cách Đô quãng 4 = nghịch), rồi xuống Mi (quãng 3 trên Đô). Wikipedia: nốt treo 4–3 là nốt thứ tư trên bè trầm giải quyết xuống bước liền tới nốt ba. Câu khớp khuông; phần cách chơi là lời khuyên."
+  - id: n32
+    cau: 'Câu hỏi 1 (đọc khuông ngay trên: bè trầm giữ Sol trưởng, giai điệu Rê – Đô – Si): Đô là nốt lướt, vì không thuộc Sol – Si – Rê, đến bằng bước liền xuống và đi tiếp xuống Si, cùng hướng.'
+    loai: dinh-nghia
+    nguon:
+      - omt-embellishing
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3. OMT Embellishing Tones: passing tone đến và rời bằng bước liền, cùng hướng, nối hai nốt hợp âm; neighbor tone quay lại; appoggiatura đến bằng nhảy. Rê5 và Si4 thuộc Sol trưởng, Đô5 không; Rê→Đô→Si đi xuống liền bậc. Ví dụ đi xuống, khác ví dụ đi lên của trang (n10).'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Nonchord_tone" ]
+    luot_2_ghi_chu: "K:G, d2 c2 | B4 trên [G,,D,G,]: Đô không thuộc Sol–Si–Rê; đến bằng bước liền từ Rê và đi bước liền xuống Si, cùng hướng = nốt lướt (passing tone). Khuông khớp."
     review: dung
 khuong_nhac:
   - khoi: 1
@@ -331,7 +372,7 @@ khuong_nhac:
       - not
       - hop-am
     ket_qua: dung
-    ghi_chu: 'K:C, M:4/4, L:1/4. Ô 1: [G3 Rê4 Fa4 Si4] hai phách (G7) rồi [C3 Fa4 Sol4 Đô5] hai phách, dấu luyến qua vạch ô; ô 2: [C3 Fa4 Sol4 Đô5] một phách rồi [C3 Mi4 Sol4 Đô5] ba phách. Fa4 giữ qua ô nhịp, rồi xuống Mi4: treo 4–3 trên bè trầm Đô (n12). Mỗi ô đủ 4 phách; không cảnh báo abcjs. Ghi chú: dấu luyến (-) nối cả hợp âm, không chỉ nốt Fa; vô hại về âm thanh.'
+    ghi_chu: 'K:C, M:4/4, L:1/4. Ô 1: [G3 Rê4 Fa4 Si4] hai phách (G7) rồi [C3 Fa4 Sol4 Đô5] hai phách, dấu luyến qua vạch ô; ô 2: [C3 Fa4 Sol4 Đô5] một phách rồi [C3 Mi4 Sol4 Đô5] ba phách. Fa4 giữ qua ô nhịp, rồi xuống Mi4: treo 4–3 trên bè trầm Đô (n12). Mỗi ô đủ 4 phách; không cảnh báo abcjs. Ghi chú: dấu luyến (-) nối cả hợp âm, không chỉ nốt Fa; vô hại về âm thanh. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): viết lại thành khuông kép: [V:RH] [DFB]2 [FGc]2- | [FGc] [EGc]3 |] ; [V:LH] G,2 C,2- | C, C,3 |]. So nốt với khuông cũ [G,DFB]2 [C,FGc]2- | [C,FGc] [C,EGc]3: tách nốt trầm, nốt và trường độ không đổi; dấu nối của hợp âm cũ (nối mọi nốt) tách thành nối ở cả hai tay. tools/khuong-nhac.mjs: 0 lỗi.'
   - khoi: 3
     loai: vi-du-soan
     kiem:
@@ -350,6 +391,15 @@ khuong_nhac:
       - hop-am
     ket_qua: dung
     ghi_chu: 'K:C, M:4/4, L:1/4, hai bè. Bè trên Si4 (2) Đô5 (2) | Đô5 (4); bè dưới ô 1 [Sol2 Rê3 Fa3 Si3] (G7) 4 phách, ô 2 [Đô2 Mi3 Sol3 Đô4] 4 phách. Đúng n17: Đô5 bắt đầu ở phách 3 của ô 1 khi hợp âm còn là Sol7, rồi ngân sang Đô. Không cảnh báo abcjs.'
+  - khoi: 5
+    loai: vi-du-soan
+    kiem:
+      - cu-phap
+      - nhip
+      - giong
+      - hop-am
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3: khuông cho câu hỏi 1. K:G, M:4/4, L:1/4, khuông kép: tay phải d2 c2 | B4 (Rê5 Đô5 | Si4), tay trái [G,,D,G,]4 hai ô (Sol trưởng): Đô5 là nốt lướt đi xuống, khớp n32. tools/khuong-nhac.mjs: 0 lỗi.'
 doi_chu:
   - cu: Bước liền
     moi: Không có quy định
@@ -370,7 +420,52 @@ doi_chu:
       - "Sierra College, Equipping the Musical Ear: 13.06 Suspensions. The Oxford Dictionary of Music (qua encyclopedia.com): appoggiatura."
       - "Bach, Prelude cung Đô trưởng, BWV 846: bản Mutopia."
     ly_do: "Mục Nguồn: thay link chung bằng link tới đúng các chương và trang đã đọc khi kiểm định (lượt 1); bỏ musictheory.net vì bài giảng của site ấy chạy bằng JavaScript, không đọc được chữ để kiểm."
+  - cu: null
+    moi:
+      - Trên phím đàn
+      - "Tay trái giữ Đô – Sol, tay phải chơi Đô – Rê – Mi (nốt lướt) rồi Mi – Fa – Mi (nốt thêu): nghe nốt ngoài hợp âm chạm vào nền rồi đi tiếp. Rồi chơi ví dụ nốt treo 4–3 ở trên: tay phải giữ Fa khi tay trái đổi từ Sol xuống Đô, nghe chỗ nghịch, rồi mới thả Fa xuống Mi."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 khuông nốt treo 4–3 viết khuông kép (nốt giữ nguyên, khối 2); L8 thêm hộp \"Trên phím đàn\" (n30, n31); L3 câu hỏi đọc khuông thay câu về nốt dựa (n32, khối 5; n28 da-bo)."
+  - cu: |-
+      khuông: Treo 4–3: Fa giữ lại rồi xuống Mi | X:2
+      L:1/4
+      M:4/4
+      Q:1/4=60
+      K:C
+      [G,DFB]2 [C,FGc]2- | [C,FGc] [C,EGc]3 |]
+    moi: |-
+      khuông: Treo 4–3: Fa giữ lại rồi xuống Mi | X:2
+      L:1/4
+      M:4/4
+      Q:1/4=60
+      K:C
+      %%score {RH LH}
+      V:RH clef=treble
+      V:LH clef=bass
+      [V:RH] [DFB]2 [FGc]2- | [FGc] [EGc]3 |]
+      [V:LH] G,2 C,2- | C, C,3 |]
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 khuông nốt treo 4–3 viết khuông kép (nốt giữ nguyên, khối 2); L8 thêm hộp \"Trên phím đàn\" (n30, n31); L3 câu hỏi đọc khuông thay câu về nốt dựa (n32, khối 5; n28 da-bo)."
+  - cu: null
+    moi:
+      - |-
+        khuông: Khuông cho câu hỏi 1 | X:5
+        L:1/4
+        M:4/4
+        Q:1/4=72
+        K:G
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] d2 c2 | B4 |]
+        [V:LH] [G,,D,G,]4 | [G,,D,G,]4 |]
+      - "câu hỏi: Ở khuông ngay trên, bè trầm giữ hợp âm Sol trưởng. Nốt duy nhất của giai điệu không thuộc hợp âm ấy là loại âm ngoài hợp âm nào? | ✓ Nốt lướt | Nốt thêu | Nốt dựa | Giai điệu Rê – Đô – Si. Đô không thuộc Sol trưởng (Sol – Si – Rê); nó đến bằng bước liền xuống từ Rê và đi tiếp xuống Si, cùng hướng: nốt lướt."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 khuông nốt treo 4–3 viết khuông kép (nốt giữ nguyên, khối 2); L8 thêm hộp \"Trên phím đàn\" (n30, n31); L3 câu hỏi đọc khuông thay câu về nốt dựa (n32, khối 5; n28 da-bo)."
+  - cu: 'câu hỏi: Nốt nhảy tới ở phách mạnh rồi bước về nốt hợp âm gọi là gì? | ✓ Nốt dựa | Nốt đón trước | Nốt thêu | Appoggiatura, từ tiếng Ý "dựa vào".'
+    moi: null
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 khuông nốt treo 4–3 viết khuông kép (nốt giữ nguyên, khối 2); L8 thêm hộp \"Trên phím đàn\" (n30, n31); L3 câu hỏi đọc khuông thay câu về nốt dựa (n32, khối 5; n28 da-bo)."
 mo_khoa:
   - ngay: 2026-11-06
     nhanh: mo/hinh-dot-2c
     ly_do: "thêm hình (đợt hình 2): sáu thẻ đường nét của các loại âm ngoài hợp âm (đề xuất 19, plans/ben-vung/de-xuat-hinh.md)"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ly_do: "Rà soát 12/2026 phần 13 (mo/rs-13-hoa-am): L1 khuông kép cho ví dụ hợp âm, bỏ số chỉ nhịp lạ; L2 dẫn bè; L3 một câu hỏi đọc khuông; L8 hộp Trên phím đàn và link; đổi tên thuật ngữ theo phần 14"

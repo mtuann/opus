@@ -21,6 +21,15 @@ lan:
       luot_2: "không cần (câu ve-site, thủ tục hình)"
       review: "Claude Opus 5.5 (soát hình 2B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
       kiem_mau: "Claude Opus 5.5 (soát hình 2B, review và kiểm mẫu gộp, thủ tục hình, 07/11/2026)"
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ma_bam: sha256:58989d6236a3df96ea8e2e10a7b8fb24bf77a617d8b7067aa543009a96ecfcf4
+    nguoi:
+      luot_1: "Claude Opus 5.5 (rà soát 12/2026 phần 13, mo/rs-13-hoa-am, 04/12/2026)"
+      luot_2: "Claude Sonnet 5.5 (agent con độc lập, 04/12/2026: 18/18 đúng)"
+      review: "Claude Sonnet 5.5 (agent review riêng, 04/12/2026: không lỗi nhạc lý, sửa hai ghi chú hồ sơ)"
+      kiem_mau: "Claude Opus 5.5 kiểm thay chủ repo, 04/12/2026: 13-ket n36, 19-at-phu-chuyen-giong n43, 24-napoli-sau-tang n36: 3/3 đúng"
 ghi_chu: 'Trang thể đảo và hợp âm bảy (tầng lõi). Nguồn chính: Open Music Theory (OMT), Inversion, Figured Bass and Roman Numerals with Figures, Seventh Chords, Chord Symbols, 6/4 Chords as Forms of Prolongation; đối chiếu Mount (FFF) ch. 13 (thể đảo triad), 18 (hợp âm bảy, Table 18-1/18-2), 19 (V7), 21 (bè trầm số: "a Baroque compositional practice"). WebFetch ngày 27/10/2026 (bản tóm tắt chữ, không phải HTML thô). Chỗ sửa trang: bỏ "màu sắc, vững nhất, nhẹ và linh hoạt hơn" của thể đảo (thay bằng điều OMT nói về 6/4); C/E "phổ biến" thành "thuộc hệ ký hiệu hợp âm của jazz và nhạc pop"; bỏ "quan trọng nhất" ở V7; bỏ "quãng căng nhất" và "rất rõ" ở mục V7; mục Nguồn. Mục doi_chu tự viết (không build được); người giao chạy lại so-chu --doi-chu để chuẩn hóa dấu nháy. Chưa chắc: n10 ("thường gặp": OMT chỉ nói "common embellishment"). Ký hiệu "B°7" và "Bø7" của trang là ký hiệu Bo7 và B∅7 của OMT. Câu về site: các trang chưa chuyển (piano/hop-am-rai, luyen-tap/ban-phim, xay-hop-am, luyen-tai/nghe-hop-am) kiểm trên ../opus-zero/docs/ và JavaScript cũ. Thuật ngữ trang dùng mà src/data/thuat-ngu.yml chưa có (cho D3-L5): seventh chord (hợp âm bảy), dominant seventh (bảy át), major/minor/half-diminished/diminished seventh (bảy trưởng, thứ, nửa giảm, giảm), root position (thể gốc), first/second/third inversion (đảo 1, 2, 3), bass (bè trầm), figured bass (bè trầm số), slash chord, chordal seventh (nốt bảy), tritone, cadential 6/4 (6/4 kết); đã có: inversion, chord, triad, leading tone, dominant.'
 nguon:
   - id: omt-inversion
@@ -75,6 +84,10 @@ nguon:
     bac: 2
     ten: Andre Mount, Fundamentals, Function, and Form (Milne Publishing, SUNY Geneseo, giáo trình mở), 21. Figured Bass
     link: https://milnepublishing.geneseo.edu/fundamentals-function-form/chapter/21-figured-bass/
+  - id: mt21c-v7i
+    bac: 2
+    ten: Robert Hutchinson, Music Theory for the 21st-Century Classroom, 27.3 Voice Leading the V7 to I Progression
+    link: https://musictheory.pugetsound.edu/mt21c/V7toIVoiceLeading.html
 nhan_dinh:
   - id: n1
     cau: Nốt nằm ở bè trầm (thấp nhất) quyết định thể của hợp âm.
@@ -261,10 +274,11 @@ nhan_dinh:
     loai: so-lieu
     nguon: *a2
     ket_qua: dung
-    ghi_chu: Khối abc 2, khớp bảng năm loại. Xem khuong_nhac.
+    ghi_chu: 'Khối abc 2, khớp bảng năm loại. Xem khuong_nhac. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): khuông viết lại M:4/4, mỗi hợp âm một ô nốt tròn (bỏ M:5/2); năm hợp âm và nốt không đổi.'
     luot_2: dung
     luot_2_nguon: [ "https://viva.pressbooks.pub/openmusictheory/chapter/seventh-chords/" ]
     luot_2_ghi_chu: "Kiểm chuỗi ABC nêu trong câu: Cmaj7, G7, Dm7, Bø7, B°7 đúng."
+    review: dung
   - id: n18
     cau: Hợp âm bảy át được xây trên bậc 5.
     loai: dinh-nghia
@@ -320,15 +334,16 @@ nhan_dinh:
     luot_2_nguon: [ "https://milnepublishing.geneseo.edu/fundamentals-function-form/chapter/19-the-dominant-seventh-chord/" ]
     luot_2_ghi_chu: Cách nói ẩn dụ; cơ sở là sự giải quyết tritone.
   - id: n23
-    cau: 'Khuông nhạc "V7 giải quyết về I trong Đô trưởng": [G,B,DF] rồi [C,CEG].'
+    cau: 'Khuông nhạc "V7 giải quyết về I trong Đô trưởng" (khuông kép): tay trái Sol3 rồi Đô3; tay phải Si3 – Rê4 – Fa4 (G7) rồi Đô4 – Mi4: Si lên Đô, Rê xuống Đô, Fa xuống Mi.'
     loai: so-lieu
     nguon:
       - fff-dom7
-    ket_qua: dung
-    ghi_chu: "Khối abc 3: Si → Đô (lên nửa cung), Fa → Mi (xuống nửa cung), Rê → Mi, Sol (bè trầm) → Đô: khớp lời trang. Xem khuong_nhac."
+    ket_qua: da-sua
+    ghi_chu: "Khối abc 3: Si → Đô (lên nửa cung), Fa → Mi (xuống nửa cung), Rê → Mi, Sol (bè trầm) → Đô: khớp lời trang. Xem khuong_nhac. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L2: khuông cũ [G,B,DF]2 | [C,CEG]2 cho nốt trên cùng Fa đi lên Sol, ngược câu n20 (nốt bảy đi xuống Mi). Sửa hợp âm sau thành Đô3 | Đô4 Mi4: cách giải quyết \"chặt\" của MT21C 27.3: V7 đủ bốn nốt về I thiếu (ba nốt Đô, một nốt Mi), cảm âm lên, nốt bảy và nốt năm (Rê) đi xuống."
     luot_2: dung
-    luot_2_nguon: [ "https://milnepublishing.geneseo.edu/fundamentals-function-form/chapter/19-the-dominant-seventh-chord/" ]
-    luot_2_ghi_chu: Khớp nguồn.
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Secondary_chord" ]
+    luot_2_ghi_chu: "Khuông: G, C, (Sol3, Đô3), [B,DF] = Si3 Rê4 Fa4, rồi [CE]. G7 = Sol–Si–Rê–Fa; Si lên Đô (cảm âm), Fa xuống Mi (nốt bảy), Rê xuống Đô: giải quyết chuẩn. Khuông khớp câu."
+    review: dung
   - id: n24
     cau: Hợp âm bảy có 4 nốt nên có ba thể đảo.
     loai: quy-tac
@@ -407,11 +422,12 @@ nhan_dinh:
       - omt-inversion
       - omt-figured-bass
       - omt-chord-symbols
-    ket_qua: dung
-    ghi_chu: Như câu về đảo 1.
+    ket_qua: da-bo
+    ghi_chu: 'Như câu về đảo 1. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): bỏ câu hỏi "Hợp âm Đô trưởng có Mi ở bè trầm là thể nào?" (lặp lại bảng), thay bằng câu đọc khuông n38 (L3). Ý câu vẫn ở bảng (n3).'
     luot_2: dung
     luot_2_nguon: [ "https://viva.pressbooks.pub/openmusictheory/chapter/inversion-and-figured-bass/" ]
     luot_2_ghi_chu: Khớp nguồn.
+    review: dung
   - id: n33
     cau: Hợp âm bảy át được xây trên bậc 5 (ví dụ G7 trong Đô trưởng).
     loai: dinh-nghia
@@ -458,6 +474,19 @@ nhan_dinh:
     ket_qua: dung
     ghi_chu: "Kiểm trên bản xem (npm run build:xem, 06/11/2026) và module dựng hình: veBanPhim (src/scripts/ve.js), docThongSoBanPhim (src/plugins/thanh-phan.mjs). Khớp chữ trang: các con số \"6\", \"6/4\" ghi các quãng tính từ nốt trầm; đảo 2 \"nốt năm ở bè trầm tạo quãng 4 nghịch với bè trầm\"; câu hỏi cuối trang \"Nốt năm ở bè trầm: các quãng tính từ bè trầm là 6 và 4\". Đếm bậc: Mi–Đô sáu tên nốt (Mi Fa Sol La Si Đô), Sol–Đô bốn, Sol–Mi sáu. Đảo 1 chỉ vẽ quãng 6 vì ký hiệu của bảng là \"6\". Soát hình 2B (gộp review và kiểm mẫu): đối chiếu SVG trong dist/ (npm run build:xem, 07/11/2026; aria-label của hình và ảnh 360/1280 px) với chữ trang: đảo 1 ngoặc Mi4–Đô5 quãng 6; đảo 2 Sol4–Đô5 quãng 4, Sol4–Mi5 quãng 6 (tầng trên); khớp cột Ký hiệu số (6, 6/4), câu bè trầm số ghi các quãng tính từ nốt trầm, câu quãng 4 nghịch với bè trầm và đáp án câu hỏi cuối trang (6 và 4). Đảo 1 không vẽ quãng 3 Mi–Sol, đúng như câu dẫn (chỉ quãng con số ghi lại). Kết quả: dung."
     review: dung
+  - id: n38
+    cau: 'Câu hỏi 1 (đọc khuông kép ngay trên: tay trái La3, tay phải Đô4 – Fa4): hợp âm Fa trưởng ở đảo 1; ba nốt La, Đô, Fa xếp chồng quãng 3 thành Fa – La – Đô, nốt La (nốt ba) ở bè trầm nên là đảo 1 (F/A, số 6).'
+    loai: dinh-nghia
+    nguon:
+      - omt-inversion
+      - omt-chord-symbols
+      - omt-triads
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3. OMT Inversion: thể của hợp âm theo nốt ở bè trầm; nốt ba ở bè trầm là đảo 1, ký hiệu số 6; Chord Symbols: hợp âm đảo ghi gạch chéo (F/A). Fa–La–Đô = 3 trưởng + 3 thứ: Fa trưởng (OMT Triads). Khớp đáp án bài tập 1 của chính trang (n28).'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Neapolitan_chord" ]
+    luot_2_ghi_chu: "Khuông: A, (La3), [CF] (Đô4 Fa4). La–Đô–Fa = Fa trưởng (Fa–La–Đô) có nốt ba ở bè trầm = đảo 1, số 6. Khuông khớp."
+    review: dung
 khuong_nhac:
   - khoi: 1
     loai: vi-du-soan
@@ -474,7 +503,7 @@ khuong_nhac:
       - hop-am
       - nhip
     ket_qua: dung
-    ghi_chu: "K:C, M:5/2, L:1/4. Năm hợp âm nốt trắng: [CEGB] Cmaj7, [G,B,DF] G7, [DFAc] Dm7, [B,DFA] Bø7, [B,DF_A] B°7 (A♭), khớp bảng năm loại. Đủ 5 phách nốt trắng."
+    ghi_chu: "K:C, M:5/2, L:1/4. Năm hợp âm nốt trắng: [CEGB] Cmaj7, [G,B,DF] G7, [DFAc] Dm7, [B,DFA] Bø7, [B,DF_A] B°7 (A♭), khớp bảng năm loại. Đủ 5 phách nốt trắng. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): viết lại M:4/4, L:1/4: [CEGB]4 | [G,B,DF]4 | [DFAc]4 | [B,DFA]4 | [B,DF_A]4 |]. So với khuông cũ: cùng năm hợp âm, cùng nốt; chỉ đổi số chỉ nhịp (5/2 thành 4/4) và trường độ (nốt trắng thành nốt tròn). Khối này không thuộc 14 khối của L1 (nốt trầm Sol3, Si3 chỉ một hai dòng kẻ phụ) nên giữ một khuông."
   - khoi: 3
     loai: vi-du-soan
     kiem:
@@ -483,7 +512,16 @@ khuong_nhac:
       - hop-am
       - nhip
     ket_qua: dung
-    ghi_chu: "K:C, M:2/2, L:1/2. Ô 1: [G,B,DF]2 (G7, nốt tròn), ô 2: [C,CEG]2 (Đô trưởng). Si → Đô, Fa → Mi, Rê → Mi (hay Đô), Sol → Đô: giải quyết V7 → I như trang nói. Đủ 2 phách mỗi ô."
+    ghi_chu: "K:C, M:2/2, L:1/2. Ô 1: [G,B,DF]2 (G7, nốt tròn), ô 2: [C,CEG]2 (Đô trưởng). Si → Đô, Fa → Mi, Rê → Mi (hay Đô), Sol → Đô: giải quyết V7 → I như trang nói. Đủ 2 phách mỗi ô. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L2: viết lại thành khuông kép (%%score {RH LH}, LH clef=bass): [V:RH] [B,DF]2 | [CE]2 |] ; [V:LH] G,2 | C,2 |]. So nốt với khuông cũ [G,B,DF]2 | [C,CEG]2: hợp âm G7 giữ nguyên bốn nốt (Sol3 sang tay trái); hợp âm sau bỏ Sol4 (nốt cũ đi Fa lên Sol, trái câu \"nốt bảy đi xuống\"), còn Đô3 | Đô4 Mi4: Si3→Đô4, Rê4→Đô4, Fa4→Mi4 (MT21C 27.3, V7 đủ về I thiếu, ba nốt gốc). Không quãng 5, quãng 8 song song (script kiểm từng cặp bè). tools/khuong-nhac.mjs: 0 lỗi."
+  - khoi: 4
+    loai: vi-du-soan
+    kiem:
+      - cu-phap
+      - nhip
+      - giong
+      - hop-am
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3: khuông cho câu hỏi 1. K:C, M:4/4, L:1/4, khuông kép: tay phải [CF]4 (Đô4, Fa4), tay trái A,4 (La3): Fa trưởng, La ở bè trầm = đảo 1, khớp đáp án (n38). tools/khuong-nhac.mjs: 0 lỗi.'
 doi_chu:
   - cu:
       - 'Các con số "6" và "6/4" đến từ bè trầm số (figured bass) thời Baroque: chúng ghi các quãng tính từ nốt trầm. Ký hiệu kiểu C/E (hợp âm C, bè trầm Mi) phổ biến trong nhạc nhẹ và jazz.'
@@ -516,7 +554,61 @@ doi_chu:
       - "Đảo 1: Mi – Sol – Đô."
       - "Đảo 2: Sol – Đô – Mi."
     ly_do: "Đợt hình 2 (mo/hinh-dot-2b): câu dẫn của hình mới (plans/ben-vung/de-xuat-hinh.md, đề xuất 9). Hình có data-sinh nên so-chu không tính chữ trong hình. Câu thuộc n36, n37."
+  - cu: null
+    moi:
+      - |-
+        khuông: 5 loại hợp âm bảy | X:1
+        L:1/4
+        M:4/4
+        Q:1/4=80
+        K:C
+        [CEGB]4 | [G,B,DF]4 | [DFAc]4 | [B,DFA]4 | [B,DF_A]4 |]
+      - |-
+        khuông: V7 giải quyết về I trong Đô trưởng | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [B,DF]2 | [CE]2 |]
+        [V:LH] G,2 | C,2 |]
+      - |-
+        khuông: Khuông cho câu hỏi 1 | X:4
+        L:1/4
+        M:4/4
+        Q:1/4=80
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [CF]4 |]
+        [V:LH] A,4 |]
+      - "câu hỏi: Hợp âm ở khuông ngay trên là hợp âm gì, ở thể nào? | ✓ Fa trưởng, đảo 1 | La thứ, thể gốc | Fa trưởng, đảo 2 | Ba nốt La, Đô, Fa xếp chồng quãng 3 thành Fa – La – Đô: Fa trưởng. Nốt ở bè trầm là La, nốt ba của hợp âm, nên đây là đảo 1 (F/A, số 6)."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bỏ M:5/2 (khối 2, nốt giữ nguyên); L1, L2 khuông V7 – I viết khuông kép, hợp âm I thành Đô3 | Đô4 Mi4 để nốt bảy Fa đi xuống Mi (n23 da-sua, khối 3); L3 câu hỏi đọc khuông thay câu \"Đô trưởng có Mi ở bè trầm\" (n38, khối 4; n32 da-bo)."
+  - cu:
+      - |-
+        khuông: 5 loại hợp âm bảy | X:1
+        L:1/4
+        M:5/2
+        Q:1/4=80
+        K:C
+        [CEGB]2 [G,B,DF]2 [DFAc]2 [B,DFA]2 [B,DF_A]2 |]
+      - |-
+        khuông: V7 giải quyết về I trong Đô trưởng | X:1
+        L:1/2
+        M:2/2
+        Q:1/2=60
+        K:C
+        [G,B,DF]2 | [C,CEG]2 |]
+      - "câu hỏi: Hợp âm Đô trưởng có Mi ở bè trầm là thể nào? | Thể gốc | ✓ Đảo 1 | Đảo 2 | Nốt ba ở bè trầm là đảo 1, ký hiệu C/E hoặc số 6."
+    moi: null
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 bỏ M:5/2 (khối 2, nốt giữ nguyên); L1, L2 khuông V7 – I viết khuông kép, hợp âm I thành Đô3 | Đô4 Mi4 để nốt bảy Fa đi xuống Mi (n23 da-sua, khối 3); L3 câu hỏi đọc khuông thay câu \"Đô trưởng có Mi ở bè trầm\" (n38, khối 4; n32 da-bo)."
 mo_khoa:
   - ngay: 2026-11-06
     nhanh: mo/hinh-dot-2b
     ly_do: "thêm hình (đợt hình 2): ba thể của hợp âm Đô trưởng trên phím (plans/ben-vung/de-xuat-hinh.md)"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ly_do: "Rà soát 12/2026 phần 13 (mo/rs-13-hoa-am): L1 khuông kép cho ví dụ hợp âm, bỏ số chỉ nhịp lạ; L2 dẫn bè; L3 một câu hỏi đọc khuông; L8 hộp Trên phím đàn và link; đổi tên thuật ngữ theo phần 14"

@@ -21,6 +21,15 @@ lan:
       luot_2: "Claude Opus 5.5 (lượt 2 mo/link-hong, 07/11/2026)"
       review: "Claude Opus 5.5 (review mo/link-hong, 07/11/2026: ba câu lượt 2 khong-chac sửa theo đề xuất, đối chiếu lại nguồn mới và bản lưu)"
       kiem_mau: "Claude Opus 5.5 (người gom mo/link-hong, kiểm thay chủ repo theo lời giao 07/11/2026): mẫu 4 nguồn mới tải lại bằng curl (bản lưu Wayback LCS Ritornello, slide MIT OCW Harris 2006 có \"sequence in b\" ở La stravaganza, hai địa chỉ mới Hollywood Bowl /works/… trả 200 đúng bài): khớp nhận định; 0 sai"
+  - so: 3
+    ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ma_bam: sha256:17578ac5d4b260ac3ee6274ab9a2b66db1dd8fba73ea0141d53be18569174392
+    nguoi:
+      luot_1: "Claude Opus 5.5 (rà soát 12/2026 phần 13, mo/rs-13-hoa-am, 04/12/2026)"
+      luot_2: "Claude Sonnet 5.5 (agent con độc lập, 04/12/2026: 18/18 đúng)"
+      review: "Claude Sonnet 5.5 (agent review riêng, 04/12/2026: không lỗi nhạc lý, sửa hai ghi chú hồ sơ)"
+      kiem_mau: "Claude Opus 5.5 kiểm thay chủ repo, 04/12/2026: 13-ket n36, 19-at-phu-chuyen-giong n43, 24-napoli-sau-tang n36: 3/3 đúng"
 ghi_chu: 'Trang át phụ và chuyển giọng (tầng lõi), hình ::hinh{ten="keymap"} (src/components/hinh/keymap.html) và hai khối abc. Nguồn chính: OMT, Tonicization (át phụ, cảm âm phụ, ai được chủ âm hóa), Extended Tonicization and Modulation to Closely Related Keys (chuyển giọng, giọng gần, hợp âm chung, chuyển giọng trực tiếp), Sonata Form (chủ đề 2 ở V hay III), Introduction to Harmony (V về I); bài giảng SFCM, trang tác phẩm của Hollywood Bowl và lời giới thiệu của Indianapolis Symphony cho Mozart 40. WebFetch ngày 28/10/2026 (bản tóm tắt chữ; chỗ quan trọng đã hỏi lại để lấy nguyên văn). Chỗ sửa trang: (1) "mọi hợp âm" thành "mọi hợp âm ba trưởng hay thứ" (OMT: vii° và ii° không được chủ âm hóa; cũng sửa mô tả đầu trang); (2) "kết trọn" thành "kết" ở định nghĩa chuyển giọng; (3) "Cách mượt nhất" thành "Một cách thường dùng, mượt hơn đổi giọng đột ngột"; (4) bỏ câu về nhạc pop nâng tông nửa cung; (5) câu Mozart 40: "chuyển đột ngột sang một giọng rất xa" thành "chuyển đột ngột sang Fa♯ thứ, một giọng xa giọng chính" (Hollywood Bowl, SFCM); (6) bỏ "Đây là lý do hình thức sonata vận hành được"; (7) mục Nguồn. Chưa chắc (ket_qua null): n32, chú thích dưới hình "Giọng xa ... tạo cảm giác bất ngờ" (chữ nằm trong hình keymap.html; không sửa: người giao quyết, xem n32). Ghi chú n27: số ô và ấn bản của chỗ chuyển sang Fa♯ thứ chưa đối chiếu bản nhạc. Trang đích chưa chuyển: /opus/luyen-tap/hoa-bieu/#vong-quang-nam (n21), /opus/nghe-nhac/mozart-40/ (n38; trang cũ nói "chuyển giọng đột ngột sang một giọng rất xa": lô chuyển nên sửa theo), /opus/tai-lieu-tham-khao/. Thuật ngữ trang dùng mà src/data/thuat-ngu.yml chưa có (cho D3-L5): secondary dominant (át phụ), secondary leading-tone chord (hợp âm cảm âm phụ), tonicization (chủ âm hóa), pivot chord (hợp âm chung / bản lề), closely related keys (giọng gần), direct modulation / phrase modulation (chuyển giọng trực tiếp), relative key (giọng song song, cách gọi của site; OMT dùng relative), diminished seventh chord (hợp âm bảy giảm, đã dùng ở bài 11). Bản ghi modulation, exposition, development, recapitulation đã có hồ sơ riêng (cùng phần 1/2). Giọng "át", "hạ át" dùng như ở bài 12. Review D3-gom (28/10/2026): sửa hình src/components/hinh/keymap.html, aria-label: "(cạnh nhau trên vòng quãng năm)" thành "(hai bên Đô trưởng trên vòng quãng năm)" (n30, lượt 2 sai); sửa câu n20 trên trang cùng lý do.'
 nguon:
   - id: omt-intro-harmony
@@ -55,6 +64,18 @@ nguon:
     bac: 2
     ten: Indianapolis Symphony Orchestra, lời giới thiệu Mozart, Giao hưởng số 40
     link: https://www.indianapolissymphony.org/backstage/program-notes/mozart-symphony-no-40/
+  - id: omt-applied
+    bac: 2
+    ten: Open Music Theory, Applied Chords (đọc qua bản lưu Wayback Machine 2026, Pressbooks trả 403)
+    link: https://viva.pressbooks.pub/openmusictheory/chapter/applied-chords/
+  - id: mt21c-v7i
+    bac: 2
+    ten: Robert Hutchinson, Music Theory for the 21st-Century Classroom, 27.3 Voice Leading the V7 to I Progression
+    link: https://musictheory.pugetsound.edu/mt21c/V7toIVoiceLeading.html
+  - id: mt21c-objectionable
+    bac: 2
+    ten: Robert Hutchinson, Music Theory for the 21st-Century Classroom, 26.3 Objectionable Parallels
+    link: https://musictheory.pugetsound.edu/mt21c/ObjectionableParallels.html
 nhan_dinh:
   - id: n1
     cau: Hợp âm V kéo mạnh về I.
@@ -421,10 +442,11 @@ nhan_dinh:
     loai: so-lieu
     nguon:
       - omt-tonicization
-    ket_qua: dung
-    ghi_chu: Theo n9.
+    ket_qua: da-bo
+    ghi_chu: 'Theo n9. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): bỏ câu hỏi "V/V trong Đô trưởng là hợp âm gì?" (nhắc lại câu mở đầu), thay bằng câu đọc khuông n46 (L3). Ý câu vẫn ở n7, n9.'
     luot_2: dung
     luot_2_nguon: [ "https://viva.pressbooks.pub/openmusictheory/chapter/tonicization/", "https://musictech.ithaca.edu/MusicTech/ICTheory/OnlineText/TheoryII/Unit2/SecDom/SecDom.html" ]
+    review: dung
   - id: n40
     cau: 'Câu hỏi: dấu hiệu thường gặp của át phụ trên bản nhạc là một dấu hóa bất thường xuất hiện rồi biến mất ngay; giải thích "thường là cảm âm tạm thời".'
     loai: quy-tac
@@ -452,6 +474,53 @@ nhan_dinh:
     ghi_chu: Theo n18, n19 (Mi trưởng 4♯ và Fa♯ trưởng 6♯ khác Đô trưởng nhiều dấu hóa).
     luot_2: dung
     luot_2_nguon: [ "https://pressbooks.nebraska.edu/openmusictheory/?p=408" ]
+  - id: n43
+    cau: 'Tiêu đề khuông đầu bài: "I – V7/V – V – I trong Đô trưởng (D7 là át phụ của G)"; hợp âm thứ hai là D7 nên ký hiệu V7/V.'
+    loai: dinh-nghia
+    nguon:
+      - omt-applied
+    ket_qua: da-sua
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L2 (ý (N) của file rà soát, đã xác minh): tiêu đề cũ ghi "V/V" trong khi hợp âm là D7 (Rê – Fa♯ – Đô). OMT Applied Chords: hợp âm phụ có thể là V, V7, vii°, vii°7; ký hiệu gạch chéo, phần trước gạch là hợp âm trong giọng phụ: V7 của ii viết V7/ii. Vậy D7 dẫn về G là V7/V. Câu chữ "Ta gọi D là át phụ của V, ký hiệu V/V" (n7) vẫn đúng cho hợp âm ba D.'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Secondary_chord" ]
+    luot_2_ghi_chu: "Wikipedia: D7 (D–F♯–A–C) là V7/V trong Đô trưởng, dominant của Sol (V). Khuông [D^Fc]/D, khớp chuỗi I–V7/V–V–I."
+    review: dung
+  - id: n44
+    cau: 'Khuông đầu bài (khuông kép): tay trái Đô3, Rê3, Sol3, Đô3; tay phải Mi4 Sol4 Đô5, Rê4 Fa♯4 Đô5 (D7 thiếu nốt năm La), Rê4 Sol4 Si4, Mi4 Sol4 Đô5; Fa♯ lên Sol, Đô (nốt bảy) xuống Si.'
+    loai: quy-tac
+    nguon:
+      - mt21c-v7i
+      - mt21c-objectionable
+    ket_qua: da-sua
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): khuông cũ [C,EGc] [D,^FAc] có quãng 5 song song giữa bè trầm và bè alto (Đô3–Sol4 rồi Rê3–La4), điều MT21C 26.3 dặn tránh. Đổi D7 thành Rê3 | Rê4 Fa♯4 Đô5 (bỏ nốt năm La): MT21C 27.3 cho phép V7 thiếu nốt năm về hợp âm đủ; Sol4 xuống Fa♯4, Mi4 xuống Rê4, Đô5 giữ. Từ D7 về G: Fa♯ lên Sol (cảm âm tạm thời, n6), Đô xuống Si (nốt bảy xuống). Phát hiện khi viết lại khuông (L1), không có trong file rà soát.'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Secondary_chord", "https://musictheory.pugetsound.edu/mt21c/VoiceLeadingFourPartsRootPosition.html" ]
+    luot_2_ghi_chu: "Khuông khớp từng nốt (C, D, G, C, ; [EGc] [D^Fc] [DGB] [EGc]); D7 thiếu La (c = Đô5 là nốt bảy). Fa♯ lên Sol, Đô xuống Si: cảm âm tạm thời lên, nốt bảy xuống, đúng quy tắc giải quyết."
+    review: dung
+  - id: n45
+    cau: 'Hộp "Trên phím đàn" mới (L8): chơi I – V7/V – V – I như ví dụ đầu bài (tay trái nốt trầm, tay phải ba nốt), rồi ở Sol trưởng (G – A7 – D – G) và Fa trưởng (F – G7 – C – F); ở V7/V, cảm âm tạm thời (Fa♯ trong Đô trưởng) đi lên nửa cung, nốt bảy (Đô) đi xuống.'
+    loai: quy-tac
+    nguon:
+      - omt-applied
+      - mt21c-v7i
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L8. Sol trưởng: V là D, V7/V = A7 (La – Đô♯ – Mi – Sol); Fa trưởng: V là C, V7/V = G7 (Sol – Si – Rê – Fa); khớp bảng của trang (V/V là D hay D7 ở Đô trưởng) và đáp án bài tập 1. Cảm âm lên, nốt bảy xuống: cách giải quyết V7 (MT21C 27.3), áp cho hợp âm phụ (OMT Applied Chords: V7–I của giọng phụ). Phần "tay trái, tay phải" là lời khuyên tập.'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Secondary_chord" ]
+    luot_2_ghi_chu: "Tính: Sol trưởng, V=Rê, V7/V=La7 (La–Đô♯–Mi–Sol): G–A7–D–G đúng. Fa trưởng, V=Đô, V7/V=Sol7: F–G7–C–F đúng. Ở Đô: Fa♯ lên Sol (nửa cung), Đô nốt bảy xuống Si."
+    review: dung
+  - id: n46
+    cau: 'Câu hỏi 1 (đọc khuông ngay trên, Fa trưởng: F, rồi Sol – Si♮ – Fa, rồi C, rồi F): hợp âm thứ hai là G7 (thiếu Rê), V7/V, át phụ dẫn về C; Si♮ không có trong Fa trưởng và là cảm âm tạm thời đi lên Đô.'
+    loai: dinh-nghia
+    nguon:
+      - omt-applied
+      - omt-tonicization
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3. Fa trưởng có hóa biểu Si♭; bậc V là Đô (C). Át của C là G (Sol – Si – Rê), G7 thêm Fa. OMT Applied Chords: V7 của một bậc ghi V7/<bậc>; Tonicization: nốt hóa bất thường thường là cảm âm tạm thời. Khuông: Sol2 | Sol4 Si4 Fa5 rồi Đô3 | Sol4 Đô5 Mi5: Si lên Đô, Fa xuống Mi.'
+    luot_2: dung
+    luot_2_nguon: [ "https://en.wikipedia.org/wiki/Secondary_chord" ]
+    luot_2_ghi_chu: "K:F: [G=Bf]/G,, = Sol–Si♮–Fa (thiếu Rê) = G7, V7/V của Fa (V=Đô). Si♮ ngoài Fa trưởng (Si♭), lên Đô ở [Gce]. Khuông khớp."
+    review: dung
 khuong_nhac:
   - khoi: 1
     loai: vi-du-soan
@@ -461,7 +530,7 @@ khuong_nhac:
       - giong
       - hop-am
     ket_qua: dung
-    ghi_chu: 'K:C, M:4/2, L:1/2. Bốn hợp âm, mỗi hợp âm hai phách của nhịp 4/2 (nửa nốt trắng): C (Đô3 Mi4 Sol4 Đô5), D7 (Rê3 Fa♯4 La4 Đô5), G (Sol3 Rê4 Sol4 Si4), C. I – V/V – V – I (n4, n7); Fa♯ ở hợp âm thứ hai ghi bằng ^F. abcjs không cảnh báo; ô đủ 4 phách (4/2).'
+    ghi_chu: 'K:C, M:4/2, L:1/2. Bốn hợp âm, mỗi hợp âm hai phách của nhịp 4/2 (nửa nốt trắng): C (Đô3 Mi4 Sol4 Đô5), D7 (Rê3 Fa♯4 La4 Đô5), G (Sol3 Rê4 Sol4 Si4), C. I – V/V – V – I (n4, n7); Fa♯ ở hợp âm thứ hai ghi bằng ^F. abcjs không cảnh báo; ô đủ 4 phách (4/2). L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L2: viết lại thành khuông kép, tiêu đề "I – V7/V – V – I …": [V:RH] [EGc] [D^Fc] [DGB] [EGc] |] ; [V:LH] C, D, G, C, |]. So nốt với khuông cũ [C,EGc] [D,^FAc] [G,DGB] [C,EGc]: tách nốt trầm; hợp âm thứ hai đổi Fa♯4 La4 Đô5 thành Rê4 Fa♯4 Đô5 (bỏ quãng 5 song song Đô3–Sol4 → Rê3–La4; xem n44); ba hợp âm kia không đổi. Script kiểm: hết song song. tools/khuong-nhac.mjs: 0 lỗi.'
   - khoi: 2
     loai: vi-du-soan
     kiem:
@@ -470,7 +539,16 @@ khuong_nhac:
       - giong
       - hop-am
     ket_qua: dung
-    ghi_chu: 'K:C, M:4/2, L:1/2. Ô 1: C (Đô3 Mi4 Sol4 Đô5), F (Fa3 Fa4 La4 Đô5), Am (La3 Mi4 La4 Đô5), D (Rê3 Rê4 Fa♯4 La4); ô 2: G (Sol3 Rê4 Sol4 Si4) bốn nửa phách. Đúng bảng pivot (n23, n24): Am là hợp âm chung, D là V của Sol, G là I. Ô 2 dài 4 phách (4/2). abcjs không cảnh báo.'
+    ghi_chu: 'K:C, M:4/2, L:1/2. Ô 1: C (Đô3 Mi4 Sol4 Đô5), F (Fa3 Fa4 La4 Đô5), Am (La3 Mi4 La4 Đô5), D (Rê3 Rê4 Fa♯4 La4); ô 2: G (Sol3 Rê4 Sol4 Si4) bốn nửa phách. Đúng bảng pivot (n23, n24): Am là hợp âm chung, D là V của Sol, G là I. Ô 2 dài 4 phách (4/2). abcjs không cảnh báo. L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026): khuông kép [V:RH] [EGc] [FAc] [EAc] [D^FA] | [DGB]4 |] ; [V:LH] C, F, A, D, | G,4 |]. Tách nốt trầm, nốt không đổi (khối này không có song song).'
+  - khoi: 3
+    loai: vi-du-soan
+    kiem:
+      - cu-phap
+      - nhip
+      - giong
+      - hop-am
+    ket_qua: dung
+    ghi_chu: 'L1 (rà soát 12/2026, phần 13, mo/rs-13-hoa-am, 04/12/2026), L3: khuông cho câu hỏi 1. K:F, M:4/2, L:1/2, khuông kép: [V:RH] [Acf] [G=Bf] [Gce] [Acf] |] ; [V:LH] F,, G,, C, F,, |]: I – V7/V (G7 thiếu Rê) – V – I của Fa trưởng, chép ví dụ đầu bài dịch lên quãng 4 (bè trầm xuống quãng 5), nên dẫn bè như khối 1. Khớp n46. tools/khuong-nhac.mjs: 0 lỗi.'
 doi_chu:
   - cu: 'Ở bài 12, hợp âm V kéo mạnh về I. Bài này mở rộng ý tưởng đó: mọi hợp âm đều có thể có một "hợp âm V của riêng nó", và từ đó âm nhạc có thể chuyển hẳn sang giọng mới.'
     moi: 'Ở bài 12, hợp âm V kéo mạnh về I. Bài này mở rộng ý tưởng đó: mọi hợp âm ba trưởng hay thứ trong giọng đều có thể có một "hợp âm V của riêng nó", và từ đó âm nhạc có thể chuyển hẳn sang giọng mới.'
@@ -498,7 +576,67 @@ doi_chu:
   - cu: 'mô tả: Ở bài 12, hợp âm V kéo mạnh về I. Bài này mở rộng ý tưởng đó: mọi hợp âm đều có thể có một "hợp âm V của riêng nó", và từ đó âm nhạc có thể chuyển hẳn sang…'
     moi: 'mô tả: Ở bài 12, hợp âm V kéo mạnh về I. Bài này mở rộng ý tưởng đó: mọi hợp âm ba trưởng hay thứ trong giọng đều có thể có một "hợp âm V của riêng nó"…'
     ly_do: Mô tả trang lấy từ đoạn đầu, đổi theo n3.
+  - cu: null
+    moi:
+      - Trên phím đàn
+      - Chơi I – V7/V – V – I như ví dụ đầu bài (tay trái nốt trầm, tay phải ba nốt), rồi ở Sol trưởng (G – A7 – D – G) và Fa trưởng (F – G7 – C – F). Ở hợp âm V7/V, để ý ngón chơi cảm âm tạm thời (Fa♯ trong Đô trưởng) đi lên nửa cung, còn ngón chơi nốt bảy (Đô) đi xuống.
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 hai khuông viết khuông kép; L2 tiêu đề khuông đầu \"V/V\" thành \"V7/V\" vì hợp âm là D7 (n43), D7 viết Rê3 | Rê4 Fa♯4 Đô5 bỏ quãng 5 song song (n44); L8 thêm hộp \"Trên phím đàn\" (n45); L3 câu hỏi đọc khuông thay câu \"V/V trong Đô trưởng\" (n46, khối 3; n39 da-bo)."
+  - cu:
+      - |-
+        khuông: I – V/V – V – I trong Đô trưởng (D7 là át phụ của G) | X:1
+        L:1/2
+        M:4/2
+        Q:1/2=60
+        K:C
+        [C,EGc] [D,^FAc] [G,DGB] [C,EGc] |]
+      - |-
+        khuông: Đô trưởng → Sol trưởng qua hợp âm chung Am | X:1
+        L:1/2
+        M:4/2
+        Q:1/2=66
+        K:C
+        [C,EGc] [F,FAc] [A,EAc] [D,D^FA] | [G,DGB]4 |]
+      - "câu hỏi: V/V trong Đô trưởng là hợp âm gì? | ✓ D (Rê trưởng) | G (Sol trưởng) | Dm (Rê thứ) | Hợp âm át của G là D."
+    moi:
+      - |-
+        khuông: I – V7/V – V – I trong Đô trưởng (D7 là át phụ của G) | X:1
+        L:1/2
+        M:4/2
+        Q:1/2=60
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [EGc] [D^Fc] [DGB] [EGc] |]
+        [V:LH] C, D, G, C, |]
+      - |-
+        khuông: Đô trưởng → Sol trưởng qua hợp âm chung Am | X:1
+        L:1/2
+        M:4/2
+        Q:1/2=66
+        K:C
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [EGc] [FAc] [EAc] [D^FA] | [DGB]4 |]
+        [V:LH] C, F, A, D, | G,4 |]
+      - |-
+        khuông: Khuông cho câu hỏi 1 (Fa trưởng) | X:3
+        L:1/2
+        M:4/2
+        Q:1/2=60
+        K:F
+        %%score {RH LH}
+        V:RH clef=treble
+        V:LH clef=bass
+        [V:RH] [Acf] [G=Bf] [Gce] [Acf] |]
+        [V:LH] F,, G,, C, F,, |]
+      - "câu hỏi: Khuông ngay trên ở Fa trưởng. Hợp âm thứ hai là gì? | ✓ V7/V, át phụ dẫn về C | V7 của Fa trưởng | ii (Sol thứ) | Sol – Si♮ – Fa là G7 (thiếu nốt Rê). Si♮ không có trong Fa trưởng (hóa biểu có Si♭); nó là cảm âm tạm thời đi lên Đô, nên G7 là át phụ của C (V của Fa trưởng): V7/V."
+    ly_do: "Rà soát 12/2026, phần 13 (mo/rs-13-hoa-am, 04/12/2026): L1 hai khuông viết khuông kép; L2 tiêu đề khuông đầu \"V/V\" thành \"V7/V\" vì hợp âm là D7 (n43), D7 viết Rê3 | Rê4 Fa♯4 Đô5 bỏ quãng 5 song song (n44); L8 thêm hộp \"Trên phím đàn\" (n45); L3 câu hỏi đọc khuông thay câu \"V/V trong Đô trưởng\" (n46, khối 3; n39 da-bo)."
 mo_khoa:
   - ngay: 2026-11-06
     nhanh: mo/link-hong
     ly_do: "link ngoài hỏng (lychee 07/11/2026): đổi link chết sang bản lưu Wayback, địa chỉ mới hay nguồn khác đọc được"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-13-hoa-am
+    ly_do: "Rà soát 12/2026 phần 13 (mo/rs-13-hoa-am): L1 khuông kép cho ví dụ hợp âm, bỏ số chỉ nhịp lạ; L2 dẫn bè; L3 một câu hỏi đọc khuông; L8 hộp Trên phím đàn và link; đổi tên thuật ngữ theo phần 14"

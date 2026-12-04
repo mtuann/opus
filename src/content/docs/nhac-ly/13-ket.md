@@ -25,7 +25,11 @@ L:1/2
 M:2/2
 Q:1/2=60
 K:C
-[C,EGc] [F,FAc] | [G,DGB] [C,EGc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [FAc] | [DGB] [EGc] |]
+[V:LH] C, F, | G, C, |]
 ```
 
 **Kết nửa** — dừng ở V, nghe như một câu hỏi:
@@ -36,7 +40,11 @@ L:1/2
 M:2/2
 Q:1/2=60
 K:C
-[C,EGc] [A,EAc] | [F,FAc] [G,DGB] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [EAc] | [FAc] [DGB] |]
+[V:LH] C, A, | F, G, |]
 ```
 
 **Kết plagal** — "A-men":
@@ -47,7 +55,11 @@ L:1/2
 M:2/2
 Q:1/2=60
 K:C
-[C,EGc] [G,DGB] | [F,FAc] [C,EGc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [DGB] | [FAc] [EGc] |]
+[V:LH] C, G, | F, C, |]
 ```
 
 **Kết lừa** — V đi về vi thay vì I:
@@ -58,7 +70,11 @@ L:1/2
 M:2/2
 Q:1/2=60
 K:C
-[C,EGc] [G,DGB] | [G,DFB] [A,EAc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [DGB] | [DFB] [CEc] |]
+[V:LH] C, G, | G, A, |]
 ```
 
 ## Câu nhạc và đoạn nhạc
@@ -99,7 +115,26 @@ Khi tập một bản nhạc, đánh dấu các **kết** bằng bút chì. Chú
 [Thị tấu một bè](/opus/luyen-tap/thi-tau/): mọi giai điệu đều kết bằng bậc 2 hoặc 7 về chủ âm; hát và cảm nhận lực kéo của kết.
 :::
 
+```abc
+X:2
+T:Khuông cho câu hỏi 1 (Sol trưởng)
+L:1/2
+M:2/2
+Q:1/2=60
+K:G
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [Bdg] [Acf] | [GBg]2 |]
+[V:LH] G, D, | E,2 |]
+```
+
 ```quiz
+? Khuông ngay trên ở Sol trưởng. Hai hợp âm cuối tạo thành kết gì?
++ Kết lừa
+- Kết trọn
+- Kết nửa
+> Rê – Fa♯ – La – Đô là V7 của Sol trưởng; hợp âm cuối Mi – Sol – Si là vi (Mi thứ). V đi về vi thay vì về I: kết lừa.
 ? Kết nửa kết thúc ở hợp âm nào?
 - I
 + V
@@ -110,11 +145,6 @@ Khi tập một bản nhạc, đánh dấu các **kết** bằng bút chì. Chú
 - Kết nửa
 + Kết plagal
 > Còn gọi là kết "Amen".
-? Kết lừa thường đi từ V đến đâu?
-- I
-+ vi
-- IV
-> Thay vì về chủ, nhạc rẽ sang vi.
 ? Trong một đoạn nhạc, câu hỏi thường kết thúc bằng gì?
 + Kết nửa
 - Kết trọn

@@ -46,7 +46,11 @@ L:1/4
 M:4/4
 Q:1/4=60
 K:C
-[G,DFB]2 [C,FGc]2- | [C,FGc] [C,EGc]3 |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [DFB]2 [FGc]2- | [FGc] [EGc]3 |]
+[V:LH] G,2 C,2- | C, C,3 |]
 ```
 
 **Nốt dựa**: giai điệu nhảy tới một nốt ngoài hợp âm ở phách mạnh, rồi bước về nốt hợp âm, giống một tiếng thở dài.
@@ -91,6 +95,10 @@ Nốt Đô xuất hiện từ giữa ô đầu, khi hòa âm vẫn là Sol7 (lú
 
 Nốt treo và nốt dựa rơi vào phách mạnh: ở đó chúng nghe nghịch tai với hợp âm, rồi giải quyết bằng một bước liền. Khi bạn nghe một hòa âm "nhói lên" rồi tan ra, rất có thể đó là một nốt treo hay nốt dựa.
 
+:::tip[Trên phím đàn]
+Tay trái giữ Đô – Sol, tay phải chơi Đô – Rê – Mi (nốt lướt) rồi Mi – Fa – Mi (nốt thêu): nghe nốt ngoài hợp âm chạm vào nền rồi đi tiếp. Rồi chơi ví dụ nốt treo 4–3 ở trên: tay phải giữ Fa khi tay trái đổi từ Sol xuống Đô, nghe chỗ nghịch, rồi mới thả Fa xuống Mi.
+:::
+
 ## Bài tập viết
 
 1. Trên hợp âm Sol trưởng (Sol – Si – Rê), viết một giai điệu 5 nốt có một nốt lướt và một nốt thêu.
@@ -106,7 +114,26 @@ Nốt treo và nốt dựa rơi vào phách mạnh: ở đó chúng nghe nghịc
 
 </details>
 
+```abc
+X:5
+T:Khuông cho câu hỏi 1
+L:1/4
+M:4/4
+Q:1/4=72
+K:G
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] d2 c2 | B4 |]
+[V:LH] [G,,D,G,]4 | [G,,D,G,]4 |]
+```
+
 ```quiz
+? Ở khuông ngay trên, bè trầm giữ hợp âm Sol trưởng. Nốt duy nhất của giai điệu không thuộc hợp âm ấy là loại âm ngoài hợp âm nào?
++ Nốt lướt
+- Nốt thêu
+- Nốt dựa
+> Giai điệu Rê – Đô – Si. Đô không thuộc Sol trưởng (Sol – Si – Rê); nó đến bằng bước liền xuống từ Rê và đi tiếp xuống Si, cùng hướng: nốt lướt.
 ? Nốt lướt được rời bằng cách nào?
 + Bước liền, cùng hướng với lúc đến
 - Bước liền, quay lại nốt cũ
@@ -122,11 +149,6 @@ Nốt treo và nốt dựa rơi vào phách mạnh: ở đó chúng nghe nghịc
 - Nốt được nhấn bằng bàn đạp piano
 - Nốt cao nhất của giai điệu
 > Thường ở bè trầm: âm nền át, âm nền chủ.
-? Nốt nhảy tới ở phách mạnh rồi bước về nốt hợp âm gọi là gì?
-+ Nốt dựa
-- Nốt đón trước
-- Nốt thêu
-> Appoggiatura, từ tiếng Ý "dựa vào".
 ```
 
 ## Nguồn

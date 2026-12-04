@@ -28,7 +28,11 @@ L:1/2
 M:4/2
 Q:1/2=60
 K:C
-[C,EGc] [F,FAc] [F,F_Ac] [C,EGc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [FAc] [F_Ac] [EGc] |]
+[V:LH] C, F, F, C, |]
 ```
 
 **♭VI – ♭VII – I**: hai hợp âm mượn liên tiếp, rồi về chủ âm.
@@ -40,7 +44,11 @@ L:1/2
 M:4/2
 Q:1/2=72
 K:C
-[C,EGc] [_A,,_E_Ac] [_B,,DF_B] [C,EGc] |]
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [EGc] [_E_Ac] [DF_B] [EGc] |]
+[V:LH] C, _A,, _B,, C, |]
 ```
 
 ## Chiều ngược lại: giọng thứ mượn từ giọng trưởng
@@ -49,8 +57,12 @@ Bản nhạc ở giọng thứ có thể **kết thúc bằng hợp âm trưởn
 
 ## Nghe trong tác phẩm thật
 
-- **Saint-Saëns**, opera *Samson et Dalila*, màn II, aria "Mon cœur s'ouvre à ta voix": hợp âm ii bán giảm mượn nốt ♭6 từ giọng thứ cùng tên.
+- **Saint-Saëns**, opera *Samson et Dalila*, màn II, aria "Mon cœur s'ouvre à ta voix": hợp âm ii nửa giảm mượn nốt ♭6 từ giọng thứ cùng tên.
 - **Catalani**, opera *La Wally*, màn I, aria "Ebben? Ne andrò lontana": một đoạn nhạc mở đầu ở Mi trưởng rồi chuyển sang Mi thứ trên cùng chủ âm Mi.
+
+:::tip[Trên phím đàn]
+Chơi IV – iv – I ở Đô trưởng: tay trái Fa, Fa, Đô; tay phải Fa – La – Đô, rồi chỉ hạ La xuống La♭ (Fa thứ), rồi về Mi – Sol – Đô. Ngón giữa đi La – La♭ – Sol, xuống từng nửa cung. Thử thêm ở Sol trưởng: Đô trưởng – Đô thứ – Sol trưởng.
+:::
 
 ## Bài tập viết
 
@@ -66,12 +78,26 @@ Bản nhạc ở giọng thứ có thể **kết thúc bằng hợp âm trưởn
 
 </details>
 
+```abc
+X:3
+T:Khuông cho câu hỏi 1 (Fa trưởng)
+L:1/2
+M:4/2
+Q:1/2=60
+K:F
+%%score {RH LH}
+V:RH clef=treble
+V:LH clef=bass
+[V:RH] [Acf] [Bdf] [B_df] [Acf] |]
+[V:LH] F, B,, B,, F, |]
+```
+
 ```quiz
-? Hợp âm iv trong Đô trưởng là hợp âm gì?
-+ Fa thứ
-- Fa trưởng
-- Rê thứ
-> Mượn từ Đô thứ: Fa – La♭ – Đô.
+? Khuông ngay trên ở Fa trưởng. Hợp âm thứ ba là gì?
++ iv (Si♭ thứ), mượn từ Fa thứ
+- IV (Si♭ trưởng)
+- ii (Sol thứ)
+> Si♭ – Rê♭ – Fa là Si♭ thứ. Rê♭ không có trong Fa trưởng; Si♭ thứ là iv của Fa thứ, giọng thứ cùng tên, mượn sang Fa trưởng (như iv trong Đô trưởng ở ví dụ đầu bài).
 ? ♭VII trong Đô trưởng là hợp âm nào?
 + Si♭ trưởng
 - Si giảm

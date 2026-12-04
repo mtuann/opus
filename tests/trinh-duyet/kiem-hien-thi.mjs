@@ -154,8 +154,9 @@ const doBang = () =>
 			const the = b.classList.contains('oz-bang-the');
 			const br = b.getBoundingClientRect();
 			const raNgoai = the ? [...b.querySelectorAll('tbody :is(td, th)')].filter((c) => c.getBoundingClientRect().right > br.right + 1).length : 0;
+			// content của ::before là chuỗi CSS: nháy kép trong tên cột (Nốt "mượn") bị thoát bằng \, bỏ trước khi so.
 			const thieuNhan = the
-				? [...b.querySelectorAll('tbody td')].filter((c) => c.textContent.trim() && !getComputedStyle(c, '::before').content.includes(c.dataset.nhan ?? '\u0000')).length
+				? [...b.querySelectorAll('tbody td')].filter((c) => c.textContent.trim() && !getComputedStyle(c, '::before').content.replace(/\\(.)/g, '$1').includes(c.dataset.nhan ?? '\u0000')).length
 				: 0;
 			return { ten, the, tuMotDong, cuon: the ? b.scrollWidth - b.clientWidth : 0, raNgoai, thieuNhan, oBang: getComputedStyle(b.querySelector('td') ?? b).display };
 		});
