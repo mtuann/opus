@@ -30,6 +30,15 @@ lan:
       luot_2: "Claude Opus 5.5 (agent riêng, 17/11/2026; 18 câu mới cần nguồn ở tac-pham-theo-cap, debussy-preludes, bartok-romanian-folk-dances và Từ điển: 18 đúng)"
       review: Claude Opus 5.5 (review, agent riêng, mo/sau-nghe-1-3, 17/11/2026)
       kiem_mau: "Claude Sonnet (agent riêng), kiểm thay chủ repo theo lời giao 16/11/2026: nu-nha-soan-nhac n109, tac-pham-theo-cap n85, thuat-ngu/slargando n1, thuat-ngu/lunga n1; 4 đúng"
+  - so: 4
+    ngay: 2026-12-04
+    nhanh: mo/rs-14-thuat-ngu
+    ma_bam: null
+    nguoi:
+      luot_1: 'Claude Opus 5.5 (lượt 1, mo/rs-14-thuat-ngu, 04/12/2026: trang không đổi chữ; bảng đổi theo dữ liệu: 9 bản ghi sửa ghi chú hay lời dịch, 4 thuật ngữ mới (whole note, quarter note, pentatonic scale, secondary dominant); chữ là dữ liệu, kiểm ở hồ sơ từng bản ghi; doi_chu thêm 10 mục, sửa 3 dòng của khối hàng mới mo/thuat-ngu)'
+      luot_2: null
+      review: null
+      kiem_mau: null
 ghi_chu: "Trang Từ điển (tầng lõi). Các hàng của bảng (150 mục cũ, 154 sau D3-L5) dựng từ src/data/thuat-ngu.yml bằng chỉ thị ::tu-dien (agent khác đang làm); mọi nhận định về nghĩa, ghi chú của hàng nằm ở hồ sơ từng bản ghi kiem-dinh/du-lieu/thuat-ngu/<id>.yml, không lặp ở đây. Tên nhóm (Tốc độ, Piano, Nhạc lý (Anh – Việt)…) và cột Nghĩa là lựa chọn của site. Hồ sơ trang này chỉ có chữ ngoài bảng: mô tả, đoạn mở đầu, đoạn mô tả thẻ ghi nhớ (câu ve-site: kiểm trên src/scripts/the-nho.js, bản chuyển từ ../opus-zero/docs/assets/js/flashcards.js, và trên tu-dien.md). Mục doi_chu liệt kê mọi ô bảng đổi chữ do D3-L5 sửa src/data/thuat-ngu.yml (cu = ô cũ của tu-dien.md, moi = ô mới sinh từ dữ liệu; cu null = hàng mới; moi null = ô bỏ trống). Chữ cần người giao sửa ở tu-dien.md: không có; tu-dien.md chưa đổi bảng sang chỉ thị nên khi gộp phải dựng lại từ dữ liệu, không giữ bảng cũ. Id thẻ ghi nhớ là chữ ô đầu (thuat_ngu): D3-L5 không đổi chữ nào ở cột đó, nên tiến độ ôn thẻ đã lưu vẫn khớp."
 nguon: []
 nhan_dinh:
@@ -379,7 +388,7 @@ doi_chu:
       - Ví dụ Đô trưởng và Đô thứ
       - closely related keys
       - "Giọng gần: hóa biểu chênh nhau không quá một dấu"
-      - Ví dụ Đô trưởng và Son trưởng
+      - Ví dụ Đô trưởng và Sol trưởng
       - circle of fifths
       - "Vòng quãng năm: sơ đồ quan hệ giữa các hóa biểu"
       - chromatic
@@ -403,7 +412,7 @@ doi_chu:
       - Gồm khóa Đô alto, tenor, soprano, mezzo-soprano, baritone
       - middle C
       - "Đô giữa: nốt Đô gần giữa bàn phím piano (C4)"
-      - Viết trên dòng kẻ phụ thứ nhất dưới khuông khóa Son
+      - Viết trên dòng kẻ phụ thứ nhất dưới khuông khóa Sol
       - double sharp
       - "Dấu thăng kép: nâng nốt lên hai nửa cung"
       - double flat
@@ -493,8 +502,8 @@ doi_chu:
       - pivot chord
       - "Hợp âm chung: hợp âm thuộc cả giọng cũ lẫn giọng mới, dùng để chuyển giọng"
       - modal mixture
-      - "Pha trộn điệu thức: mượn hợp âm của giọng cùng tên (trưởng – thứ)"
-      - Còn gọi modal borrowing; hợp âm như vậy gọi là borrowed chord
+      - "Hòa âm hỗn hợp: mượn hợp âm của giọng cùng tên (trưởng – thứ)"
+      - Còn gọi pha trộn điệu thức; tiếng Anh còn gọi modal borrowing. Hợp âm như vậy gọi là hợp âm mượn (borrowed chord)
       - Neapolitan chord
       - "Hợp âm Napoli: hợp âm trưởng trên bậc II hạ"
       - Gồm bậc 2 hạ, bậc 4 và bậc 6 hạ
@@ -531,7 +540,7 @@ doi_chu:
       - beats
       - "Phách (tiếng đập): tiếng dao động khi hai âm hơi lệch tần số vang cùng lúc"
       - Phách thưa dần khi hai âm tiến tới đồng âm
-    ly_do: "Hàng mới của bảng (mo/thuat-ngu, 10/11/2026): thuật ngữ thêm ở lô T1–T5, mỗi mục một bản ghi đã khóa, hồ sơ ở kiem-dinh/du-lieu/thuat-ngu/<id>.yml (kế hoạch mở rộng mục 5.3)."
+    ly_do: "Hàng mới của bảng (mo/thuat-ngu, 10/11/2026): thuật ngữ thêm ở lô T1–T5, mỗi mục một bản ghi đã khóa, hồ sơ ở kiem-dinh/du-lieu/thuat-ngu/<id>.yml (kế hoạch mở rộng mục 5.3). Sửa ở mo/rs-14-thuat-ngu (04/12/2026, phần 14 rà soát 12/2026, L5): ghi chú closely related keys và middle C viết Sol thay Son (chính tả như mọi trang); modal mixture đổi tên tiếng Việt sang hòa âm hỗn hợp (tên bài 23, 27 dùng), tên cũ và hợp âm mượn ghi ở ghi chú; hồ sơ du-lieu/thuat-ngu/closely-related-keys, middle-c, modal-mixture."
   - cu: null
     moi:
       - binary form
@@ -797,6 +806,46 @@ doi_chu:
       - Sonata nhỏ
       - Ngắn hơn và thường nhẹ hơn sonata
     ly_do: "Hàng mới của bảng (mo/sau-nghe-1-3, 17/11/2026): thuật ngữ gặp trong các bài mới (Chaminade Automne, Pierrette; Bartók Sonatina), mỗi mục một bản ghi, hồ sơ ở kiem-dinh/du-lieu/thuat-ngu/<id>.yml; chưa khóa."
+  - cu: "Bậc VII, cách chủ âm nửa cung"
+    moi: "Bậc VII, cách chủ âm nửa cung. Còn gọi nốt dẫn"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng leading tone, cột Ghi chú: thêm tên nốt dẫn (luyen-tai/nghe-gam dùng); site chọn cảm âm. Hồ sơ du-lieu/thuat-ngu/leading-tone."
+  - cu: null
+    moi: "Các nốt khác gọi theo quãng tính từ nốt gốc: nốt ba (third), nốt năm (fifth), nốt bảy (seventh). Khác bậc 3, bậc 7 (bậc của gam)"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng root, cột Ghi chú mới: tên các nốt của hợp âm như bài 10, 11, phân biệt với bậc của gam. Hồ sơ du-lieu/thuat-ngu/root n2."
+  - cu: null
+    moi: "Còn gọi bán giảm"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng half-diminished seventh chord, cột Ghi chú mới: tên bán giảm (bài 23 dùng); site chọn nửa giảm. Hồ sơ du-lieu/thuat-ngu/half-diminished-seventh."
+  - cu: null
+    moi: "Cùng chữ thể với thể đảo (inversion); không viết thế gốc"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng root position, cột Ghi chú mới: site chọn thể gốc (thế gốc ở 3 trang). Hồ sơ du-lieu/thuat-ngu/root-position n2."
+  - cu: null
+    moi: "Còn gọi liên ba"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng triplet, cột Ghi chú mới: tên liên ba (bài 15, công cụ tiết tấu); site chọn chùm ba. Hồ sơ du-lieu/thuat-ngu/triplet n2."
+  - cu: null
+    moi: "Còn gọi hợp âm kép"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng polychord, cột Ghi chú mới: tên hợp âm kép (bài 32 dùng); Từ điển giữ hợp âm ghép. Hồ sơ du-lieu/thuat-ngu/polychord."
+  - cu: null
+    moi:
+      - "whole note"
+      - "Nốt tròn: bằng hai nốt trắng"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng mới whole note. Hồ sơ du-lieu/thuat-ngu/whole-note."
+  - cu: null
+    moi:
+      - "quarter note"
+      - "Nốt đen: bằng nửa nốt trắng, hai nốt móc đơn"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng mới quarter note. Hồ sơ du-lieu/thuat-ngu/quarter-note."
+  - cu: null
+    moi:
+      - "pentatonic scale"
+      - "Gam ngũ cung: gam năm nốt, các quãng 2 trưởng – 2 trưởng – 3 thứ – 2 trưởng – 3 thứ"
+      - "Như năm phím đen của piano; ngũ cung trưởng là gam trưởng bỏ bậc 4 và bậc 7"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng mới pentatonic scale. Hồ sơ du-lieu/thuat-ngu/pentatonic-scale."
+  - cu: null
+    moi:
+      - "secondary dominant"
+      - "Át phụ: hợp âm át của một bậc khác bậc I, chủ âm hóa bậc ấy"
+      - "Ký hiệu V/V (át của bậc V), V/ii…; tiếng Anh còn gọi applied dominant"
+    ly_do: "Phần 14 rà soát 12/2026 (mo/rs-14-thuat-ngu, 04/12/2026, L5: một khái niệm một tên): hàng mới secondary dominant. Hồ sơ du-lieu/thuat-ngu/secondary-dominant."
 mo_khoa:
   - ngay: 2026-11-10
     nhanh: mo/thuat-ngu
@@ -804,3 +853,6 @@ mo_khoa:
   - ngay: 2026-11-17
     nhanh: mo/sau-nghe-1-3
     ly_do: "Sau ba hướng dẫn nghe mới (Bartók Sonatina, Backer Grøndahl Klage, Debussy Golliwogg's Cakewalk; mo/sau-nghe-1-3): thuật ngữ mới trong các bài mới (bảng dựng từ thuat-ngu.yml; bản ghi mới chưa khóa)"
+  - ngay: 2026-12-04
+    nhanh: mo/rs-14-thuat-ngu
+    ly_do: "Phần 14 rà soát 12/2026 (L5, mo/rs-14-thuat-ngu): một khái niệm một tên: bảng Từ điển đổi theo dữ liệu (sửa 9 bản ghi, thêm 4 thuật ngữ); chữ trang không đổi"
