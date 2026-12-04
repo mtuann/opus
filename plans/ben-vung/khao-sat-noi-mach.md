@@ -455,6 +455,20 @@ Hàng 8–13 (để sau): Walsh [#110998](https://imslp.org/wiki/Special:Imagefr
 6. Luật bản thu Mỹ trước 1972 (lý do loại các bản "Public Domain" của IMSLP): theo hiểu biết chung, chưa mở văn bản luật lần này (N).
 7. Số id Mutopia của các Invention đọc từ bảng tìm kiếm theo thứ tự, chưa mở trang từng bài (N).
 
+## Chủ repo đã duyệt (04/12/2026)
+
+1. Hàng 2: Sonatina của Bartók, chương 1, nếu bản quét xác nhận bản 3953 là bản in đầu 1919; không thì Debussy, *Golliwogg's Cakewalk*.
+2. Hàng 3: Invention số 14 BWV 785, nhận bản thu thu tại nhà nếu nghe kiểm đạt (không sai nốt, tiếng nghe được); không đạt thì Invention số 13.
+3. Hàng 6: Ravel, *Sonatine* (không chọn *La cathédrale engloutie*, để Debussy không lên 4–5 bài học).
+4. Hàng 7: Chopin, *Nouvelle étude* số 2 La♭ trưởng, chặng 6.
+5. Ghép với hướng dẫn nghe đã khóa: cách A1 cho mọi bài (bản ghi riêng không `cap`, link viết tay, không mở khóa); link ngược thêm khi các trang ấy được rà lại.
+6. Hàng 9 và 12: "không có ứng viên đạt"; không nhận Beyer.
+7. Hàng 13 (Chaminade): chưa thêm, giữ làm dự phòng.
+8. Ba bản ghi lệch nhãn theo P10 (`schubert-impromptu-sol-giang`, `chopin-fantaisie-impromptu`, `liszt-liebestraum`): sửa ở phần 15.
+9. Các hàng còn lại theo bảng đề nghị. Phạm vi viết trước mắt như quyết định ngày 04/12/2026 ở `plans/ben-vung/ra-soat-2026-12.md`: hàng 1–7 (hàng 12 không có bài đạt); hàng 8, 10, 11 để sau.
+
+Trước khi viết từng bài: nghe kiểm bản thu (Pitman chương 1, Han Invention 14, BastienM *Berceuse*, Goldstein *Nouvelle étude*) và đọc lại giấy phép. Thứ tự: sau phần 15 và 17 (cột "Cần trước" của phần 22).
+
 ## Câu hỏi chủ repo phải duyệt
 
 1. Duyệt danh sách đề nghị cho hàng 1–7: *Pathétique* trọn (1), Sonatina của Bartók hay *Golliwogg's Cakewalk* (2), Invention số 14 hay số 13 (3), *Berceuse* Op. 109 (4), K. 330 chương 1 (5), *La cathédrale engloutie* hay *Sonatine* của Ravel (6), *Nouvelle étude* số 2 ở chặng 6 hay Op. 10 số 3 ở chặng 7 (7).
